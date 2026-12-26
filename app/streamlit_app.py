@@ -20,10 +20,11 @@ apply_css()
 
 VIEWS = Path(__file__).parent / "views"
 pages = [
-    st.Page(VIEWS / "home.py", title="Overview & engine check", default=True),
-    st.Page(VIEWS / "explore.py", title="Explore Mode"),
-    st.Page(VIEWS / "visualize.py", title="Scientific visualizations"),
-    st.Page(VIEWS / "experiment.py", title="Experiment Mode"),
-    st.Page(VIEWS / "model_notes.py", title="Model status & limitations"),
+    st.Page(VIEWS / "home.py", title="Home", default=True),
+    st.Page(VIEWS / "tutorial.py", title="Tutorial & Guide"),
+    st.Page(VIEWS / "explore.py", title="Explore the Model"),
+    st.Page(VIEWS / "experiment.py", title="Experiments"),
+    st.Page(VIEWS / "visualize.py", title="Results & Visualizations"),
+    st.Page(VIEWS / "model_notes.py", title="About the Model"),
 ]
 st.navigation(pages).run()

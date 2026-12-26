@@ -14,7 +14,7 @@ from app.ui.plots import RECOVERY_VARS, group_figure, recovery_figure
 from app.ui.state import run_cached
 
 SS = st.session_state
-st.title("Scientific visualizations")
+st.title("Results & Visualizations")
 st.caption(f"{W.MODEL_STATUS} Model variables are not clinical biomarkers.")
 
 # ------------------------------------------------------------------------------ which run

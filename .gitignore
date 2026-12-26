@@ -28,3 +28,4 @@ venv/
 .cache/
 tmp/
 temp/
+src/*.egg-info/

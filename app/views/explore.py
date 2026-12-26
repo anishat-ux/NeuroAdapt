@@ -12,8 +12,10 @@ import streamlit as st
 
 from app.core import controls as C
 from app.core import engine_bridge as eb
+from app.core import param_guide as PG
 from app.core import playback as PB
 from app.core import wording as W
+from app.ui import param_ui as PU
 from app.ui import theme as T
 from app.ui.plots import timeseries
 from app.ui.circuit_view import circuit_view
@@ -77,7 +79,7 @@ def _reset_playback():
 _init()
 
 # ------------------------------------------------------------------------------ header
-st.title("Explore Mode")
+st.title("Explore the Model")
 st.caption(f"{W.MODEL_STATUS} {W.REFERENCE}")
 
 # ------------------------------------------------------------------------------ sidebar: inputs
@@ -103,33 +105,36 @@ with st.sidebar:
                  format_func=lambda k: k if k == "custom" else f"{k} ({eb.protocol_by_key(k).role})")
 
     with st.form("explore_inputs"):
-        T.section("3 · Experimental inputs (protocol)")
+        T.section("3 · Stimulation (the experimental input)")
+        st.caption("These describe the repeated dopamine-elevating stimulation and are always adjustable.")
         proto_vals = {}
         for group in ("Dopamine-related input", "Repeated input"):
-            st.markdown(f"**{group}**")
             for c in (c for c in C.CONTROLS if c.group == group):
-                proto_vals[c.param] = st.select_slider(c.label, options=c.options(), key=_key(c.param),
-                                                       format_func=lambda v: f"{v:.4g}", help=c.spec.description)
+                proto_vals[c.param] = st.select_slider(PU.slider_label(c.param), options=c.options(), key=_key(c.param),
+                                                       format_func=lambda v: f"{v:.4g}", help=PU.tooltip(c.param))
                 if c.note:
                     st.markdown(f'<div class="na-note">{c.note}</div>', unsafe_allow_html=True)
 
         T.section("4 · Model parameters (altered condition only)")
-        M = st.select_slider("M_bias (hypothetical circuit-bias perturbation)", options=C.M_OPTIONS, key="ctl_M",
-                             disabled=not altered, format_func=lambda v: f"{v:+.2f}",
-                             help=C.REGISTRY["M"].description)
+        st.caption("Grouped by the biological process each affects. Each shows its plain name, symbol and unit; open a "
+                   "group for details. Adjustable only in a hypothetical altered condition.")
+        M = st.select_slider(PU.slider_label("M"), options=C.M_OPTIONS, key="ctl_M",
+                             disabled=not altered, format_func=lambda v: f"{v:+.2f}", help=PU.tooltip("M"))
+        # organize model controls by biological category (param_guide), keeping engine wiring unchanged
         model_vals = {}
-        for group in C.GROUPS:
-            items = [c for c in C.CONTROLS if c.group == group and c.kind == "model"]
+        model_params = [c.param for c in C.CONTROLS if c.kind == "model"]
+        for cat, guides in PG.by_category().items():
+            items = [g.param for g in guides if g.param in model_params]
             if not items:
                 continue
-            with st.expander(group, expanded=altered):
-                for c in items:
-                    model_vals[c.param] = st.select_slider(
-                        c.label, options=c.options(), key=_key(c.param), disabled=not altered,
-                        format_func=lambda v: f"{v:.4g}",
-                        help=f"{c.spec.description}. Reference (frozen default) = {c.default:g}.")
-                if items[0].note:
-                    st.markdown(f'<div class="na-note">{items[0].note}</div>', unsafe_allow_html=True)
+            with st.expander(cat, expanded=altered):
+                for pm in items:
+                    c = C.BY_PARAM[pm]
+                    model_vals[pm] = st.select_slider(
+                        PU.slider_label(pm), options=c.options(), key=_key(pm), disabled=not altered,
+                        format_func=lambda v: f"{v:.4g}", help=PU.tooltip(pm))
+                    if c.note:
+                        st.markdown(f'<div class="na-note">{c.note}</div>', unsafe_allow_html=True)
         submitted = st.form_submit_button("Run simulation", type="primary", width="stretch")
 
 # ------------------------------------------------------------------------------ run
@@ -216,8 +221,9 @@ def playback_view():
         circuit_view(circuit_payload_cached(req), i, SS["pb_playing"], int(PB.TICK_S * 1000), key="ex_circuit")
     left, right = st.columns([3, 1])
     names = MODULES[module]
+    ttl = f"{module} over time" + (" — Reference (grey dashed) vs altered (solid)" if alt else " — Reference")
     left.plotly_chart(timeseries(shown, names, reference=ref if alt else None, cursor=float(t[i]),
-                                 height_per=210 if len(names) < 3 else 175),
+                                 height_per=210 if len(names) < 3 else 175, title=ttl),
                       width="stretch", key="ex_plot", theme=None)
     readout = {"variable": [], "Reference": []}
     if alt:
@@ -251,5 +257,17 @@ with st.expander("Fixed model parameters vs adjustable inputs"):
     st.caption("Protocol inputs (n, A, T_int, tau_p, T_rec) are experimental inputs and are always adjustable. "
                "Fixed parameters, calibration anchors, derived constants and the contested switches (rho_A, psi2) are "
                "never changed by the app.")
-with st.expander("Reproducibility record (JSON)"):
+with st.expander("What does each setting mean? (plain-language guide)"):
+    st.caption("Every adjustable setting, with its symbol, unit, range, what it represents, the effect of changing it, the "
+               "model equation it enters, and its evidence status. Full details are also in Tutorial & Guide.")
+    gcur = dict(req.overrides) | ({"M": req.M} if req.M else {})
+    for cat, guides in PG.by_category().items():
+        shown_here = [g for g in guides if g.param in PG.GUIDE]
+        if not shown_here:
+            continue
+        st.markdown(f"**{cat}**")
+        for g in shown_here:
+            with st.container(border=True):
+                PU.explanation(g.param, current=gcur.get(g.param, g.default))
+with st.expander("Advanced information (reproducibility record, JSON)"):
     st.code(json.dumps({"reference": ref.record, "altered": alt.record if alt else None}, indent=2), language="json")

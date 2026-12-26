@@ -145,9 +145,9 @@ def test_page_reference_mode_disables_model_parameters():
     at = _explore()
     assert _metric(at, "End state") == "recovered"
     assert _metric(at, "Peak stress S_peak") == "0.1077"
-    vg = [s for s in at.select_slider if s.label.startswith("Maximal uptake V_G")][0]
+    vg = [s for s in at.select_slider if "(V_G" in s.label][0]
     assert vg.disabled
-    assert not [s for s in at.select_slider if s.label.startswith("Pulse amplitude")][0].disabled
+    assert not [s for s in at.select_slider if "(A," in s.label][0].disabled
 
 
 def test_page_preset_and_run_change_the_result():

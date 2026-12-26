@@ -4,7 +4,7 @@ import streamlit as st
 from app.core import engine_bridge as eb
 from app.core import wording as W
 
-st.title("Model status & limitations")
+st.title("About the Model")
 for head, text in (("Model status", W.MODEL_STATUS), ("Reference condition", W.REFERENCE),
                    ("M_bias", W.M_BIAS), ("Dopamine", W.DOPAMINE), ("Sensitivity analysis", W.SENSITIVITY),
                    ("Animation", W.ANIMATION)):

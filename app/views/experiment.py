@@ -19,7 +19,7 @@ from app.ui.state import run_cached
 
 SS = st.session_state
 
-st.title("Experiment Mode")
+st.title("Experiments")
 st.caption(f"{W.MODEL_STATUS} {W.REFERENCE}")
 T.apply_css()
 
