@@ -1,0 +1,23 @@
+state,sign,threshold,note
+G,1,11.0595703125,
+G,-1,,no flip up to the feasible limit
+Ca,1,,no flip up to the feasible limit
+Ca,-1,,no room at the bound
+Nu,1,,no flip up to the feasible limit
+Nu,-1,,no flip up to the feasible limit
+Ad,1,,no flip up to the feasible limit
+Ad,-1,,no flip up to the feasible limit
+Mr,1,0.41319100555045263,
+Mr,-1,,no flip up to the feasible limit
+Cy,1,1.2416481265758357,
+Cy,-1,,no flip up to the feasible limit
+U,1,,no flip up to the feasible limit
+U,-1,0.4459228515625,
+W1,1,,no flip up to the feasible limit
+W1,-1,,no flip up to the feasible limit
+W2,1,,no flip up to the feasible limit
+W2,-1,,no flip up to the feasible limit
+S,1,0.312347412109375,
+S,-1,,no room at the bound
+R,1,,no room at the bound
+R,-1,,no flip up to the feasible limit

@@ -1,0 +1,5 @@
+# sha256 of frozen source files, recorded at the start of the Stage 3 follow-up (equations must not change)
+a1eaa4516430f6748494aa706960068c70ca460033851285a8f83e2b8d00f986  equations.py
+5da1e42a6b382564ed40b66ec418f3b433cdae0319a86591446e03583fd69472  algebra.py
+1ef184847cf8098be8ada5871602cc2a19f7eda88c8d7ce4524ebcca1a631937  baseline.py
+a18e003ff1582adb05d555548afdc09c7f441723b465fb6282b3047947dc3847  configs/reference.yaml

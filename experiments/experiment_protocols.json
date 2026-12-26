@@ -1,0 +1,29 @@
+{
+  "Experiment_B": {
+    "n": 5,
+    "A": 2.0,
+    "T_int": 24.0,
+    "tau_p": 0.5,
+    "T_rec": 168.0,
+    "note": "Reference_five_pulse_persistent_state (preserved)"
+  },
+  "Experiment_A": {
+    "n": 5,
+    "A": 2.0,
+    "T_int": 24.0,
+    "tau_p": 0.1,
+    "T_rec": 336.0
+  },
+  "alpha_min": 1.5,
+  "config_hash": "57c5fec3b47f18f3bc6e0df3dd7b0d261dfa1d9d6d1c0390f0b1c6c65e5cdaf6",
+  "status": "PROVISIONAL until user review",
+  "Experiment_A_secondary": {
+    "n": 4,
+    "A": 2.0,
+    "T_int": 24.0,
+    "tau_p": 0.25,
+    "T_rec": 336.0,
+    "note": "declared by Amendment 2 before any altered run: qualifying protocol with the largest Reference S_peak"
+  },
+  "status_note": "Experiment A provisionally accepted by the user; Experiment A-secondary retained; values unchanged (Stage 3 follow-up, Decision 1). No protocol is changed based on altered-condition outcomes."
+}

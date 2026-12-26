@@ -1,0 +1,100 @@
+{
+  "config_file": "configs/reference.yaml",
+  "config_hash": "57c5fec3b47f18f3bc6e0df3dd7b0d261dfa1d9d6d1c0390f0b1c6c65e5cdaf6",
+  "solver": {
+    "method": "Radau",
+    "rtol": 1e-08,
+    "atol": 1e-10
+  },
+  "derived_constants": {
+    "s_G": 62.5,
+    "a_0": 16.199901247245595,
+    "a_Ad0": 3.6000000000000005,
+    "xi": 0.7777848896666839,
+    "theta1": 0.8799069236133061,
+    "theta2": 0.9549069236133061,
+    "a2a_m0_ref": 0.25,
+    "c0_ref": 8.2287190264978e-05
+  },
+  "reference_baseline": {
+    "Mr0": 4.114698100194354e-05,
+    "Cy0": 8.229396200388708e-05,
+    "Mp0": 0.39999177060379965,
+    "N1": 0.1999999999999999,
+    "N2": 0.19999999999999996
+  },
+  "versions": {
+    "python": "3.13.7",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pyyaml": "6.0.5",
+    "platform": "macOS-26.7.5-arm64-arm-64bit-Mach-O"
+  },
+  "runs": {
+    "Reference_single_input_n1_T168": {
+      "protocol": {
+        "n": 1,
+        "A": 2.0,
+        "T_int": 24.0,
+        "tau_p": 0.5,
+        "T_rec": 168.0
+      },
+      "hash_exact": "d9dff0e6d199ad6d0b8c626760497769424db78c1fd2e07f935cec9eedb74ea1",
+      "hash_rounded": "f03b8215b0a04b7d8ae9214917cd49271a90bedd2c5e5c58807506a7ed71d1df",
+      "repeat_identical": true,
+      "n_nodes": 662
+    },
+    "Reference_two_pulse_n2_T336": {
+      "protocol": {
+        "n": 2,
+        "A": 2.0,
+        "T_int": 24.0,
+        "tau_p": 0.5,
+        "T_rec": 336.0
+      },
+      "hash_exact": "7a2792336c6ee2af27849608bccf28a547febe44d5b99048fae44d2f289bbb49",
+      "hash_rounded": "098a9bd8db7a208eb11b3f625aab575b4f0cbfc798b1dac7001802c61f06ed00",
+      "repeat_identical": true,
+      "n_nodes": 1145
+    },
+    "Reference_five_pulse_persistent_state (Experiment B)": {
+      "protocol": {
+        "n": 5,
+        "A": 2.0,
+        "T_int": 24.0,
+        "tau_p": 0.5,
+        "T_rec": 168.0
+      },
+      "hash_exact": "d6c80b17e58d9d0848d43d976e2a4b48117661d60b3c42ec02f240869dc7f668",
+      "hash_rounded": "b22df7c663b49ddc43fb178161c9956d5eb9ca40c4d5fbc1ce6982979064d0f3",
+      "repeat_identical": true,
+      "n_nodes": 1959
+    },
+    "Experiment_A": {
+      "protocol": {
+        "n": 5,
+        "A": 2.0,
+        "T_int": 24.0,
+        "tau_p": 0.1,
+        "T_rec": 336.0
+      },
+      "hash_exact": "7048f7c5ff9d0c871e82b5c5852f51173a9ea13485feb02dc2cfab14e17f7724",
+      "hash_rounded": "b32e8985c918d8677a86cbcf6f9f7455e0eccf1a123688ae8a6fab885589abc2",
+      "repeat_identical": true,
+      "n_nodes": 2090
+    },
+    "Experiment_A_secondary": {
+      "protocol": {
+        "n": 4,
+        "A": 2.0,
+        "T_int": 24.0,
+        "tau_p": 0.25,
+        "T_rec": 336.0
+      },
+      "hash_exact": "03e87f640e07781d2e9698eff09ac21b1f2428598be6c5df7878cd33c6e9d25d",
+      "hash_rounded": "7a28dd10cec13e744c35efcac44b6c1d3b155cc16d8c79defe1cab99e617691d",
+      "repeat_identical": true,
+      "n_nodes": 1840
+    }
+  }
+}

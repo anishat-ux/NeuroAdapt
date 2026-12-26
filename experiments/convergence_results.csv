@@ -1,0 +1,73 @@
+case,method,rtol,max_err,worst_outcome,acceptable,wall_s,nfev
+"Reference, n=1 (single input)",Radau,0.0001,6.266891738881952e-05,res_abs_G,True,0.05828495900641428,712
+"Reference, n=1 (single input)",Radau,1e-05,1.3969889467446706e-05,res_abs_G,True,0.07964633400115417,1167
+"Reference, n=1 (single input)",Radau,1e-06,3.318929024540302e-06,W1_D_neg,True,0.12935483299952466,1848
+"Reference, n=1 (single input)",Radau,1e-07,1.2085710210385514e-07,res_abs_G,True,0.1605818750031176,3253
+"Reference, n=1 (single input)",Radau,1e-08,8.796297024105115e-09,res_abs_G,True,0.2579452499994659,5623
+"Reference, n=1 (single input)",Radau,1e-09,6.270539643082884e-10,res_abs_G,True,0.4192990000010468,9925
+"Reference, n=1 (single input)",Radau,1e-10,0.0,peak_N1_first,True,0.655041624995647,17058
+"Reference, n=1 (single input)",LSODA,1e-08,8.275311547123465e-07,res_abs_G,True,0.08070704100100556,2414
+"Reference, n=1 (single input)",LSODA,1e-10,1.2048806397046974e-08,res_abs_G,True,0.11958108300314052,4220
+"Reference, n=1 (single input)",BDF,1e-09,9.936817525474902e-08,W1_D_neg,True,0.19315858299523825,2965
+"Reference, n=1 (single input)",DOP853,1e-08,9.554274863971663e-07,W1_D_neg,True,0.6381650839975919,28473
+"Reference, n=1 (single input)",DOP853,1e-10,5.448103034071269e-09,W1_D_neg,True,0.9832326670002658,43467
+"Reference, n=2 (recovers)",Radau,0.0001,7.9370807037904e-05,res_abs_G,True,0.08623354199517053,1139
+"Reference, n=2 (recovers)",Radau,1e-05,9.554542500597728e-06,S_peak,True,0.11714850000134902,1841
+"Reference, n=2 (recovers)",Radau,1e-06,2.1063624466061637e-06,W2_D_max,True,0.16073979200155009,2983
+"Reference, n=2 (recovers)",Radau,1e-07,2.4092906815991923e-06,W2_D_max,True,0.27958087499428075,5250
+"Reference, n=2 (recovers)",Radau,1e-08,5.733886304279184e-07,W2_D_max,True,0.40523291700083064,9137
+"Reference, n=2 (recovers)",Radau,1e-09,3.277657492928927e-08,W2_D_max,True,0.6397194590026629,16100
+"Reference, n=2 (recovers)",Radau,1e-10,0.0,peak_N1_first,True,1.1514658330052043,27711
+"Reference, n=2 (recovers)",LSODA,1e-08,2.3717622871807288e-07,W2_D_max,True,0.17214137500559445,3999
+"Reference, n=2 (recovers)",LSODA,1e-10,2.967324009286409e-07,rec_W2,True,0.15167333299905295,4783
+"Reference, n=2 (recovers)",BDF,1e-09,2.6887319003676936e-07,W2_D_max,True,0.29986537500371924,4739
+"Reference, n=2 (recovers)",DOP853,1e-08,6.116927819456111e-06,S_peak,True,0.723992957995506,31783
+"Reference, n=2 (recovers)",DOP853,1e-10,1.214024426635623e-07,rec_W2,True,1.3245896250009537,51172
+"Reference, n=3, tau_p=0.25 (recovers)",Radau,0.0001,0.00012806160731848593,res_abs_G,True,0.16146554200531682,1499
+"Reference, n=3, tau_p=0.25 (recovers)",Radau,1e-05,2.2399965985047408e-05,rec_W2,True,0.17917762500292156,2455
+"Reference, n=3, tau_p=0.25 (recovers)",Radau,1e-06,2.6115324867228217e-06,S_peak,True,0.27163641700462904,3939
+"Reference, n=3, tau_p=0.25 (recovers)",Radau,1e-07,7.080307882192254e-06,rec_W2,True,0.43419112500123447,6754
+"Reference, n=3, tau_p=0.25 (recovers)",Radau,1e-08,7.341592910560353e-07,rec_W2,True,0.6516168750022189,11579
+"Reference, n=3, tau_p=0.25 (recovers)",Radau,1e-09,2.126729811000142e-07,rec_W2,True,1.1090887499958626,20258
+"Reference, n=3, tau_p=0.25 (recovers)",Radau,1e-10,0.0,peak_N1_first,True,1.696438124999986,35475
+"Reference, n=3, tau_p=0.25 (recovers)",LSODA,1e-08,4.134376382921123e-06,rec_W2,True,0.1535241669989773,5220
+"Reference, n=3, tau_p=0.25 (recovers)",LSODA,1e-10,4.096463156461152e-07,rec_W2,True,0.21365700000023935,6687
+"Reference, n=3, tau_p=0.25 (recovers)",BDF,1e-09,1.1456493088852763e-06,rec_W2,True,0.4485205839955597,6172
+"Reference, n=3, tau_p=0.25 (recovers)",DOP853,1e-08,5.648008748007397e-06,rec_W2,True,0.9664155829959782,34796
+"Reference, n=3, tau_p=0.25 (recovers)",DOP853,1e-10,1.833040815597636e-06,W2_D_max,True,1.5970837079948978,54092
+"Reference, n=5 Experiment B (persistent state)",Radau,0.0001,9.090251298124432e-05,W1_at_last_pulse_end,True,0.18818279200058896,1957
+"Reference, n=5 Experiment B (persistent state)",Radau,1e-05,2.408603818984825e-05,W1_at_last_pulse_end,True,0.24876779100304702,3198
+"Reference, n=5 Experiment B (persistent state)",Radau,1e-06,6.644029559518376e-07,W1_at_last_pulse_end,True,0.3252933330004453,5263
+"Reference, n=5 Experiment B (persistent state)",Radau,1e-07,5.135109840961078e-07,W1_at_last_pulse_end,True,0.5283045420001145,9099
+"Reference, n=5 Experiment B (persistent state)",Radau,1e-08,2.5875284123966924e-08,W2_at_last_pulse_end,True,0.731454875000054,15784
+"Reference, n=5 Experiment B (persistent state)",Radau,1e-09,1.144166711846313e-09,W2_at_last_pulse_end,True,1.2688850839986117,27840
+"Reference, n=5 Experiment B (persistent state)",Radau,1e-10,0.0,peak_N1_first,True,2.2192055419945973,47596
+"Reference, n=5 Experiment B (persistent state)",LSODA,1e-08,1.0330534205849062e-06,W2_end,True,0.2369352079986129,6075
+"Reference, n=5 Experiment B (persistent state)",LSODA,1e-10,1.6359891870267482e-08,W2_at_last_pulse_end,True,0.33903450000070734,9855
+"Reference, n=5 Experiment B (persistent state)",BDF,1e-09,1.4365897360590907e-07,W2_end,True,0.6106773330029682,8359
+"Reference, n=5 Experiment B (persistent state)",DOP853,1e-08,9.656171265738747e-06,W1_at_last_pulse_end,True,0.6084667500035721,21166
+"Reference, n=5 Experiment B (persistent state)",DOP853,1e-10,5.610549752417343e-08,W2_at_last_pulse_end,True,1.1044347499992,36280
+"M_bias +0.5, n=2",Radau,0.0001,0.0001481032626827405,rec_W2,True,0.13129874999867752,906
+"M_bias +0.5, n=2",Radau,1e-05,1.3695051168402443e-05,W2_at_last_pulse_end,True,0.17984579200128792,1495
+"M_bias +0.5, n=2",Radau,1e-06,2.565718853798364e-06,W2_at_last_pulse_end,True,0.21872924999479437,2400
+"M_bias +0.5, n=2",Radau,1e-07,2.5064353725382478e-06,W2_at_last_pulse_end,True,0.33531908299482893,4016
+"M_bias +0.5, n=2",Radau,1e-08,1.289159015701284e-07,W2_at_last_pulse_end,True,0.5333256669982802,6867
+"M_bias +0.5, n=2",Radau,1e-09,2.26726638004011e-09,rec_W2,True,0.9467455420017359,12315
+"M_bias +0.5, n=2",Radau,1e-10,0.0,peak_N1_first,True,1.3212687080012984,21516
+"M_bias +0.5, n=2",LSODA,1e-08,3.337393694735624e-07,W2_end,True,0.2582241660056752,3424
+"M_bias +0.5, n=2",LSODA,1e-10,8.01125589798597e-09,W2_at_last_pulse_end,True,0.27157062500191387,5108
+"M_bias +0.5, n=2",BDF,1e-09,1.4702265091695195e-07,W2_D_max,True,0.45876654099993175,3973
+"M_bias +0.5, n=2",DOP853,1e-08,2.149427011899834e-06,W2_at_last_pulse_end,True,0.8314500840060646,21796
+"M_bias +0.5, n=2",DOP853,1e-10,5.663373906314504e-08,W2_at_last_pulse_end,True,1.1229837919963757,30298
+"Glia G3 reduce, n=2",Radau,0.0001,6.612483560708426e-05,res_abs_G,True,0.13127608300419524,1159
+"Glia G3 reduce, n=2",Radau,1e-05,1.847651222923333e-05,W2_D_max,True,0.143784333995427,1844
+"Glia G3 reduce, n=2",Radau,1e-06,3.7952082548416803e-06,W2_D_max,True,0.18789020799886202,3023
+"Glia G3 reduce, n=2",Radau,1e-07,2.0780841232682755e-07,W2_D_max,True,0.2821118749998277,5140
+"Glia G3 reduce, n=2",Radau,1e-08,1.8343099023040666e-07,W2_D_max,True,0.45115345800149953,8996
+"Glia G3 reduce, n=2",Radau,1e-09,6.173371846951678e-08,W2_D_max,True,0.6520899169991026,15994
+"Glia G3 reduce, n=2",Radau,1e-10,0.0,peak_N1_first,True,1.1890683750025346,27381
+"Glia G3 reduce, n=2",LSODA,1e-08,1.7334990156330802e-06,W2_D_max,True,0.107122082998103,3191
+"Glia G3 reduce, n=2",LSODA,1e-10,3.0193500457173347e-07,rec_W2,True,0.1669653749995632,4984
+"Glia G3 reduce, n=2",BDF,1e-09,5.516398548456554e-07,W2_D_max,True,0.3379100830061361,4724
+"Glia G3 reduce, n=2",DOP853,1e-08,1.7477170459830469e-06,W2_D_max,True,0.87005470800068,31600
+"Glia G3 reduce, n=2",DOP853,1e-10,2.9240683947019506e-07,rec_W2,True,1.4288593329983996,49558

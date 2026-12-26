@@ -1,0 +1,81 @@
+name,symbol,section,group,description,unit,default,sample_min,sample_max,hard_min,hard_max,scale,tier,value_class,lit_could_constrain,constraint,evidence_id,evidence_ids,evidence_source_verified,value_status
+A,A,protocol,protocol,Dopamine challenge amplitude (multiple of baseline above baseline),x baseline,2.0,0,5,0,5,lin,A,X,P,,,E21,False,exploratory
+tau_p,tau_p,protocol,protocol,Pulse duration,h,0.5,0.1,4,0.1,4,log,A,X,N,,,E21,False,exploratory
+T_int,T_int,protocol,protocol,Interval between pulse onsets,h,24.0,3,72,3,72,log,A,X,N,T_int >= tau_p + w,,E21,False,exploratory
+n,n,protocol,protocol,Number of pulses,-,5,1,14,1,14,lin,A,X,N,,,E21,False,exploratory
+T_rec,T_rec,protocol,protocol,Recovery period after the last pulse,h,168.0,48,720,48,720,log,A,X,N,T_rec > T_conf and T_rec >= 48,,,False,exploratory
+lead_in,lead_in,protocol,protocol,No-input lead-in before the first pulse,h,24.0,24,24,1,168,fixed,A,X,N,,,,False,exploratory
+tau_D,tau_D,model,input,Effective dopamine-elevation filter time constant (E1),h,0.1,0.03,0.5,0.03,0.5,log,A,X,P,,,E21,False,exploratory
+c_cue,c_cue,model,input,Cue-related cortical-drive increase coincident with each pulse,-,0.5,0,2,0,2,lin,A,X,N,,,E22;E23,False,exploratory
+M,M_bias,model,input,Abstract circuit-bias parameter (scales tonic drive and cue gain),-,0.0,-1,1,-1,1,lin,H,X,N,,,E22,False,exploratory
+mu_g,mu_g,model,input,Coupling of M_bias to tonic cortical drive,-,0.3,0,0.5,0,0.5,lin,H,X,N,mu_g <= 0.5 (keeps u >= 0.5),,E22;E23,False,exploratory
+mu_c,mu_c,model,input,Coupling of M_bias to cue gain,-,0.5,0,1,0,1,lin,H,X,N,mu_c <= 1,,E22,False,exploratory
+V_G,V_G,model,glutamate/astrocyte,Maximal astrocytic glutamate uptake (E2),1/h,60.0,20,100,20,100,lin,E,X,P,,,E01,False,exploratory
+K_G,K_G,model,glutamate/astrocyte,Uptake half-saturation (relative to baseline G),-,0.5,0.2,2,0.2,2,lin,E,X,P,,,E01,False,exploratory
+k_G,k_G,model,glutamate/astrocyte,Other (diffusional) glutamate loss,1/h,10.0,2,20,2,20,log,A,X,P,,,E25,False,exploratory
+eps_pre,eps_pre,model,glutamate/astrocyte,A1-mediated presynaptic suppression of release,-,0.3,0,0.6,0,0.6,lin,E,X,P,,,E11;E12,False,exploratory
+tau_Ca,tau_Ca,model,glutamate/astrocyte,Astrocytic calcium time constant (E3),h,0.05,0.02,0.5,0.02,0.5,log,L,X,P,,,,False,exploratory
+phi_Ca,phi_Ca,model,glutamate/astrocyte,Astrocytic calcium response gain (Ca < phi_Ca),-,1.0,0,2,0,2,lin,L,X,N,,,E05,False,exploratory
+w_D,w_D,model,glutamate/astrocyte,Dopamine weight in calcium drive (glutamate weight = 1 - w_D),-,0.5,0,1,0,1,lin,L,X,N,,,E05;E06,False,exploratory
+K_CaD,K_CaD,model,glutamate/astrocyte,Half-saturation of dopamine drive to calcium,-,1.0,0.5,3,0.5,3,lin,A,X,N,,,E05,False,exploratory
+K_CaG,K_CaG,model,glutamate/astrocyte,Half-saturation of glutamate drive to calcium,-,1.0,0.5,3,0.5,3,lin,A,X,N,,,E06,False,exploratory
+tau_U,tau_U,model,glutamate/astrocyte,Uptake-capacity recovery time constant (E8),h,36.0,6,240,6,240,log,L,X,P,,,,False,exploratory
+k_UC,k_UC,model,glutamate/astrocyte,Cytokine suppression of uptake capacity (above reference tone),1/h,0.05,0,0.3,0,0.3,lin,L,X,P,,,E03,False,exploratory
+k_UD,k_UD,model,glutamate/astrocyte,Exposure-associated suppression of uptake capacity,1/h,0.01,0,0.1,0,0.1,lin,H,X,P,,,E02,False,exploratory
+K_UD,K_UD,model,glutamate/astrocyte,Half-saturation of dopamine effect on uptake,-,1.0,0.2,3,0.2,3,lin,H,X,P,,,E02,False,exploratory
+k_UG,k_UG,model,glutamate/astrocyte,Adaptive uptake upregulation by high glutamate,1/h,0.01,0,0.05,0,0.05,lin,H,X,P,,,E04,False,exploratory
+G_a,G_a,model,glutamate/astrocyte,Glutamate threshold for adaptive upregulation,-,2.0,1.2,4,1.2,4,lin,H,X,P,,,E04,False,exploratory
+U_max,U_max,model,glutamate/astrocyte,Ceiling of uptake capacity,-,1.3,1.0,1.5,1.0,1.5,lin,A,X,P,U_max >= 1,,E01;E04,False,exploratory
+a_N,a_N,model,purinergic,Activity-dependent nucleotide release weight (E4),1/h,3.0,0,10,0,10,lin,L,X,N,,,E08,False,exploratory
+rho_A,rho_A,model,purinergic,Astrocyte calcium -> nucleotide release coupling (CONTESTED); default OFF,1/h,0.0,0,10,0,10,lin,H,X,N,switch: on = 2,,E05;E07,False,exploratory
+a_S,a_S,model,purinergic,Stress-linked nucleotide efflux,1/h,5.0,0,20,0,100,log,L,X,N,surge variant up to 100 (structural stress test),,,False,exploratory
+k_T,k_T,model,purinergic,Nucleotide loss rate,1/h,6.0,2,20,2,20,log,A,X,P,,,,False,exploratory
+k_E,k_E,model,purinergic,Ectonucleotidase conversion rate,1/h,6.0,2,20,2,20,log,A,X,P,,,,False,exploratory
+eps_M,eps_M,model,purinergic,Microglial boost of ectonucleotidase conversion,-,2.0,0,5,0,5,lin,L,X,N,,,E09;E11,False,exploratory
+f_conv,f_conv,model,purinergic,Fraction of baseline adenosine production from nucleotide conversion,-,0.7,0.2,0.9,0.2,0.9,lin,A,X,N,xi <= 1,,,False,exploratory
+k_Ad,k_Ad,model,purinergic,"Adenosine clearance (ENT uptake, adenosine kinase)",1/h,12.0,2,30,2,30,log,E,X,P,,,E15,False,exploratory
+K_12,K_12,model,purinergic,"P2Y12-type half-activation (units of baseline nucleotide level, NOT a concentration)",-,1.5,0.3,3,0.3,3,log,A,X,P,,,E09;E10,False,exploratory
+r7,r7,model,purinergic,P2X7/P2Y12 normalized threshold ratio K_7/K_12 (NOT calibrated),-,300.0,3,3000,3,3000,log,E,X,P,"structural set {3, 30, 300, 3000}",,E10,False,exploratory
+K_A1,K_A1,model,purinergic,A1 half-activation (normalized adenosine),-,0.5,0.2,1.5,0.2,1.5,log,E,X,P,,,E11;E12,False,exploratory
+K_A2A,K_A2A,model,purinergic,"A2A half-activation, D2-type MSNs (normalized adenosine)",-,3.0,1.5,10,1.5,10,log,E,X,P,K_A2A > K_A1,,E13,False,exploratory
+K_A2A_m,K_A2A_m,model,purinergic,"A2A half-activation, microglia (defaults to K_A2A; shared-pool simplification)",-,,1.5,10,1.5,10,log,A,X,P,None => equals K_A2A,,E14,False,exploratory
+kappa_N,kappa_N,model,neurons,Firing-rate curve steepness,-,4.0,2,8,2,8,lin,A,X,N,,,,False,exploratory
+zeta,zeta,model,neurons,Weight of ambient glutamate in MSN drive,-,0.3,0,1,0,1,lin,A,X,N,,,E25,False,exploratory
+beta1,beta1,model,neurons,D1-type facilitation by dopamine,-,0.5,0,1.5,0,1.5,lin,L,X,N,,,E16,False,exploratory
+beta2,beta2,model,neurons,D2-type inhibition by dopamine,-,1.0,0,3,0,3,lin,L,X,N,,,E16,False,exploratory
+omega,omega,model,neurons,A2A-D2 antagonism in D2-type MSNs,-,0.5,0,1,0,1,lin,E,X,P,,,E13,False,exploratory
+eps_A1,eps_A1,model,neurons,A1 postsynaptic inhibition,-,0.4,0,1,0,1,lin,E,X,N,,,E11;E12,False,exploratory
+eps_A2A,eps_A2A,model,neurons,A2A excitation of D2-type MSNs,-,0.3,0,1,0,1,lin,L,X,N,,,E13,False,exploratory
+N_base_ref,N10=N20,model,neurons,Reference baseline firing rate (calibration anchor),-,0.2,0.2,0.2,0.2,0.2,fixed,A,D,N,,,,False,exploratory
+s_M,s_M,model,microglia,Microglial sensing capacity,-,1.0,0,1.5,0,1.5,lin,E,X,N,,,E09,False,exploratory
+nu,nu,model,microglia,Sensing-reactivity antagonism,-,0.5,0,1,0,1,lin,A,X,N,,,E24,False,exploratory
+k_X7,k_X7,model,microglia,P2X7-type drive to reactivity,1/h,0.5,0,2,0,2,lin,E,X,N,,,E10,False,exploratory
+k_Cy,k_Cy,model,microglia,Cytokine feedback drive to reactivity,1/h,0.02,0,0.2,0,0.2,lin,A,C,N,,,,False,exploratory
+k_MS,k_MS,model,microglia,Stress drive to reactivity,1/h,0.3,0,1,0,1,lin,A,X,N,,,,False,exploratory
+k_off,k_off,model,microglia,Reactivity decay,1/h,0.1,0.02,0.5,0.02,0.5,log,A,X,P,,,,False,exploratory
+gamma_A2A,gamma_A2A,model,microglia,Microglial A2A effect on reactivity (signed),-,0.0,-0.5,1,-0.5,1,lin,H,X,N,Gamma > 0,,E14,False,exploratory
+q_M,q_M,model,microglia,Cytokine production per unit reactivity,1/h,1.0,0,3,0,3,lin,A,X,P,,,,False,exploratory
+k_C,k_C,model,microglia,Cytokine clearance,1/h,0.5,0.1,2,0.1,2,log,A,X,P,,,,False,exploratory
+K_c,K_c,model,microglia,Cytokine saturation constant,-,1.0,0.2,5,0.2,5,log,A,X,P,,,,False,exploratory
+eta1,eta1,model,plasticity,D1-type plasticity rate,1/h,0.2,0.02,1,0.02,1,log,A,X,N,,,E17,False,exploratory
+eta2,eta2,model,plasticity,D2-type plasticity rate,1/h,0.2,0.02,1,0.02,1,log,A,X,N,,,,False,exploratory
+kappa1,kappa1,model,plasticity,D1 potentiation gain,-,1.0,0,3,0,3,lin,E,X,N,,,E17,False,exploratory
+lambda1,lambda1,model,plasticity,D1 depression gain without dopamine,-,0.1,0,1,0,1,lin,E,X,N,,,E17,False,exploratory
+lambda2,lambda2,model,plasticity,D2 depression gain with dopamine,-,0.5,0,1,0,1,lin,L,X,N,,,E18,False,exploratory
+psi2,psi2,model,plasticity,D2 potentiation gain without dopamine (CONTESTED); default OFF,-,0.0,0,1,0,1,lin,H,X,N,switch: on = 0.1,,E18,False,exploratory
+K_P,K_P,model,plasticity,Dopamine-gate half-saturation,-,1.0,0.2,3,0.2,3,lin,A,X,N,,,E17,False,exploratory
+iota_C,iota_C,model,plasticity,Cytokine effect on plasticity gain (signed),-,0.0,-0.5,1,-0.5,1,lin,H,X,N,g_C = 1 + iota_C*c_hat > 0,,E19,False,exploratory
+W_max,W_max,model,plasticity,Upper bound of synaptic strength,-,2.0,1.5,3,1.5,3,lin,A,X,N,W_max >= 1,,,False,exploratory
+W_min,W_min,model,plasticity,Lower bound of synaptic strength,-,0.3,0.2,0.8,0.2,0.8,lin,A,X,N,W_min <= 1,,,False,exploratory
+inv_tau_W1,1/tau_W1,model,plasticity,D1-type synaptic recovery rate (strictly > 0 in primary configuration),1/h,0.02,0.001,0.1,0.0,0.1,log,A,X,N,0 only in persistent-plasticity variant,,,False,exploratory
+inv_tau_W2,1/tau_W2,model,plasticity,D2-type synaptic recovery rate (strictly > 0 in primary configuration),1/h,0.02,0.001,0.1,0.0,0.1,log,A,X,N,0 only in persistent-plasticity variant,,,False,exploratory
+sigma_G,sigma_G,model,stress/reserve,Glutamate-driven stress gain,-,0.5,0,2,0,2,lin,A,X,N,,,E20,False,exploratory
+sigma_N,sigma_N,model,stress/reserve,Activity-driven stress gain,-,0.3,0,2,0,2,lin,A,X,N,,,E20,False,exploratory
+sigma_C,sigma_C,model,stress/reserve,Cytokine-driven stress gain,-,0.5,0,2,0,2,lin,A,X,N,,,E20,False,exploratory
+G_S,G_S,model,stress/reserve,Glutamate stress threshold,-,2.0,1.2,4,1.2,4,lin,A,C,N,G_S >= 1,,E20,False,exploratory
+N_S,N_S,model,stress/reserve,Activity stress threshold,-,0.6,0.3,0.9,0.3,0.9,lin,A,C,N,N_S >= Nbar0,,E20,False,exploratory
+C_S,C_S,model,stress/reserve,Cytokine stress threshold,-,0.5,0.1,2,0.1,2,lin,A,C,N,C_S >= Cy0,,E20,False,exploratory
+kappa0,kappa0,model,stress/reserve,Stress repair rate (scaled by reserve R),1/h,0.1,0.02,0.5,0.02,0.5,log,A,X,N,,,E20,False,exploratory
+K_S,K_S,model,stress/reserve,Stress saturation constant,-,1.0,0.2,3,0.2,3,lin,A,X,N,,,E20,False,exploratory
+k_Rg,k_Rg,model,stress/reserve,Reserve refill rate,1/h,0.02,0.005,0.1,0.005,0.1,log,A,X,N,k_Rg > 0,,E20,False,exploratory
+k_Ru,k_Ru,model,stress/reserve,Reserve use rate,1/h,0.1,0,0.5,0,0.5,lin,A,X,N,,,E20,False,exploratory

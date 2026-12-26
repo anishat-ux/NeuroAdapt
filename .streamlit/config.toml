@@ -1,0 +1,18 @@
+# Local-only development server (deployment is not authorized).
+[server]
+address = "localhost"
+headless = true
+
+[client]
+toolbarMode = "minimal"   # hides the Deploy button (deployment not authorized)
+
+[browser]
+gatherUsageStats = false
+
+# Dark laboratory theme (colours mirrored in app/ui/theme.py)
+[theme]
+base = "dark"
+primaryColor = "#38BDF8"
+backgroundColor = "#0B1117"
+secondaryBackgroundColor = "#111A23"
+textColor = "#D6E2EE"

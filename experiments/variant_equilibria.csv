@@ -1,0 +1,15 @@
+variant,recalibration_identical,n_stable,n_saddles,stable_S,bistable,pulse_pattern
+S0 frozen Reference,True,2,1,"[0.0, 38.47]",True,n=1:low n=2:low n=3:s1 n=4:s1 n=5:s1 n=8:s1 n=14:s1
+k_UC = 0,True,2,1,"[0.0, 28.95]",True,n=1:low n=2:low n=3:low n=4:low n=5:low n=8:low n=14:low
+k_MS = 0,True,1,0,[0.0],False,n=1:low n=2:low n=3:low n=4:low n=5:low n=8:low n=14:low
+sigma_G = 0,True,2,1,"[0.0, 28.95]",True,n=1:low n=2:low n=3:low n=4:low n=5:low n=8:low n=14:low
+"k_UC = 0, k_MS = 0",True,1,0,[0.0],False,n=1:low n=2:low n=3:low n=4:low n=5:low n=8:low n=14:low
+"k_UC = 0, sigma_G = 0",True,2,1,"[0.0, 28.95]",True,n=1:low n=2:low n=3:low n=4:low n=5:low n=8:low n=14:low
+"k_MS = 0, sigma_G = 0",True,1,0,[0.0],False,n=1:low n=2:low n=3:low n=4:low n=5:low n=8:low n=14:low
+k_UC = k_MS = sigma_G = 0,True,1,0,[0.0],False,n=1:low n=2:low n=3:low n=4:low n=5:low n=8:low n=14:low
+L1 k_Cy = 0 (cytokine->reactivity off),False,2,1,"[0.0, 37.93]",True,n=1:low n=2:low n=3:s1 n=4:s1 n=5:s1 n=8:s1 n=14:s1
+"L2 k_Cy = 0, k_MS = 0",False,1,0,[0.0],False,n=1:low n=2:low n=3:low n=4:low n=5:low n=8:low n=14:low
+L3 k_Cy = k_MS = a_S = 0,False,1,0,[0.0],False,n=1:low n=2:low n=3:low n=4:low n=5:low n=8:low n=14:low
+L4 k_Ru = 0 (reserve not used),True,2,1,"[0.0, 6.303]",True,n=1:low n=2:low n=3:s1 n=4:s1 n=5:s1 n=8:s1 n=14:s1
+L5 nu = 0 (sensing independent of reactivity),False,2,1,"[0.0, 38.17]",True,n=1:low n=2:low n=3:s1 n=4:s1 n=5:s1 n=8:s1 n=14:s1
+L6 k_Cy = k_MS = a_S = k_Ru = nu = 0,False,1,0,[0.0],False,n=1:low n=2:low n=3:low n=4:low n=5:low n=8:low n=14:low

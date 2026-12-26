@@ -1,0 +1,43 @@
+# NeuroAdapt v1 REFERENCE configuration.
+#
+# Every value below is an EXPLORATORY placeholder, not an empirically measured value.
+# Values omitted here take the registry default (src/neuroadapt_model/registry.py).
+# This file does not claim the model is biologically validated.
+config_version: 1
+name: reference
+description: >
+  Reference (typical neural system) parameter set at the primary exploratory defaults.
+  r7 = 300 is a normalized, uncalibrated threshold ratio (not a concentration).
+
+parameters:
+  r7: 300.0          # primary high-threshold P2X7 regime (normalized, uncalibrated)
+  k_Cy: 0.02         # primary exploratory default (approved)
+  f_conv: 0.7
+  inv_tau_W1: 0.02   # strictly positive in the primary configuration
+  inv_tau_W2: 0.02
+  M: 0.0             # abstract circuit-bias parameter, default 0
+
+protocol:
+  A: 2.0
+  tau_p: 0.5
+  T_int: 24.0
+  n: 5
+  T_rec: 168.0
+  lead_in: 24.0
+
+switches:            # contested mechanisms, OFF by default
+  rho_A: "off"
+  psi2: "off"
+
+persistent_plasticity: false
+
+analysis:
+  T_conf: 24.0
+  f_rec: 0.05
+  f_band: 0.05
+
+solver:
+  method: Radau
+  rtol: 1.0e-8       # provisional until the Task 9 convergence study
+  atol: 1.0e-10
+  seed: 0

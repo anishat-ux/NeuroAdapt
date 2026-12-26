@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Mac
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large research data
+*.h5
+*.h5ad
+*.h5ad.gz
+*.hdf5
+*.loom
+*.rds
+*.RData
+*.CEL
+*.tar
+*.tar.gz
+
+# Temporary outputs and caches
+.cache/
+tmp/
+temp/

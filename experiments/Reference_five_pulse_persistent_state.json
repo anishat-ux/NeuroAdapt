@@ -1,0 +1,36 @@
+{
+  "name": "Reference_five_pulse_persistent_state",
+  "note": "Emergent result of exploratory model parameters. NOT evidence that typical human neural systems undergo the same transition.",
+  "config_hash": "57c5fec3b47f18f3bc6e0df3dd7b0d261dfa1d9d6d1c0390f0b1c6c65e5cdaf6",
+  "protocol": {
+    "n": 5,
+    "A": 2.0,
+    "T_int": 24.0,
+    "tau_p": 0.5,
+    "T_rec": 168.0
+  },
+  "solver": {
+    "method": "Radau",
+    "rtol": 1e-08,
+    "atol": 1e-10
+  },
+  "hash_exact": "d6c80b17e58d9d0848d43d976e2a4b48117661d60b3c42ec02f240869dc7f668",
+  "hash_rounded": "b22df7c663b49ddc43fb178161c9956d5eb9ca40c4d5fbc1ce6982979064d0f3",
+  "end_state": {
+    "D": 1.0,
+    "G": 2.324216657468778,
+    "Ca": 0.2839511615965084,
+    "Nu": 1.437002651263076,
+    "Ad": 1.1999351558195512,
+    "Mr": 0.7525121655676237,
+    "Cy": 1.5050084483772237,
+    "U": 0.5270154089297115,
+    "W1": 0.8761116715761694,
+    "W2": 0.9992067280577315,
+    "S": 36.75786176674141,
+    "R": 0.17045714838572784
+  },
+  "S_peak": 36.75786176674141,
+  "S_AUC": 5137.564703713417,
+  "recovery_overall_censored": true
+}

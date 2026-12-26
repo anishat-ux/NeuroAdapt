@@ -1,0 +1,16 @@
+[project]
+name = "neuroadapt-model"
+version = "0.1.0"
+description = "NeuroAdapt v1 mathematical engine (exploratory, unvalidated)"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "pyyaml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = [
+    "invariant: mathematical invariants (failure = code or math error)",
+    "directional: local mechanistic sign checks on the equations",
+    "emergent: emergent outcomes, recorded without pass/fail on direction",
+    "slow: long-running convergence or sensitivity tests",
+]

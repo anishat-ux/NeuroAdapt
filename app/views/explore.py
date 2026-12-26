@@ -1,0 +1,255 @@
+"""Explore Mode (Stage 4 Task 2).
+
+Every control writes to a protocol input or a model parameter of a run request; nothing here changes labels or graphics
+only. Model parameters are adjustable only in a hypothetical altered condition; in Reference mode they are shown at their
+frozen defaults and disabled. Simulation happens in the engine bridge; this page only collects inputs and displays results.
+"""
+import json
+
+import numpy as np
+import pandas as pd
+import streamlit as st
+
+from app.core import controls as C
+from app.core import engine_bridge as eb
+from app.core import playback as PB
+from app.core import wording as W
+from app.ui import theme as T
+from app.ui.plots import timeseries
+from app.ui.circuit_view import circuit_view
+from app.ui.state import circuit_payload_cached, run_cached
+
+SS = st.session_state
+MODULES = dict(C.GROUP_VARIABLES)
+MODULES["Stress & repair reserve"] = ("S", "R")
+
+
+# ------------------------------------------------------------------------------ state helpers (callbacks)
+def _key(p: str) -> str:
+    return f"ctl_{p}"
+
+
+def _load_protocol():
+    key = SS["ex_proto"]
+    if key != "custom":
+        for k, v in eb.protocol_by_key(key).values.items():
+            SS[_key(k)] = float(v)
+
+
+def _reset_model():
+    for c in C.CONTROLS:
+        if c.kind == "model":
+            SS[_key(c.param)] = c.default
+    SS["ctl_M"] = 0.0
+
+
+def _apply_preset(preset: str):
+    _reset_model()
+    for k, v in C.preset_values(preset).items():
+        SS[_key(k)] = v
+
+
+def _init():
+    if SS.get("ex_init"):
+        return
+    SS["ex_proto"] = "A-secondary"
+    SS["ex_altered"] = False
+    _load_protocol()
+    _reset_model()
+    SS["pb_i"], SS["pb_playing"] = None, False
+    SS["ex_init"] = True
+
+
+def _play():
+    SS["pb_playing"] = True
+    SS["pb_i"] = PB.start_index(SS.get("pb_i") or 0, SS.get("pb_n", 1))
+
+
+def _pause():
+    SS["pb_playing"] = False
+
+
+def _reset_playback():
+    SS["pb_playing"] = False
+    SS["pb_i"] = 0
+
+
+_init()
+
+# ------------------------------------------------------------------------------ header
+st.title("Explore Mode")
+st.caption(f"{W.MODEL_STATUS} {W.REFERENCE}")
+
+# ------------------------------------------------------------------------------ sidebar: inputs
+with st.sidebar:
+    T.section("1 · Condition")
+    altered = st.radio("Condition", ["Reference (frozen defaults)", "Hypothetical altered condition"],
+                       index=1 if SS["ex_altered"] else 0, label_visibility="collapsed") != "Reference (frozen defaults)"
+    SS["ex_altered"] = altered
+    if altered:
+        st.caption(W.M_BIAS + " Glial presets are hypothetical parameter perturbations, not established bipolar-disorder "
+                   "profiles.")
+        cols = st.columns(len(C.GLIAL_PRESETS))
+        for col, pre in zip(cols, C.GLIAL_PRESETS):
+            col.button(pre, on_click=_apply_preset, args=(pre,), help=C.preset_label(pre), width="stretch")
+        st.button("Reset model parameters to Reference", on_click=_reset_model, width="stretch")
+    else:
+        st.info("Reference mode: the model-parameter sliders in section 4 are intentionally disabled and show their frozen "
+                "defaults. Select **Hypothetical altered condition** above to enable them and to populate the altered "
+                "circuit panel.")
+
+    T.section("2 · Protocol preset")
+    st.selectbox("Start from", ["A-secondary", "A", "B", "custom"], key="ex_proto", on_change=_load_protocol,
+                 format_func=lambda k: k if k == "custom" else f"{k} ({eb.protocol_by_key(k).role})")
+
+    with st.form("explore_inputs"):
+        T.section("3 · Experimental inputs (protocol)")
+        proto_vals = {}
+        for group in ("Dopamine-related input", "Repeated input"):
+            st.markdown(f"**{group}**")
+            for c in (c for c in C.CONTROLS if c.group == group):
+                proto_vals[c.param] = st.select_slider(c.label, options=c.options(), key=_key(c.param),
+                                                       format_func=lambda v: f"{v:.4g}", help=c.spec.description)
+                if c.note:
+                    st.markdown(f'<div class="na-note">{c.note}</div>', unsafe_allow_html=True)
+
+        T.section("4 · Model parameters (altered condition only)")
+        M = st.select_slider("M_bias (hypothetical circuit-bias perturbation)", options=C.M_OPTIONS, key="ctl_M",
+                             disabled=not altered, format_func=lambda v: f"{v:+.2f}",
+                             help=C.REGISTRY["M"].description)
+        model_vals = {}
+        for group in C.GROUPS:
+            items = [c for c in C.CONTROLS if c.group == group and c.kind == "model"]
+            if not items:
+                continue
+            with st.expander(group, expanded=altered):
+                for c in items:
+                    model_vals[c.param] = st.select_slider(
+                        c.label, options=c.options(), key=_key(c.param), disabled=not altered,
+                        format_func=lambda v: f"{v:.4g}",
+                        help=f"{c.spec.description}. Reference (frozen default) = {c.default:g}.")
+                if items[0].note:
+                    st.markdown(f'<div class="na-note">{items[0].note}</div>', unsafe_allow_html=True)
+        submitted = st.form_submit_button("Run simulation", type="primary", width="stretch")
+
+# ------------------------------------------------------------------------------ run
+label = C.matching_protocol(proto_vals)
+req = C.request_from_values(proto_vals, model_vals, M, altered, protocol_label=label)
+if submitted or "ex_req" not in SS:
+    SS["ex_req"] = req
+    SS["pb_i"], SS["pb_playing"] = None, False
+req = SS["ex_req"]
+if req != C.request_from_values(proto_vals, model_vals, M, altered, protocol_label=label):
+    st.info("Inputs changed. Press **Run simulation** to compute them; the results below are from the last run.")
+
+ref = run_cached(req.reference())
+alt = None if req.is_reference else run_cached(req)
+if not ref.ok:
+    st.error("The Reference run failed for this protocol: " + "; ".join(ref.errors))
+    st.stop()
+if alt is not None and not alt.ok:
+    st.error("The hypothetical altered condition could not be simulated: " + "; ".join(alt.errors))
+    alt = None
+shown = alt or ref
+for wmsg in (alt.warnings if alt else []):
+    st.warning(wmsg)
+if req.protocol_label == "B":
+    st.info(W.PROTOCOL_B)
+
+# ------------------------------------------------------------------------------ outcome summary
+T.section("Run summary")
+st.markdown(
+    f'<span class="na-badge na-ref">Reference — grey dashed</span>'
+    + (f'<span class="na-badge na-alt">{alt.record["condition"]} — solid colour</span>' if alt else ""),
+    unsafe_allow_html=True)
+
+
+def _fmt(v, f="{:.4g}"):
+    return "censored" if v is None else f.format(v)
+
+
+rows = [("End state", lambda r: r.end_class.get("label", "?")), ("Peak stress S_peak", lambda r: _fmt(r.outcomes["S_peak"])),
+        ("Stress AUC", lambda r: _fmt(r.outcomes["S_AUC"])), ("Recovery time (h)", lambda r: _fmt(r.outcomes["rec_overall"], "{:.1f}")),
+        ("Glutamate peak", lambda r: _fmt(r.outcomes["G_peak"]))]
+cols = st.columns(len(rows))
+for col, (name, fn) in zip(cols, rows):
+    col.metric(name, fn(alt) if alt else fn(ref), delta=(f"Reference: {fn(ref)}" if alt else None), delta_color="off", delta_arrow="off")
+p = dict(req.protocol)
+st.caption(f"Protocol {req.protocol_label}: n = {p['n']}, A = {p['A']:g}, T_int = {p['T_int']:g} h, tau_p = {p['tau_p']:g} h, "
+           f"T_rec = {p['T_rec']:g} h. Recovery is censored after T_rec − 24 h (confirmation interval). "
+           "End state = what the no-input system does from the final state.")
+
+# ------------------------------------------------------------------------------ playback + plots
+T.section("Trajectories")
+t = shown.series["t"]
+SS["pb_n"] = len(t)
+if SS.get("pb_i") is None:
+    SS["pb_i"] = len(t) - 1
+c1, c2, c3, c4 = st.columns([1, 1, 1, 5])
+c1.button("▶ Play" if (SS["pb_i"] or 0) < len(t) - 1 else "▶ Replay", on_click=_play, disabled=SS["pb_playing"],
+          width="stretch")
+c2.button("⏸ Pause", on_click=_pause, disabled=not SS["pb_playing"], width="stretch")
+c3.button("⟲ Reset", on_click=_reset_playback, width="stretch")
+c4.markdown('<div class="na-note">Playback moves a time cursor over the already computed trajectory; pausing does not '
+            'stop or alter the solver. Playback slows during pulses because they are sampled more finely.</div>',
+            unsafe_allow_html=True)
+show_circuit = st.toggle("Show circuit schematic (driven by the same cursor)", value=True, key="ex_show_circuit")
+module = st.segmented_control("Model module", list(MODULES), default="Stress & repair reserve", key="ex_module",
+                              required=True)
+
+
+@st.fragment(run_every=PB.TICK_S if SS["pb_playing"] else None)
+def playback_view():
+    n = len(t)
+    if SS["pb_playing"]:
+        SS["pb_i"], more = PB.advance(SS["pb_i"], n, PB.frame_step(n))
+        if not more:
+            SS["pb_playing"] = False
+            st.rerun(scope="app")
+    i = st.select_slider("Model time", options=list(range(n)), key="pb_i", format_func=lambda k: f"{t[k]:.2f} h",
+                         disabled=SS["pb_playing"])
+    on = bool(shown.series["eps"][i])
+    st.markdown(f'<span class="na-badge">t = {t[i]:.2f} h</span>'
+                f'<span class="na-badge" style="color:{"#FFB000" if on else T.MUTED}">input pulse {"ON" if on else "off"}</span>',
+                unsafe_allow_html=True)
+    if show_circuit:
+        circuit_view(circuit_payload_cached(req), i, SS["pb_playing"], int(PB.TICK_S * 1000), key="ex_circuit")
+    left, right = st.columns([3, 1])
+    names = MODULES[module]
+    left.plotly_chart(timeseries(shown, names, reference=ref if alt else None, cursor=float(t[i]),
+                                 height_per=210 if len(names) < 3 else 175),
+                      width="stretch", key="ex_plot", theme=None)
+    readout = {"variable": [], "Reference": []}
+    if alt:
+        readout["altered"] = []
+    for nm in names + tuple(x for x in ("S", "N1", "N2") if x not in names):
+        readout["variable"].append(T.LABELS.get(nm, nm))
+        readout["Reference"].append(float(ref.series[nm][i]))
+        if alt:
+            readout["altered"].append(float(alt.series[nm][i]))
+    right.markdown("**State at cursor**")
+    right.dataframe(pd.DataFrame(readout), hide_index=True, width="stretch",
+                    column_config={k: st.column_config.NumberColumn(format="%.4g") for k in ("Reference", "altered")})
+
+
+playback_view()
+if module == "Astrocytic calcium response":
+    st.caption(C.CA_NOTE)
+if module == "Dopamine-related input":
+    st.caption(C.DOPAMINE_NOTE)
+
+# ------------------------------------------------------------------------------ parameter status + record
+T.section("Parameters and reproducibility")
+with st.expander("Fixed model parameters vs adjustable inputs"):
+    ov = dict(req.overrides) | ({"M": req.M} if req.M else {})
+    df = pd.DataFrame(C.fixed_parameters(ov))
+    df["changed"] = df["value in this run"] != df["Reference value"]
+    only = st.toggle("Show only adjustable / changed parameters", value=True)
+    if only:
+        df = df[(df["status"] != "fixed (frozen default)") | df["changed"]]
+    st.dataframe(df, hide_index=True, width="stretch")
+    st.caption("Protocol inputs (n, A, T_int, tau_p, T_rec) are experimental inputs and are always adjustable. "
+               "Fixed parameters, calibration anchors, derived constants and the contested switches (rho_A, psi2) are "
+               "never changed by the app.")
+with st.expander("Reproducibility record (JSON)"):
+    st.code(json.dumps({"reference": ref.record, "altered": alt.record if alt else None}, indent=2), language="json")
