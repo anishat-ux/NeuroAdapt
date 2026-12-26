@@ -62,6 +62,21 @@ def _init():
     SS["ex_init"] = True
 
 
+#: Keyed widgets whose values Explore must keep. Streamlit deletes a keyed widget's value from session state in any run where
+#: the page that owns it is not rendered (e.g. while the user is on another page), so after coming back every slider would
+#: start from its first option. A plain-dict shadow copy (`ex_saved`) is not a widget key, so it survives, and `_restore`
+#: puts the values back before the widgets are created. Only values are copied; defaults and protocols are untouched.
+_PERSISTED = ("ex_proto", "ctl_M", "ex_show_circuit", "ex_module", "pb_i") + tuple(_key(c.param) for c in C.CONTROLS)
+def _restore():
+    saved = SS.get("ex_saved", {})
+    for k in _PERSISTED:
+        if k not in SS and k in saved:
+            SS[k] = saved[k]
+def _save():
+    saved = SS.setdefault("ex_saved", {})
+    for k in _PERSISTED:
+        if k in SS:
+            saved[k] = SS[k]
 def _play():
     SS["pb_playing"] = True
     SS["pb_i"] = PB.start_index(SS.get("pb_i") or 0, SS.get("pb_n", 1))
@@ -76,6 +91,7 @@ def _reset_playback():
     SS["pb_i"] = 0
 
 
+_restore()  # before _init(): a returning user keeps their inputs; only a first visit loads the defaults
 _init()
 
 # ------------------------------------------------------------------------------ header
@@ -145,6 +161,7 @@ with st.sidebar:
                     if c.note:
                         st.markdown(f'<div class="na-note">{c.note}</div>', unsafe_allow_html=True)
         submitted = st.form_submit_button("Run simulation", type="primary", width="stretch")
+_save()
 
 # ------------------------------------------------------------------------------ run
 label = C.matching_protocol(proto_vals)
@@ -225,7 +242,7 @@ def playback_view():
                          disabled=SS["pb_playing"])
     on = bool(shown.series["eps"][i])
     st.markdown(f'<span class="na-badge">t = {t[i]:.2f} h</span>'
-                f'<span class="na-badge" style="color:{"#FFB000" if on else T.MUTED}">input pulse {"ON" if on else "off"}</span>',
+                f'<span class="na-badge" style="color:{T.PULSE_TEXT if on else T.MUTED}">input pulse {"ON" if on else "off"}</span>',
                 unsafe_allow_html=True)
     if show_circuit:
         circuit_view(circuit_payload_cached(req), i, SS["pb_playing"], int(PB.TICK_S * 1000), key="ex_circuit")
@@ -251,12 +268,13 @@ def playback_view():
         if alt:
             readout["altered"].append(float(alt.series[nm][i]))
     right.subheader("State at cursor")
-    right.dataframe(pd.DataFrame(readout), hide_index=True, width="stretch",
-                    column_config={k: st.column_config.NumberColumn(format="%.4g") for k in ("Reference", "altered")})
+    with right:
+        T.table(pd.DataFrame(readout), fmt="{:.4g}")
     if module == "Astrocytic calcium response":
         st.caption(C.CA_NOTE)
     if module == "Dopamine-related input":
         st.caption(C.DOPAMINE_NOTE)
+    _save()  # the selector and time cursor live in this fragment, which can rerun without the rest of the page
 playback_view()
 # ------------------------------------------------------------------------------ parameter status + record
 T.section("Parameters and reproducibility")
@@ -267,7 +285,7 @@ with st.expander("Fixed model parameters vs adjustable inputs"):
     only = st.toggle("Show only adjustable / changed parameters", value=True)
     if only:
         df = df[(df["status"] != "fixed (frozen default)") | df["changed"]]
-    st.dataframe(df, hide_index=True, width="stretch")
+    T.table(df, max_height="28rem")
     st.caption("Protocol inputs (n, A, T_int, tau_p, T_rec) are experimental inputs and are always adjustable. "
                "Fixed parameters, calibration anchors, derived constants and the contested switches (rho_A, psi2) are "
                "never changed by the app.")
@@ -284,4 +302,4 @@ with st.expander("What does each setting mean? (plain-language guide)"):
             with st.container(border=True):
                 PU.explanation(g.param, current=gcur.get(g.param, g.default))
 with st.expander("Advanced information (reproducibility record, JSON)"):
-    st.code(json.dumps({"reference": ref.record, "altered": alt.record if alt else None}, indent=2), language="json")
+    T.code_block(json.dumps({"reference": ref.record, "altered": alt.record if alt else None}, indent=2))

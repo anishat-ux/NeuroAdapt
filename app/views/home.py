@@ -86,4 +86,4 @@ with st.expander("Advanced information (engine version, configuration hash, repr
                  + ", ".join(k for k, v in status.items() if not v))
     st.caption("The reproducibility record (configuration hash, protocol, solver settings, trajectory hashes) for the "
                "run shown above:")
-    st.code(json.dumps(res.record, indent=2), language="json")
+    T.code_block(json.dumps(res.record, indent=2))

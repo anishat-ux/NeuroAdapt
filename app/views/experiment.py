@@ -23,7 +23,6 @@ SS = st.session_state
 
 st.title("Experiments")
 st.caption(f"{W.MODEL_STATUS} {W.REFERENCE}")
-T.apply_css()
 
 
 # ------------------------------------------------------------------------------ design the experiment (sidebar)
@@ -94,7 +93,7 @@ for lab, r in runs[1:]:
     if r.record["M_bias"]:
         bits.append(f"{PG.display('M')}: 0 → {r.record['M_bias']:+g}")
     cond_rows.append({"Condition": lab, "Parameters changed": "; ".join(bits) or "none"})
-st.dataframe(pd.DataFrame(cond_rows), hide_index=True, width="stretch")
+T.table(pd.DataFrame(cond_rows))
 st.caption(f"Protocol {pkey}: {PU.protocol_sentence(_prot.values)}.")
 # ------------------------------------------------------------------------------ outcome classification table
 T.section("Outcome classification")
@@ -108,7 +107,7 @@ for lab, r in runs:
         row[name] = _fmt(r.outcomes.get(k))
     rows.append(row)
 tbl = pd.DataFrame(rows)
-st.table(tbl.set_index("condition"))  # full-width HTML table: every heading and value is shown in full
+T.table(tbl)  # themed table: every heading and value is shown in full
 st.caption("End state = what the no-input system settles to from the final state (recovered vs persistent). "
            "Recovery time is censored when the run does not confirm recovery within T_rec − 24 h. S and R are "
            "dimensionless model indices, not biomarkers.")
@@ -122,10 +121,9 @@ import plotly.graph_objects as go  # local import; presentation only
 fig = go.Figure()
 fig.add_trace(go.Scatter(x=ref.series["t"], y=ref.series[var], mode="lines", name="Reference",
                          line=dict(width=1.6, dash="dash", color=T.REFERENCE)))
-palette = ["#FF9F1C", "#B388FF", "#4ADE80", "#F472B6", "#38BDF8", "#FB7185"]
 for i, (lab, r) in enumerate(runs[1:]):
     fig.add_trace(go.Scatter(x=r.series["t"], y=r.series[var], mode="lines", name=lab,
-                             line=dict(width=1.9, color=palette[i % len(palette)])))
+                             line=dict(width=1.9, color=T.condition_color(i))))
 for a, b in ref.pulses:
     fig.add_vrect(x0=a, x1=b, fillcolor=T.PULSE, line_width=0, layer="below")
 fig.update_layout(template=T.TEMPLATE, height=430, margin=dict(l=60, r=20, t=50, b=70),
@@ -167,4 +165,4 @@ c2.download_button("Trajectories (CSV)", traj_df.to_csv(index=False), file_name=
 c3.download_button("Reproducibility records (JSON)", json.dumps(records, indent=2),
                    file_name=f"experiment_{pkey}_records.json", mime="application/json", width="stretch")
 with st.expander("Reproducibility records (config hash, protocol, solver, trajectory hashes)"):
-    st.code(json.dumps(records, indent=2), language="json")
+    T.code_block(json.dumps(records, indent=2))

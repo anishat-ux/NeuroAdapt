@@ -3,6 +3,8 @@ The documentation comes from `app.core.modules` (traced against equations.py / a
 engine twice through the bridge (Reference and the module's controls scaled by the chosen ratio) and subtracts the
 engine's own outputs. No equation, value or output is created or adjusted here.
 """
+import json
+
 import pandas as pd
 import streamlit as st
 from app.core import controls as C
@@ -35,7 +37,7 @@ st.info("**Display-only selectors.** The *Variables shown* selector on Explore t
 summary = pd.DataFrame([{
     "Module": m.title, "What the implementation does": m.status_label,
     "Controls": M.param_names(m), "Variables it acts on most directly": ", ".join(m.primary)} for m in M.MODULES])
-st.dataframe(summary, hide_index=True, width="stretch")
+T.table(summary)
 st.caption("Verified by tracing the equations and by running the engine with each module's controls changed "
            "(Reference vs modified, below).")
 
@@ -44,7 +46,7 @@ T.section("Module details")
 key = st.segmented_control("Module", [m.key for m in M.MODULES], default=M.MODULES[0].key, required=True, key="mod_pick",
                            label_visibility="collapsed")
 mod = M.BY_KEY[key]
-badge = {"protocol": "#FFD166", "parameters": "#4ADE80", "observational": "#38BDF8", "always_on": "#B388FF"}[mod.status]
+badge = T.status_color(mod.status)
 with st.container(border=True):
     st.subheader("1 · Biological mechanism")
     st.markdown(mod.mechanism)
@@ -52,10 +54,9 @@ with st.container(border=True):
     st.markdown(mod.function)
     st.subheader("3 · Parameters involved")
     if mod.params:
-        st.dataframe(pd.DataFrame([{
+        T.table(pd.DataFrame([{
             "Parameter": PG.GUIDE[p].name, "Symbol": p, "Unit": PG.GUIDE[p].unit, "Registry default": PG.GUIDE[p].default,
-            "Allowed range": f"{PG.GUIDE[p].bounds[0]:g} to {PG.GUIDE[p].bounds[1]:g}"} for p in mod.params]),
-            hide_index=True, width="stretch")
+            "Allowed range": f"{PG.GUIDE[p].bounds[0]:g} to {PG.GUIDE[p].bounds[1]:g}"} for p in mod.params]))
     else:
         st.markdown("None: this module has no adjustable parameter.")
     st.markdown(f"**Equations affected.** {mod.equations}")
@@ -104,11 +105,11 @@ for w in alt.warnings:
     st.warning(w)
 
 T.subsection("2 · Settings compared")
-st.dataframe(pd.DataFrame([{
+T.table(pd.DataFrame([{
     "Control": PG.display(c.param), "Reference value": c.reference, "Modified value": c.modified,
     "Unit": PG.GUIDE[c.param].unit,
     "Note": "moved to the edge of the allowed range" if c.clamped else ("unchanged (already at the limit)" if c.modified == c.reference else "")}
-    for c in changes]), hide_index=True, width="stretch")
+    for c in changes]))
 st.caption("Everything not listed stays at its frozen Reference value.")
 
 var_rows = M.variable_differences(ref, alt)
@@ -135,8 +136,7 @@ def _cell(x):
     return "censored" if x is None else (x if isinstance(x, str) else f"{x:.4g}")
 odf = pd.DataFrame([{"Outcome": r["outcome"], "Reference": _cell(r["Reference"]), "Modified": _cell(r["modified"]),
                      "Modified − Reference": r["difference"], "Changed": r["changed"]} for r in out_rows])
-st.dataframe(odf, hide_index=True, width="stretch",
-             column_config={"Modified − Reference": st.column_config.NumberColumn(format="%.4g")})
+T.table(odf, fmt="{:.4g}")
 st.caption("Recovery time is empty when the engine could not confirm recovery within the run (censored). Differences "
            "come directly from the engine outputs of the two runs.")
 
@@ -146,8 +146,7 @@ vdf = pd.DataFrame([{
     "Reference final": r["ref_final"], "Modified final": r["mod_final"],
     "Max |difference| over time": r["max_abs_diff"], "Changed": r["changed"],
     "In this module": r["variable"] in mod.primary} for r in var_rows])
-st.dataframe(vdf, hide_index=True, width="stretch", column_config={
-    c: st.column_config.NumberColumn(format="%.4g") for c in vdf.columns if c not in ("Variable", "Changed", "In this module")})
+T.table(vdf, fmt="{:.4g}")
 if all(r["max_abs_diff"] is None for r in var_rows):
     st.caption("This module changes the pulse schedule, so the two runs have different time grids: changes are judged "
                "from peak and final values instead of a pointwise difference.")
@@ -170,4 +169,4 @@ if M._same_grid(ref, alt):
     st.caption("Difference plot of the module's own variables plus up to three changed downstream variables. A flat "
                "line at zero marked 'numerically zero' means the module has no effect on that variable.")
 with st.expander("Reproducibility record of the two runs"):
-    st.json({"reference": ref.record, "modified": alt.record})
+    T.code_block(json.dumps({"reference": ref.record, "modified": alt.record}, indent=2))

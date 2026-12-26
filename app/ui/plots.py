@@ -86,7 +86,7 @@ def add_pulses(fig: go.Figure, pulses: Sequence[Tuple[float, float]], label_row_
         fig.add_vline(x=a, line=dict(color=T.PULSE_LINE, width=1), layer="below")
         if label_row_top:
             fig.add_annotation(x=a, y=1.0, xref="x", yref="paper", yanchor="bottom", text=pulse_label(k, len(pulses)), showarrow=False, yshift=26,
-                               font=dict(size=10, color="#FFB000"), name="pulse")
+                               font=dict(size=10, color=T.PULSE_TEXT), name="pulse")
 
 
 def _style(fig: go.Figure, n_rows: int, height_per: int, title: str) -> None:

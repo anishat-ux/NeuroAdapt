@@ -13,10 +13,11 @@ if str(ROOT) not in sys.path:
 
 import streamlit as st  # noqa: E402
 
-from app.ui.theme import apply_css  # noqa: E402
+from app.ui.theme import apply_css, init_theme, theme_toggle  # noqa: E402
 
 st.set_page_config(page_title="NeuroAdapt (exploratory model)", layout="wide")
-apply_css()
+init_theme()   # session-state theme (default Dark; ?theme=light opens in Light)
+apply_css()    # the single stylesheet for the active mode
 
 VIEWS = Path(__file__).parent / "views"
 pages = [
@@ -28,4 +29,7 @@ pages = [
     st.Page(VIEWS / "visualize.py", title="Results & Visualizations"),
     st.Page(VIEWS / "model_notes.py", title="About the Model"),
 ]
-st.navigation(pages).run()
+nav = st.navigation(pages)
+with st.sidebar:
+    theme_toggle()  # same place on every page, directly under the page list
+nav.run()

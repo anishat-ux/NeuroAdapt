@@ -65,7 +65,7 @@ st.caption("Display only: the group chooses which variables are plotted; it does
 with st.container(border=True):
     st.subheader(g.title)
     if gkey == "B":
-        st.markdown('<span class="na-badge" style="color:#38BDF8">Ca is observational: no downstream effect '
+        st.markdown(f'<span class="na-badge" style="color:{T.ACCENT_TEXT}">Ca is observational: no downstream effect '
                     '(rho_A = 0)</span>', unsafe_allow_html=True)
     st.markdown(f"**What it shows.** {g.what}\n\n**Why it is in the model.** {g.why}\n\n"
                 f"**Increase / decrease.** {g.direction}\n\n**Limitations.** {g.limits}")
@@ -119,7 +119,7 @@ if gkey == "E":
 
     table = {"Reference": _rec_col(ref)} | ({"Hypothetical altered": _rec_col(alt)} if alt else {})
     st.markdown("Recovery time after the last pulse (h), from the engine")
-    st.dataframe(pd.DataFrame(table), width="stretch")
+    T.table(pd.DataFrame(table).rename_axis("quantity").reset_index())
 
 # ------------------------------------------------------------------------------ definitions
 with st.expander("Variable definitions, normalization and data sources"):
@@ -127,7 +127,7 @@ with st.expander("Variable definitions, normalization and data sources"):
                 "'x Reference baseline' means normalized so the Reference resting value is 1; 'fraction (0-1)' is an "
                 "occupancy or bounded fraction; 'dimensionless index' has no physical unit. None is a measured clinical "
                 "biomarker.")
-    st.dataframe(pd.DataFrame([{"variable": V.BY_NAME[n].label, "engine name": n, "kind": V.BY_NAME[n].kind,
-                                "scale": V.BY_NAME[n].scale, "meaning": V.BY_NAME[n].meaning,
-                                "equation / expression": V.BY_NAME[n].equation, "data source": V.BY_NAME[n].source}
-                               for n in g.variables]), hide_index=True, width="stretch")
+    T.table(pd.DataFrame([{"variable": V.BY_NAME[n].label, "engine name": n, "kind": V.BY_NAME[n].kind,
+                           "scale": V.BY_NAME[n].scale, "meaning": V.BY_NAME[n].meaning,
+                           "equation / expression": V.BY_NAME[n].equation, "data source": V.BY_NAME[n].source}
+                          for n in g.variables]))

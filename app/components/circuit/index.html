@@ -10,13 +10,14 @@
   between samples, no independent behaviour. The playback cursor comes from Python (one clock for plots and canvas).
 -->
 <style>
-  html, body { margin: 0; padding: 0; background: #0B1117; color: #D6E2EE;
+  :root { --bg: #0B1117; --text: #D6E2EE; --muted: #8B9AAB; }   /* defaults (Dark); Python sends the active theme */
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
                font-family: Inter, "Segoe UI", Roboto, sans-serif; }
   #wrap { padding: 4px 2px 0 2px; }
   canvas { display: block; width: 100%; }
-  #legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: #8B9AAB; padding: 14px 4px 10px 4px; }
+  #legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted); padding: 14px 4px 10px 4px; }
   .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -2px; }
-  #note { font-size: 12px; color: #8B9AAB; padding: 0 4px 14px 4px; line-height: 1.55; }
+  #note { font-size: 12px; color: var(--muted); padding: 0 4px 14px 4px; line-height: 1.55; }
 </style>
 </head>
 <body>
@@ -34,7 +35,7 @@ const ctx = cv.getContext("2d");
 const store = {};          // hash -> payload (payload is sent once per run)
 let args = null, payload = null, shown = 0, queue = [], timer = null, lastNeed = null;
 const COL = { bg: "#0B1117", panel: "#111A23", grid: "#22303F", text: "#D6E2EE", muted: "#8B9AAB",
-              ref: "#9AA5B1", alt: "#E2E8F0", pulse: "#FFB000" };
+              ref: "#9AA5B1", alt: "#E2E8F0", pulse: "#FFB000", node: "#1B2733", onFill: "#0B1117" };
 let FAM = {};               // family colours from Python (same as Plotly)
 
 // ------------------------------------------------------------------ Streamlit component protocol
@@ -49,9 +50,16 @@ window.addEventListener("message", (ev) => {
 });
 send("streamlit:componentReady", { apiVersion: 1 });
 
+// Active Light/Dark palette from Python (display colours only); falls back to the Dark defaults above.
+function applyTheme(t) {
+  if (t) Object.keys(t).forEach((k) => { if (typeof t[k] === "string") COL[k] = t[k]; });
+  const r = document.documentElement.style;
+  r.setProperty("--bg", COL.bg); r.setProperty("--text", COL.text); r.setProperty("--muted", COL.muted);
+}
 function onRender(a) {
   args = a;
   FAM = a.colors || {};
+  applyTheme(a.theme);
   legend();
   if (a.payload) { store[a.hash] = a.payload; }
   const p = store[a.hash];
@@ -191,7 +199,7 @@ function drawPanel(x0, y0, w, h, c, st, pulse) {
   text("G " + fmt(R.G) + " ×ref", asX, asY + h * 0.13 + 16, { align: "center", color: FAM.glutamate, size: 11 });
 
   // cortical input + synapses (W1, W2): thickness = W level
-  rrect(cxX - 52, cxY - 15, 104, 30, 6, "#1B2733", COL.muted, 1);
+  rrect(cxX - 52, cxY - 15, 104, 30, 6, COL.node, COL.muted, 1);
   text("Cortical input", cxX, cxY + 4, { align: "center", size: 11.5 });
   const syn = (tx, ty, id, varName, colr) => {
     const wv = na(L, id) ? 0 : lv(L, id);
@@ -206,7 +214,7 @@ function drawPanel(x0, y0, w, h, c, st, pulse) {
 
   // dopamine input pathway (D): modulatory, dashed; brighter/wider with (D - 1)/A
   const dl = na(L, "dopamine") ? 0 : lv(L, "dopamine");
-  rrect(daX - 62, daY - 15, 124, 30, 6, pulse.on ? rgba(FAM.dopamine, 0.28) : "#1B2733",
+  rrect(daX - 62, daY - 15, 124, 30, 6, pulse.on ? rgba(FAM.dopamine, 0.28) : COL.node,
         pulse.on ? FAM.dopamine : rgba(FAM.dopamine, 0.6), pulse.on ? 2 : 1);
   text("Dopamine input D", daX, daY + 4, { align: "center", size: 11.5, color: FAM.dopamine });
   for (const [tx, ty] of [[d1X, d1Y], [d2X, d2Y]]) {
@@ -223,8 +231,8 @@ function drawPanel(x0, y0, w, h, c, st, pulse) {
   const pop = (x, y, id, colr, name, val) => {
     const v = lv(L, id);
     circle(x, y, rN, v === null ? COL.grid : rgba(colr, 0.12 + 0.85 * v), colr, 2);
-    text(name, x, y - 2, { align: "center", bold: true, size: 12.5, color: v !== null && v > 0.55 ? "#0B1117" : COL.text });
-    text(fmt(val), x, y + 14, { align: "center", size: 11.5, color: v !== null && v > 0.55 ? "#0B1117" : COL.text });
+    text(name, x, y - 2, { align: "center", bold: true, size: 12.5, color: v !== null && v > 0.55 ? COL.onFill : COL.text });
+    text(fmt(val), x, y + 14, { align: "center", size: 11.5, color: v !== null && v > 0.55 ? COL.onFill : COL.text });
   };
   pop(d1X, d1Y, "n1", FAM.d1, "D1 · N1", R.N1);
   pop(d2X, d2Y, "n2", FAM.d2, "D2 · N2", R.N2);
@@ -244,7 +252,7 @@ function drawPanel(x0, y0, w, h, c, st, pulse) {
   const halo = (x, y, id, colr, label, val) => {
     const v = lv(L, id);
     circle(x, y, 18 + 10 * (v || 0), v === null ? null : rgba(colr, 0.08 + 0.6 * v));
-    circle(x, y, 12, "#1B2733", colr, 1.5);
+    circle(x, y, 12, COL.node, colr, 1.5);
     text(label, x, y + 4, { align: "center", size: 11, bold: true, color: colr });
     text(fmt(val) + " ×ref", x, y + 42, { align: "center", size: 10.5, color: colr });
   };
@@ -277,7 +285,7 @@ function drawPanel(x0, y0, w, h, c, st, pulse) {
   const gauge = (y, id, label, colr, val, scale) => {
     const v = lv(L, id);
     text(label + "  " + fmt(val), gx, y - 6, { size: 11, color: colr, bold: true });
-    rrect(gx, y, gw, 10, 4, "#1B2733", COL.grid, 1);
+    rrect(gx, y, gw, 10, 4, COL.node, COL.grid, 1);
     if (v !== null && v > 0) rrect(gx, y, Math.max(2, gw * v), 10, 4, colr);
     text(scale, gx, y + 23, { size: 9.5, color: COL.muted });
   };

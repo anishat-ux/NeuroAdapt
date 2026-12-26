@@ -21,7 +21,7 @@ def component_args(payload: dict, cursor: int, playing: bool, tick_ms: int, have
     """Arguments sent to the browser on this run (pure; tested)."""
     h = payload.get("hash", "none")
     return {"payload": payload if have_hash != h else None, "hash": h, "cursor": int(cursor), "playing": bool(playing),
-            "tick_ms": int(tick_ms), "colors": dict(T.FAMILY_COLORS)}
+            "tick_ms": int(tick_ms), "colors": dict(T.FAMILY_COLORS), "theme": T.circuit_palette()}
 
 
 def circuit_view(payload: dict, cursor: int, playing: bool, tick_ms: int, key: str = "circuit"):
