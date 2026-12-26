@@ -178,13 +178,13 @@ _GUIDE = (
                "Slower clearance, so adenosine Ad rises.",
                "A one-way linear rate; real transport is bidirectional and was not calibrated."),
     ParamGuide("r7", "P2X7/P2Y12 activation-threshold ratio", CATEGORIES[3], "model",
-               "algebra x7 (P2X7-type activation uses K_7 = r7·K_12), feeding equation E6",
+               "P2X7-type activation x7 = Nu²/(K_7² + Nu²) with K_7 = r7·K_12 (algebra.py), which enters equation E6 (microglial reactivity)",
                "How much higher the P2X7-type (inflammatory) activation threshold is than the P2Y12-type sensing threshold.",
                "A higher threshold ratio: P2X7-type activation needs more nucleotide, so inflammatory drive is harder to trigger.",
                "A lower ratio: P2X7-type activation triggers more readily.",
                "A NORMALIZED ratio, NOT an experimentally established affinity or concentration; uncalibrated."),
     ParamGuide("s_M", "Microglial nucleotide sensing capacity", CATEGORIES[3], "model",
-               "algebra Mp = s_M·y12·(1 − nu·Mr), feeding equation E4",
+               "microglial sensing engagement Mp = s_M·y12·(1 − nu·Mr) (algebra.py), which scales ectonucleotidase conversion in equations E4/E5",
                "How strongly surveilling microglia sense extracellular nucleotides (P2Y12-type).",
                "Stronger sensing engagement Mp (and, through it, more ectonucleotidase conversion).",
                "Weaker sensing; at 0 microglial sensing engagement is removed.",
@@ -222,13 +222,13 @@ _GUIDE = (
                "Slower D2-pathway plasticity.",
                "No dedicated evidence-registry entry; a rate-based surrogate, not calibrated."),
     ParamGuide("kappa1", "D1 potentiation gain", CATEGORIES[2], "model",
-               "algebra P1 = kappa1·e1·s_DA, feeding equation E9",
+               "D1 potentiation drive P1 = kappa1·e1·s_DA (algebra.py), which enters equation E9 (dW1/dt)",
                "How strongly coincident D1 activity and dopamine potentiate (strengthen) the D1 synapse.",
                "Stronger D1 potentiation, pushing W1 upward when activity and dopamine coincide.",
                "Weaker potentiation; at 0 there is no dopamine-gated D1 potentiation.",
                "A lumped gain; not calibrated."),
     ParamGuide("lambda2", "D2 depression gain (with dopamine)", CATEGORIES[2], "model",
-               "algebra Q2 = lambda2·e2·s_DA, feeding equation E10",
+               "D2 depression drive Q2 = lambda2·e2·s_DA (algebra.py), which enters equation E10 (dW2/dt)",
                "How strongly D2 activity with dopamine depresses (weakens) the D2 synapse.",
                "Stronger D2 depression, pushing W2 downward when activity and dopamine coincide.",
                "Weaker depression; at 0 there is no dopamine-gated D2 depression.",
@@ -252,3 +252,44 @@ def by_category() -> Dict[str, Tuple[ParamGuide, ...]]:
 
 def get(param: str) -> Optional[ParamGuide]:
     return GUIDE.get(param)
+
+# --------------------------------------------------------------------------- derived quantities named in the equations
+@dataclass(frozen=True)
+class Derived:
+    """A named algebraic quantity that appears in equations but is NOT an adjustable parameter."""
+    symbol: str
+    name: str
+    formula: str  # copied from `algebra.algebraics`
+    note: str
+
+
+DERIVED: Dict[str, Derived] = {d.symbol: d for d in (
+    Derived("P1", "D1-type potentiation drive", "P1 = kappa1·e1·s_DA",
+            "Rate-weighting for strengthening the D1-type synapse W1 (equation E9): needs D1 activity above its own "
+            "baseline (e1) and a dopamine rise (s_DA). A derived quantity, not a parameter."),
+    Derived("Q1", "D1-type depression drive", "Q1 = lambda1·e1·(1 − s_DA)",
+            "Rate-weighting for weakening W1 (equation E9) when D1 activity is raised without a dopamine rise. Derived; "
+            "lambda1 is fixed in this app."),
+    Derived("P2", "D2-type potentiation drive", "P2 = psi2·e2·(1 − s_DA)",
+            "Rate-weighting for strengthening W2 (equation E10). psi2 is the contested switch and is 0 in the frozen "
+            "Reference, so P2 is identically 0 in every run of this app."),
+    Derived("Q2", "D2-type depression drive", "Q2 = lambda2·e2·s_DA",
+            "Rate-weighting for weakening the D2-type synapse W2 (equation E10) when D2 activity coincides with a "
+            "dopamine rise. Derived from the adjustable parameter lambda2."),
+)}
+
+
+def display(param: str) -> str:
+    """The one parameter label used everywhere outside sliders: 'Scientific name (symbol)'. Falls back to the engine
+    registry description for fixed parameters, and to the bare symbol only if the registry has no entry."""
+    g = GUIDE.get(param)
+    if g is not None:
+        return f"{g.name} ({g.symbol})"
+    spec = REGISTRY.get(param)
+    return f"{spec.description} ({param})" if spec is not None else param
+
+
+def preset_display(preset: str) -> str:
+    """'G1 · astrocytic glutamate-uptake capacity (V_G)': preset code plus the engine's own description."""
+    from neuroadapt_model.scenarios import PRESETS
+    return f"{preset} · {PRESETS[preset][3]}"

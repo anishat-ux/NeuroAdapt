@@ -81,6 +81,9 @@ _init()
 # ------------------------------------------------------------------------------ header
 st.title("Explore the Model")
 st.caption(f"{W.MODEL_STATUS} {W.REFERENCE}")
+st.markdown("Set the stimulation and, optionally, a hypothetical altered condition in the sidebar, press **Run "
+            "simulation**, then read the summary and graphs below. To see what each group of parameters does to the "
+            "model, open **Model Modules**.")
 
 # ------------------------------------------------------------------------------ sidebar: inputs
 with st.sidebar:
@@ -94,6 +97,8 @@ with st.sidebar:
         cols = st.columns(len(C.GLIAL_PRESETS))
         for col, pre in zip(cols, C.GLIAL_PRESETS):
             col.button(pre, on_click=_apply_preset, args=(pre,), help=C.preset_label(pre), width="stretch")
+        st.caption("  \n".join(PG.preset_display(pre) + f" — default direction: {C.preset_label(pre).split(', default direction ')[1].strip(chr(39))}"
+                              for pre in C.GLIAL_PRESETS))
         st.button("Reset model parameters to Reference", on_click=_reset_model, width="stretch")
     else:
         st.info("Reference mode: the model-parameter sliders in section 4 are intentionally disabled and show their frozen "
@@ -112,14 +117,17 @@ with st.sidebar:
             for c in (c for c in C.CONTROLS if c.group == group):
                 proto_vals[c.param] = st.select_slider(PU.slider_label(c.param), options=c.options(), key=_key(c.param),
                                                        format_func=lambda v: f"{v:.4g}", help=PU.tooltip(c.param))
+                PU.under_slider(c.param)
                 if c.note:
                     st.markdown(f'<div class="na-note">{c.note}</div>', unsafe_allow_html=True)
 
         T.section("4 · Model parameters (altered condition only)")
-        st.caption("Grouped by the biological process each affects. Each shows its plain name, symbol and unit; open a "
-                   "group for details. Adjustable only in a hypothetical altered condition.")
+        st.caption("Grouped by the biological process each affects. Each slider shows its scientific name with the "
+                   "symbol in parentheses; open a group to see what each parameter represents and what changing it does. "
+                   "Adjustable only in a hypothetical altered condition.")
         M = st.select_slider(PU.slider_label("M"), options=C.M_OPTIONS, key="ctl_M",
                              disabled=not altered, format_func=lambda v: f"{v:+.2f}", help=PU.tooltip("M"))
+        PU.under_slider("M")
         # organize model controls by biological category (param_guide), keeping engine wiring unchanged
         model_vals = {}
         model_params = [c.param for c in C.CONTROLS if c.kind == "model"]
@@ -133,6 +141,7 @@ with st.sidebar:
                     model_vals[pm] = st.select_slider(
                         PU.slider_label(pm), options=c.options(), key=_key(pm), disabled=not altered,
                         format_func=lambda v: f"{v:.4g}", help=PU.tooltip(pm))
+                    PU.under_slider(pm)
                     if c.note:
                         st.markdown(f'<div class="na-note">{c.note}</div>', unsafe_allow_html=True)
         submitted = st.form_submit_button("Run simulation", type="primary", width="stretch")
@@ -176,12 +185,15 @@ def _fmt(v, f="{:.4g}"):
 rows = [("End state", lambda r: r.end_class.get("label", "?")), ("Peak stress S_peak", lambda r: _fmt(r.outcomes["S_peak"])),
         ("Stress AUC", lambda r: _fmt(r.outcomes["S_AUC"])), ("Recovery time (h)", lambda r: _fmt(r.outcomes["rec_overall"], "{:.1f}")),
         ("Glutamate peak", lambda r: _fmt(r.outcomes["G_peak"]))]
+st.caption("S_peak = peak accumulated stress; Stress AUC = area under the stress curve; Glutamate peak = highest extracellular "
+           "glutamate (x Reference baseline). All are dimensionless model quantities.")
 cols = st.columns(len(rows))
 for col, (name, fn) in zip(cols, rows):
     col.metric(name, fn(alt) if alt else fn(ref), delta=(f"Reference: {fn(ref)}" if alt else None), delta_color="off", delta_arrow="off")
 p = dict(req.protocol)
-st.caption(f"Protocol {req.protocol_label}: n = {p['n']}, A = {p['A']:g}, T_int = {p['T_int']:g} h, tau_p = {p['tau_p']:g} h, "
-           f"T_rec = {p['T_rec']:g} h. Recovery is censored after T_rec − 24 h (confirmation interval). "
+st.caption(f"Protocol {req.protocol_label}: {p['n']} pulses (n) of dopamine stimulation intensity A = {p['A']:g}, each lasting "
+           f"{p['tau_p']:g} h (tau_p), onsets {p['T_int']:g} h apart (T_int), then a {p['T_rec']:g} h post-stimulation recovery "
+           f"period (T_rec). Recovery is censored after T_rec − 24 h (confirmation interval). "
            "End state = what the no-input system does from the final state.")
 
 # ------------------------------------------------------------------------------ playback + plots
@@ -198,11 +210,9 @@ c3.button("⟲ Reset", on_click=_reset_playback, width="stretch")
 c4.markdown('<div class="na-note">Playback moves a time cursor over the already computed trajectory; pausing does not '
             'stop or alter the solver. Playback slows during pulses because they are sampled more finely.</div>',
             unsafe_allow_html=True)
+T.subsection("Simulation timeline")
+st.caption("Move the time cursor to see the circuit and the graphs at one moment of model time.")
 show_circuit = st.toggle("Show circuit schematic (driven by the same cursor)", value=True, key="ex_show_circuit")
-module = st.segmented_control("Model module", list(MODULES), default="Stress & repair reserve", key="ex_module",
-                              required=True)
-
-
 @st.fragment(run_every=PB.TICK_S if SS["pb_playing"] else None)
 def playback_view():
     n = len(t)
@@ -219,6 +229,13 @@ def playback_view():
                 unsafe_allow_html=True)
     if show_circuit:
         circuit_view(circuit_payload_cached(req), i, SS["pb_playing"], int(PB.TICK_S * 1000), key="ex_circuit")
+    T.subsection("Graphs")
+    module = st.segmented_control("Variables shown (display only)", list(MODULES), default="Stress & repair reserve",
+                                  key="ex_module", required=True,
+                                  help="Chooses which variables are plotted below. It does not change the simulation. "
+                                       "To see what a module does to the model, open Model Modules.")
+    st.caption("Display only: this selector changes which variables are plotted, not the computation. The parameters of "
+               "each process are the sliders in the sidebar; Model Modules shows what each group changes.")
     left, right = st.columns([3, 1])
     names = MODULES[module]
     ttl = f"{module} over time" + (" — Reference (grey dashed) vs altered (solid)" if alt else " — Reference")
@@ -233,17 +250,14 @@ def playback_view():
         readout["Reference"].append(float(ref.series[nm][i]))
         if alt:
             readout["altered"].append(float(alt.series[nm][i]))
-    right.markdown("**State at cursor**")
+    right.subheader("State at cursor")
     right.dataframe(pd.DataFrame(readout), hide_index=True, width="stretch",
                     column_config={k: st.column_config.NumberColumn(format="%.4g") for k in ("Reference", "altered")})
-
-
+    if module == "Astrocytic calcium response":
+        st.caption(C.CA_NOTE)
+    if module == "Dopamine-related input":
+        st.caption(C.DOPAMINE_NOTE)
 playback_view()
-if module == "Astrocytic calcium response":
-    st.caption(C.CA_NOTE)
-if module == "Dopamine-related input":
-    st.caption(C.DOPAMINE_NOTE)
-
 # ------------------------------------------------------------------------------ parameter status + record
 T.section("Parameters and reproducibility")
 with st.expander("Fixed model parameters vs adjustable inputs"):
@@ -265,7 +279,7 @@ with st.expander("What does each setting mean? (plain-language guide)"):
         shown_here = [g for g in guides if g.param in PG.GUIDE]
         if not shown_here:
             continue
-        st.markdown(f"**{cat}**")
+        T.subsection(cat)
         for g in shown_here:
             with st.container(border=True):
                 PU.explanation(g.param, current=gcur.get(g.param, g.default))

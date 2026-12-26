@@ -120,7 +120,7 @@ VARS: Tuple[Var, ...] = (
     Var("Cy", "Cytokine state Cy", "cytokine", INDEX, "Generic pro-inflammatory cytokine level produced by reactive "
         "microglia; near 0 at the Reference baseline.", "E7"),
     Var("c_hat", "Saturating cytokine signal c_hat", "cytokine", FRAC, "Saturating transform of Cy used in reactivity "
-        "feedback, uptake suppression and plasticity gain.", "c_hat = Cy / (K_c + Cy)"),
+        "feedback, uptake suppression and the plasticity-gain term g_C (that last path is inactive at the frozen iota_C = 0).", "c_hat = Cy / (K_c + Cy)"),
     # stress / recovery
     Var("S", "Accumulated stress S", "stress", INDEX, "Abstract accumulated cellular stress: driven when glutamate, activity "
         "or cytokines exceed thresholds, repaired in proportion to the reserve R. 0 at rest.", "E11"),

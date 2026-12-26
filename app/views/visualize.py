@@ -9,6 +9,7 @@ from app.core import controls as C
 from app.core import engine_bridge as eb
 from app.core import variables as V
 from app.core import wording as W
+from app.ui import param_ui as PU
 from app.ui import theme as T
 from app.ui.plots import RECOVERY_VARS, group_figure, recovery_figure
 from app.ui.state import run_cached
@@ -31,7 +32,7 @@ else:
                       format_func=lambda k: f"{k} ({eb.protocol_by_key(k).role})", key="viz_proto")
     pre = c2.selectbox("Hypothetical glial preset", ["none"] + list(C.GLIAL_PRESETS), key="viz_preset",
                        format_func=lambda k: "none (Reference glia)" if k == "none" else C.preset_label(k))
-    Mv = c3.select_slider("M_bias (hypothetical)", options=C.M_OPTIONS, value=0.0, key="viz_M",
+    Mv = c3.select_slider(PU.slider_label("M"), options=C.M_OPTIONS, value=0.0, key="viz_M",
                           format_func=lambda v: f"{v:+.2f}")
     ov = tuple(sorted(C.preset_values(pre).items())) if pre != "none" else ()
     req = eb.RunRequest.from_named(pk, M=float(Mv), overrides=ov)
@@ -49,8 +50,8 @@ shown = alt or ref
 p = dict(req.protocol)
 st.markdown('<span class="na-badge na-ref">Reference — grey dashed</span>'
             + (f'<span class="na-badge na-alt">{alt.record["condition"]} — solid colour</span>' if alt else "")
-            + f'<span class="na-badge">protocol {req.protocol_label}: n={p["n"]}, A={p["A"]:g}, T_int={p["T_int"]:g} h, '
-              f'tau_p={p["tau_p"]:g} h, T_rec={p["T_rec"]:g} h</span>', unsafe_allow_html=True)
+            + f'<span class="na-badge">protocol {req.protocol_label}</span>', unsafe_allow_html=True)
+st.caption(PU.protocol_sentence(p) + ".")
 if req.protocol_label == "B":
     st.info(W.PROTOCOL_B)
 
@@ -59,8 +60,10 @@ T.section("2 · Visualization group")
 gkey = st.segmented_control("Group", [g.key for g in V.GROUPS], default="A", required=True, key="viz_group",
                             format_func=lambda k: V.BY_GROUP[k].title, label_visibility="collapsed")
 g = V.BY_GROUP[gkey]
+st.caption("Display only: the group chooses which variables are plotted; it does not change the simulation. "
+           "See Model Modules for what each group of parameters does to the model.")
 with st.container(border=True):
-    st.markdown(f"**{g.title}**")
+    st.subheader(g.title)
     if gkey == "B":
         st.markdown('<span class="na-badge" style="color:#38BDF8">Ca is observational: no downstream effect '
                     '(rho_A = 0)</span>', unsafe_allow_html=True)
@@ -115,7 +118,7 @@ if gkey == "E":
         return out
 
     table = {"Reference": _rec_col(ref)} | ({"Hypothetical altered": _rec_col(alt)} if alt else {})
-    st.markdown("**Recovery time after the last pulse (h), from the engine**")
+    st.markdown("Recovery time after the last pulse (h), from the engine")
     st.dataframe(pd.DataFrame(table), width="stretch")
 
 # ------------------------------------------------------------------------------ definitions

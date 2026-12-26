@@ -129,9 +129,11 @@ def fixed_parameters(overrides: Dict[str, float]) -> List[dict]:
         if s.section != "model":
             continue
         adj = name in MODEL_CONTROL_PARAMS or name == "M"
-        rows.append({"parameter": name, "status": "adjustable (altered condition)" if adj else "fixed (frozen default)",
+        # scientific name first (the engine registry's own definition, verbatim), symbol second
+        rows.append({"parameter": s.description, "symbol": name,
+                     "status": "adjustable (altered condition)" if adj else "fixed (frozen default)",
                      "Reference value": s.default, "value in this run": overrides.get(name, s.default),
-                     "unit": s.unit, "description": s.description})
+                     "unit": s.unit})
     return rows
 
 

@@ -183,7 +183,8 @@ def test_pulse_markers_align_with_the_protocol_and_the_input(key):
     rects = [s for s in fig.layout.shapes if s.type == "rect"]
     assert [(s.x0, s.x1) for s in rects] == want
     labels = [a.text for a in fig.layout.annotations if a.name == "pulse"]
-    assert labels == [f"P{k}" for k in range(1, p.n + 1)]
+    assert labels == [P.pulse_label(k, p.n) for k in range(1, p.n + 1)]
+    assert all(not lab.startswith("P") or lab.startswith("Pulse ") for lab in labels)  # no bare "P1" identifiers
     t, eps = r.series["t"], r.series["eps"]
     inside = np.zeros(t.size, bool)
     for a, b in want:

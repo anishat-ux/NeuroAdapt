@@ -2,7 +2,7 @@
 
 Conventions (tested):
   * Reference condition: grey dashed line. Altered condition: solid line in the variable's family colour.
-  * Input pulses: amber band from onset to offset, a thin onset line, and a pulse number above the first panel.
+  * Input pulses: amber band from onset to offset, a thin onset line, and a pulse label ('Pulse k', or '#k' when n > 4) above the first panel.
   * x axis: model time in hours; hover shows t to 3 decimals. y axis: the variable's normalization (no physical units).
   * Builders never modify the result: the bridge returns read-only arrays and the builders only read them.
 """
@@ -76,19 +76,23 @@ def _hover(name: str) -> str:
     return "t = %{x:.3f} h<br>" + name + ": %{y:.5g}<extra></extra>"
 
 
+def pulse_label(k: int, n: int) -> str:
+    """Marker text for the k-th of n stimulation pulses: 'Pulse k', or the compact '#k' when many pulses would collide.
+    (Not to be confused with the engine's internal algebraic drives named P1/P2, which are not pulses.)"""
+    return f"Pulse {k}" if n <= 4 else f"#{k}"
 def add_pulses(fig: go.Figure, pulses: Sequence[Tuple[float, float]], label_row_top: bool = True) -> None:
     for k, (a, b) in enumerate(pulses, start=1):
         fig.add_vrect(x0=a, x1=b, fillcolor=T.PULSE, line_width=0, layer="below")
         fig.add_vline(x=a, line=dict(color=T.PULSE_LINE, width=1), layer="below")
         if label_row_top:
-            fig.add_annotation(x=a, y=1.0, xref="x", yref="paper", yanchor="bottom", text=f"P{k}", showarrow=False, yshift=22,
+            fig.add_annotation(x=a, y=1.0, xref="x", yref="paper", yanchor="bottom", text=pulse_label(k, len(pulses)), showarrow=False, yshift=26,
                                font=dict(size=10, color="#FFB000"), name="pulse")
 
 
 def _style(fig: go.Figure, n_rows: int, height_per: int, title: str) -> None:
-    fig.update_xaxes(title_text="model time (h)", row=n_rows, col=1)
+    fig.update_xaxes(title_text="model time (h)", title_standoff=10, row=n_rows, col=1)
     fig.update_layout(template=T.TEMPLATE, height=height_per * n_rows + 110, title=title,
-                      margin=dict(l=70, r=20, t=105, b=50),
+                      margin=dict(l=70, r=20, t=118, b=72),
                       legend=dict(orientation="h", yref="container", yanchor="top", y=0.995, x=1.0, xanchor="right",
                                   font=dict(size=12)),
                       hovermode="x unified")
@@ -219,13 +223,13 @@ def recovery_figure(result, reference=None, t_range: Optional[Tuple[float, float
     rec = result.recovery
     for xv, lab in ((rec["t_L"], "last pulse ends"), (rec["censor_limit"], "censoring limit")):
         fig.add_vline(x=xv, line=dict(color=T.MUTED, width=1, dash="dashdot"))
-        fig.add_annotation(x=xv, y=1.0, xref="x", yref="paper", yanchor="bottom", text=lab, showarrow=False, yshift=22,
+        fig.add_annotation(x=xv, y=1.0, xref="x", yref="paper", yanchor="bottom", text=lab, showarrow=False, yshift=26,
                            font=dict(size=10, color=T.MUTED), name="marker")
-    fig.update_xaxes(title_text="model time (h)", title_font=dict(size=11, color=T.MUTED), row=4, col=1)
-    fig.update_xaxes(title_text="model time (h)", title_font=dict(size=11, color=T.MUTED), row=3, col=2)
+    fig.update_xaxes(title_text="model time (h)", title_font=dict(size=11, color=T.MUTED), title_standoff=10, row=4, col=1)
+    fig.update_xaxes(title_text="model time (h)", title_font=dict(size=11, color=T.MUTED), title_standoff=10, row=3, col=2)
     if t_range is not None:
         fig.update_xaxes(range=list(t_range))
-    fig.update_layout(template=T.TEMPLATE, height=940, margin=dict(l=70, r=20, t=110, b=50),
+    fig.update_layout(template=T.TEMPLATE, height=940, margin=dict(l=70, r=20, t=110, b=72),
                       legend=dict(orientation="h", yref="container", yanchor="top", y=0.995, x=1.0, xanchor="right"))
     for ann in fig.layout.annotations:
         if ann.name not in ("pulse", "marker"):

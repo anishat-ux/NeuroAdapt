@@ -29,21 +29,51 @@ def slider_label(param: str) -> str:
     return f"{g.name} ({g.symbol}{unit})"
 
 
+def _engine_definition(param: str) -> str:
+    from neuroadapt_model.registry import REGISTRY
+    spec = REGISTRY.get(param)
+    return spec.description if spec is not None else ""
+def protocol_sentence(values) -> str:
+    """Readable protocol description with scientific names: 'Number of stimulation pulses (n) = 4; ...'."""
+    parts = []
+    for k in ("n", "A", "tau_p", "T_int", "T_rec"):
+        if k in values:
+            g = PG.GUIDE[k]
+            unit = " h" if g.unit == "h" else (" x baseline" if g.unit == "x baseline" else "")
+            parts.append(f"{g.name} ({k}) = {float(values[k]):g}{unit}")
+    return "; ".join(parts)
+def under_slider(param: str) -> None:
+    """Concise description shown directly under a slider: what it represents (secondary text), its technical annotation
+    (symbol, unit, default, range) and a popover with the direct effect of increasing / decreasing it."""
+    from app.ui import theme as T
+    g = PG.get(param)
+    if g is None:
+        return
+    lo, hi = g.bounds
+    T.desc(g.represents)
+    T.tech(f"<code>{g.symbol}</code> &middot; unit: {g.unit} &middot; default {g.default:g} &middot; range {lo:g}&ndash;{hi:g}")
+    with st.popover("What changing it does", width="stretch"):
+        st.markdown(f"**Increasing it.** {g.increase}\n\n**Decreasing it.** {g.decrease}\n\n"
+                    f"**Enters the model at.** {g.equation}")
+        if g.limitation:
+            st.caption("Limitation: " + g.limitation)
 def explanation(param: str, current: float | None = None) -> None:
-    """Full expandable explanation with every required field. Use inside an expander or container."""
+    """Full explanation card with every required field. Use inside an expander or container."""
     g = PG.get(param)
     if g is None:
         st.write(param)
         return
     lo, hi = g.bounds
     cur = g.default if current is None else current
+    st.markdown(f"#### {g.name}  \n<span class='na-tech'><code>{g.symbol}</code> &middot; unit: {g.unit} &middot; "
+                f"current {cur:g} (default {g.default:g}; allowed {lo:g}&ndash;{hi:g})</span>", unsafe_allow_html=True)
+    defn = _engine_definition(g.param)
     st.markdown(
-        f"**{g.name}**  ·  symbol `{g.symbol}`  ·  unit: {g.unit}\n\n"
-        f"- **Current value:** {cur:g}  (default {g.default:g}; allowed {lo:g}–{hi:g})\n"
-        f"- **Represents:** {g.represents}\n"
-        f"- **Increasing it:** {g.increase}\n"
-        f"- **Decreasing it:** {g.decrease}\n"
-        f"- **Model equation:** {g.equation}\n"
-        f"- **Evidence status:** {PG.evidence_status(g.param)}"
-        + (f"\n- **Limitation:** {g.limitation}" if g.limitation else "")
+        f"**What it represents.** {g.represents}\n\n"
+        f"**Increasing it.** {g.increase}\n\n"
+        f"**Decreasing it.** {g.decrease}\n\n"
+        f"**Where it enters the model.** {g.equation}\n\n"
+        + (f"**Engine definition** (registry, verbatim): {defn}\n\n" if defn else "")
+        + f"**Evidence status.** {PG.evidence_status(g.param)}"
+        + (f"\n\n**Limitation.** {g.limitation}" if g.limitation else "")
     )

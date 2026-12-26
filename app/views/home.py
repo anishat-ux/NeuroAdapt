@@ -25,19 +25,28 @@ st.caption(W.REFERENCE)
 T.section("Where to go")
 c1, c2, c3 = st.columns(3)
 with c1:
-    st.markdown("**Tutorial & Guide**\n\nStart here. What the circuit is, how to use the simulator, "
+    st.subheader("Tutorial & Guide")
+    st.markdown("Start here. What the circuit is, how to use the simulator, "
                 "a dictionary of every adjustable setting, and how to read the graphs.")
 with c2:
-    st.markdown("**Explore the Model**\n\nAdjust one setting at a time and compare a hypothetical altered condition "
+    st.subheader("Explore the Model")
+    st.markdown("Adjust one setting at a time and compare a hypothetical altered condition "
                 "against the Reference, with a live circuit schematic.")
 with c3:
-    st.markdown("**Experiments**\n\nRun the documented stimulation protocols, compare conditions side by side, "
+    st.subheader("Experiments")
+    st.markdown("Run the documented stimulation protocols, compare conditions side by side, "
                 "and export the results.")
-c4, c5 = st.columns(2)
+c4, c5, c6 = st.columns(3)
 with c4:
-    st.markdown("**Results & Visualizations**\n\nGrouped scientific plots for every model variable, with explanations.")
+    st.subheader("Model Modules")
+    st.markdown("What each group of parameters is wired to in the equations, and a live "
+                "Reference-versus-modified comparison.")
 with c5:
-    st.markdown("**About the Model**\n\nWhat the model does and does not claim, and its limitations.")
+    st.subheader("Results & Visualizations")
+    st.markdown("Grouped scientific plots for every model variable, with explanations.")
+with c6:
+    st.subheader("About the Model")
+    st.markdown("What the model does and does not claim, and its limitations.")
 
 # ------------------------------------------------------------------ a simple Reference demonstration
 T.section("A quick look: the Reference condition")

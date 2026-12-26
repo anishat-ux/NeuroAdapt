@@ -25,6 +25,7 @@ sections = [
     "E · Understanding the graphs",
     "F · Experiment Mode",
     "G · Scientific limitations",
+    "H · Model modules",
 ]
 choice = st.radio("Jump to", sections, horizontal=True, label_visibility="collapsed", key="tut_section")
 
@@ -32,7 +33,7 @@ choice = st.radio("Jump to", sections, horizontal=True, label_visibility="collap
 if choice == sections[0]:
     T.section("A · What is NeuroAdapt?")
     st.markdown(
-        "**NeuroAdapt is an exploratory mathematical model of neuron–glia communication.** It represents a small "
+        "NeuroAdapt is an exploratory mathematical model of neuron–glia communication. It represents a small "
         "reward-circuit module with three cell types (neurons, astrocytes, microglia) and the chemical signals between "
         "them, written as a system of differential equations.\n\n"
         "**The scientific question it explores:** when the circuit is given a *repeated dopamine-elevating stimulation*, "
@@ -52,7 +53,7 @@ elif choice == sections[1]:
     st.markdown(
         "The simulator draws a **schematic** of the modeled circuit. It shows conceptual cell populations and the "
         "signaling links that actually exist in the equations, not a literal anatomical picture.")
-    st.markdown("**Cell types and signals in the model:**")
+    st.subheader("Cell types and signals in the model")
     st.markdown(
         "- **Neurons (two populations, D1-type and D2-type).** Striatal projection neurons whose activity (N1, N2) "
         "responds to cortical input and dopamine. Their cortical synapse strengths (W1, W2) change with use.\n"
@@ -68,13 +69,14 @@ elif choice == sections[1]:
         "converted to **adenosine** (Ad) and sensed by microglia; adenosine feeds back onto neurons (A1) and the D2 "
         "pathway (A2A)."
     )
-    st.markdown("**Relationships represented (closed loop):** dopamine and cortical input drive neuronal activity → "
+    st.markdown("The relationships represented form a closed loop: dopamine and cortical input drive neuronal activity → "
                 "activity and stress release nucleotides → nucleotides are sensed by microglia and converted to "
                 "adenosine → microglial reactivity and cytokines rise → cytokines and glutamate feed accumulated stress "
                 "→ stress is repaired in proportion to a repair reserve. Synapse strengths change through a "
                 "dopamine-gated plasticity rule.")
     with st.container(border=True):
-        st.markdown("**Circuit legend (same colours as the schematic):**")
+        st.subheader("Circuit legend")
+        st.caption("Same colours as the schematic.")
         fam = T.FAMILY_COLORS
         legend = [("Dopamine input (D)", "dopamine"), ("D1-type neuron / synapse W1", "d1"),
                   ("D2-type neuron / synapse W2", "d2"), ("Glutamate (G) & uptake (U)", "glutamate"),
@@ -93,30 +95,32 @@ elif choice == sections[1]:
 elif choice == sections[2]:
     T.section("C · How to use the simulator")
     st.markdown(
-        "1. **Open 'Explore the Model'** from the sidebar.\n"
-        "2. **Start in the Reference condition.** This is the baseline with all model parameters at their frozen "
+        "1. Open 'Explore the Model' from the sidebar.\n"
+        "2. Start in the Reference condition. This is the baseline with all model parameters at their frozen "
         "defaults. The left circuit panel and the grey dashed graph lines always show the Reference.\n"
-        "3. **Choose a stimulation protocol** (section 2) or adjust the **stimulation settings** (section 3): how strong "
+        "3. Choose a stimulation protocol (section 2) or adjust the **stimulation settings** (section 3): how strong "
         "each pulse is, how long it lasts, how many pulses, and the gaps between them.\n"
-        "4. **Switch to 'Hypothetical altered condition'** (section 1) to enable the model-parameter sliders.\n"
-        "5. **Select a parameter and move its slider** (section 4). Parameters are grouped by the biological process "
+        "4. Switch to 'Hypothetical altered condition' (section 1) to enable the model-parameter sliders.\n"
+        "5. Select a parameter and move its slider (section 4). Parameters are grouped by the biological process "
         "they affect; hover a slider for a quick explanation, or open 'What does each setting mean?' for full detail.\n"
-        "6. **Press 'Run simulation'.** The engine solves the equations for both the Reference and your altered "
+        "6. Press 'Run simulation'. The engine solves the equations for both the Reference and your altered "
         "condition.\n"
-        "7. **Observe the circuit.** Two panels appear: Reference (grey dashed frame) and your altered condition (solid "
+        "7. Observe the circuit. Two panels appear: Reference (grey dashed frame) and your altered condition (solid "
         "frame). Brightness, thickness and bar length show each signal's level at the current time.\n"
-        "8. **Examine the graphs** below the circuit, and use **Play / Pause / Reset** to move a time cursor through the "
+        "8. Examine the graphs below the circuit, and use **Play / Pause / Reset** to move a time cursor through the "
         "run; the circuit and graphs move together.\n"
-        "9. **Compare and interpret:** read the Run summary (end state, peak stress, recovery time) and watch where the "
+        "9. Compare and interpret: read the Run summary (end state, peak stress, recovery time) and watch where the "
         "altered (solid) trace departs from the Reference (grey dashed)."
     )
     with st.container(border=True):
-        st.markdown("**What the buttons do**")
+        st.subheader("What the buttons do")
         st.markdown(
             "- **Run simulation** — solves the equations for the current settings (nothing updates until you press it).\n"
-            "- **G1–G4** — apply a documented hypothetical glial preset to the sliders.\n"
+            "- **G1–G4** — apply a documented hypothetical glial preset to the sliders (G1 astrocytic glutamate-uptake "
+            "capacity, G2 microglial inflammatory sensitivity, G3 microglial nucleotide sensing, G4 astrocytic calcium "
+            "response gain).\n"
             "- **Reset model parameters to Reference** — return all model sliders to their frozen defaults.\n"
-            "- **▶ Play / ⏸ Pause / ⟲ Reset** — move or stop the time cursor over the already-computed run (they do not "
+            "- ▶ Play / ⏸ Pause / ⟲ Reset — move or stop the time cursor over the already-computed run (they do not "
             "re-solve the model).\n"
             "- **Show circuit schematic** — toggle the circuit panels on or off.")
 
@@ -136,6 +140,12 @@ elif choice == sections[3]:
             total += 1
             with st.expander(f"{g.name}  ·  {g.symbol}"):
                 PU.explanation(g.param)
+    st.subheader("Quantities that appear in the equations but are not settings")
+    st.caption("These are computed inside the model from the settings above. They are listed so that symbols such as P1 "
+               "or Q2, which you may meet in the documentation, are not mistaken for sliders.")
+    for d in PG.DERIVED.values():
+        with st.expander(f"{d.name}  ·  {d.symbol}"):
+            st.markdown(f"**Formula** (from `algebra.py`): `{d.formula}`\n\n{d.note}")
     st.success(f"Dictionary covers all {total} adjustable settings "
                f"({len([g for g in PG.GUIDE.values() if g.kind == 'protocol'])} stimulation inputs, "
                f"{len([g for g in PG.GUIDE.values() if g.kind == 'model'])} model parameters, "
@@ -153,13 +163,14 @@ elif choice == sections[4]:
         "- **Solid coloured line:** the **hypothetical altered** condition. Each variable family has a consistent "
         "colour (e.g. glutamate green, microglia red, stress orange).\n"
         "- **Dotted horizontal line:** that condition's own resting baseline.\n"
-        "- **Amber vertical bands / 'P1, P2…' markers:** the **stimulation pulses** (when the input is on).\n"
+        "- Amber vertical bands labelled 'Pulse 1, Pulse 2…' (or '#1, #2…' when there are many): the stimulation "
+        "pulses (when the input is on).\n"
         "- **A trajectory rising and staying high** after the pulses means the variable did not return to baseline; "
         "**returning to the dotted line** means recovery.\n"
         "- **Comparing conditions:** look at where the solid line separates from the grey dashed line, and compare the "
         "Run-summary numbers (end state, peak stress, recovery time)."
     )
-    st.markdown("**What each plotted variable represents:**")
+    st.subheader("What each plotted variable represents")
     for g in V.GROUPS:
         st.markdown(f"*{g.title}* — " + ", ".join(f"{V.BY_NAME[n].label} (`{n}`)" for n in g.default))
 
@@ -168,31 +179,44 @@ elif choice == sections[5]:
     T.section("F · Experiment Mode")
     st.markdown(
         "**Experiments** runs the documented stimulation protocols and compares conditions side by side.\n\n"
-        "1. **Select an experiment / protocol** in the sidebar (A-secondary, A, or B — each is a documented pulse "
+        "1. Select an experiment / protocol in the sidebar (A-secondary, A, or B — each is a documented pulse "
         "train).\n"
-        "2. **Configure the comparison:** choose one or more hypothetical glial presets (G1–G4) and optionally add an "
+        "2. Configure the comparison: choose one or more hypothetical glial presets (G1–G4) and optionally add an "
         "M_bias perturbation. Each becomes one altered condition compared against the Reference.\n"
-        "3. **Press 'Run experiment'.**\n"
-        "4. **Interpret the numerical results** in the Outcome-classification table: the **end state** "
+        "3. Press 'Run experiment'.\n"
+        "4. Interpret the numerical results in the Outcome-classification table: the **end state** "
         "(recovered vs persistent), **peak stress**, **stress AUC**, peak activity, and **recovery time** "
         "(shown as 'censored' when recovery is not confirmed within the window).\n"
-        "5. **Compare trajectories** in the time-series plot and the per-variable recovery figure.\n"
-        "6. **Export results** with the download buttons: the outcome table (CSV), the trajectories (CSV), and the "
+        "5. Compare trajectories in the time-series plot and the per-variable recovery figure.\n"
+        "6. Export results with the download buttons: the outcome table (CSV), the trajectories (CSV), and the "
         "reproducibility records (JSON, with the configuration hash, protocol and solver settings)."
     )
     with st.container(border=True):
-        st.markdown("**The documented protocols:**")
+        st.subheader("The documented protocols")
         for p in eb.named_protocols():
-            st.markdown(f"- **{p.key}** — {p.role}: {p.values}. {p.note}")
+            st.markdown(f"- **{p.key}** — {p.role}: {PU.protocol_sentence(p.values)}. {p.note}")
     st.info(W.PROTOCOL_B)
 
+# ----------------------------------------------------------------------------- H
+elif choice == sections[7]:
+    T.section("H · Model modules")
+    st.markdown(
+        "A **module** is a group of settings that act on one biological process (for example astrocytic glutamate "
+        "uptake or microglial state). The model has no on/off switch for a module; changing a module's settings changes "
+        "the equations' inputs, and the effect spreads to every variable that depends on them.")
+    st.info("The selector above the graphs on **Explore the Model** and the group selector on **Results & "
+            "Visualizations** only choose which variables are plotted. They do not change the simulation.")
+    st.markdown("The **Model Modules** page documents every module (mechanism, equations, expected effects, "
+                "interpretation), states whether it is connected to the simulation, and runs a live Reference-versus-"
+                "modified comparison with the real engine. One module, astrocytic calcium, is computed but observational: "
+                "at the frozen settings nothing in the model reads it.")
 # ----------------------------------------------------------------------------- G
 else:
     T.section("G · Scientific limitations")
     st.warning(W.MODEL_STATUS)
     st.markdown(
-        "- **This is an exploratory mathematical model, not a clinically validated bipolar-disorder simulator and not "
-        "a diagnostic tool.**\n"
+        "- This is an **exploratory mathematical model**, not a clinically validated bipolar-disorder simulator and not "
+        "a diagnostic tool.\n"
         "- A model state labelled **'persistent'** is a *mathematical* property (the equations settle into a second "
         "stable state). It is **not** the same as a manic or depressive episode, and the simulator does not represent "
         "clinical mood states.\n"
