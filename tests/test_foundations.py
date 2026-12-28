@@ -158,7 +158,7 @@ def test_all_80_parameters_are_grouped_once():
 def test_each_parameter_row_is_the_registry_and_its_role_is_right(param):
     r = F.parameter_row(param)
     spec = REGISTRY[param]
-    assert r["default"] == spec.default and r["unit"] == MT.unit(spec.unit) and r["description"] == spec.description
+    assert r["default"] == spec.default and r["unit"] == MT.unit(spec.unit) and r["description"] == MT.description(param)   # registry text, display names applied (K_G)
     assert r["symbol"] == MT.inline(param) and r["hard_range"] == spec.hard_range
     assert r["switch"] == (param in AR.SWITCH_PARAMETERS)
     target = F.VIA_PROPERTY.get(param, param)

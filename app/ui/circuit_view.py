@@ -11,6 +11,7 @@ from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
 
+from app.core import display_names as DN
 from . import theme as T
 
 COMPONENT_DIR = Path(__file__).resolve().parents[1] / "components" / "circuit"
@@ -21,7 +22,8 @@ def component_args(payload: dict, cursor: int, playing: bool, tick_ms: int, have
     """Arguments sent to the browser on this run (pure; tested)."""
     h = payload.get("hash", "none")
     return {"payload": payload if have_hash != h else None, "hash": h, "cursor": int(cursor), "playing": bool(playing),
-            "tick_ms": int(tick_ms), "colors": dict(T.FAMILY_COLORS), "theme": T.circuit_palette()}
+            "tick_ms": int(tick_ms), "colors": dict(T.FAMILY_COLORS), "theme": T.circuit_palette(),
+            "labels": DN.circuit_labels()}   # display names only; the payload keeps the engine identifiers
 
 
 def circuit_view(payload: dict, cursor: int, playing: bool, tick_ms: int, key: str = "circuit"):

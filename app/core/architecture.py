@@ -732,7 +732,7 @@ def switch_cards() -> List[dict]:
         rows = [r for r in EV.rows() if p in EV.tokens(r["parameter_symbols"])]
         own = [t for t in ET.TERMS.values() if t.switch == p]
         gated = [(t, s) for t in ET.TERMS.values() for s, sw in t.disabled_sources if sw == p]
-        cards.append({"param": p, "description": spec.description, "default": float(spec.default), "unit": spec.unit,
+        cards.append({"param": p, "description": MT.description(p), "default": float(spec.default), "unit": spec.unit,
                       "kind": "abstract bias" if p == "M" else "contested switch",
                       "terms_off": [t.id for t in own], "dependencies_off": [(t.id, s) for t, s in gated],
                       "links_silenced": sorted({(s, t.destination) for t, s in gated} |
@@ -868,7 +868,7 @@ def foundations() -> Dict[str, object]:
         "helpers": {k: dict(v) for k, v in MT.EQUATION_HELPERS.items()},
         "relations": dict(MT.RELATIONS), "relation_helpers": {k: dict(v) for k, v in MT.RELATION_HELPERS.items()},
         "positive_part": MT.POSITIVE_PART,
-        "parameters": [{"name": n, "section": s.section, "group": s.group, "description": s.description, "unit": s.unit,
+        "parameters": [{"name": n, "section": s.section, "group": s.group, "description": MT.description(n), "unit": s.unit,
                         "default": s.default, "sample_range": s.sample_range, "hard_range": s.hard_range, "scale": s.scale,
                         "tier": s.tier, "value_class": s.value_class, "evidence_id": s.evidence_id,
                         "explore": explore_info(n)} for n, s in REGISTRY.items()],

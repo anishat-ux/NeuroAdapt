@@ -19,9 +19,11 @@ def tooltip(param: str) -> str:
     if g is None:
         return ""
     lo, hi = g.bounds
-    return MT.render(f"{g.name} ({g.sym}). Unit: {_unit(g)}. Range ${lo:g}$–${hi:g}$, default ${g.default:g}$. "
+    ref = MT.alias_reference(param)
+    return MT.render(f"{g.name} ({g.sym}). " + (ref + " " if ref else "") + f"Unit: {_unit(g)}. Range ${lo:g}$–${hi:g}$, default ${g.default:g}$. "
                      f"{g.represents} Increasing: {g.increase} Decreasing: {g.decrease} "
-                     f"Enters {g.equation}. Status: {PG.evidence_status(param)}.")
+                     f"Enters {g.equation}. " + (MT.alias_note(g.equation) + " " if MT.alias_note(g.equation) else "")
+                     + f"Status: {PG.evidence_status(param)}.")
 
 
 def slider_label(param: str) -> str:
@@ -36,7 +38,7 @@ def slider_label(param: str) -> str:
 def _engine_definition(param: str) -> str:
     from neuroadapt_model.registry import REGISTRY
     spec = REGISTRY.get(param)
-    return MT.render(spec.description) if spec is not None else ""
+    return MT.render(MT.description(param)) if spec is not None else ""
 
 
 def protocol_sentence(values) -> str:
@@ -62,7 +64,7 @@ def under_slider(param: str) -> None:
     T.tech(f"{g.sym} &middot; unit: {_unit(g)} &middot; default ${g.default:g}$ &middot; range ${lo:g}$–${hi:g}$")
     with st.popover("What changing it does", width="stretch"):
         T.md(f"**Increasing it.** {g.increase}\n\n**Decreasing it.** {g.decrease}\n\n"
-             f"**Enters the model at.** {g.equation}")
+             f"**Enters the model at.** {g.equation}" + (f"\n\n{MT.alias_note(g.equation)}" if MT.alias_note(g.equation) else ""))
         if g.limitation:
             T.caption("Limitation: " + g.limitation)
 
@@ -78,13 +80,46 @@ def explanation(param: str, current: float | None = None) -> None:
     cur = g.default if current is None else current
     T.md(f"#### {g.name}")
     T.tech(f"{g.sym} &middot; unit: {_unit(g)} &middot; current ${cur:g}$ (default ${g.default:g}$; allowed ${lo:g}$–${hi:g}$)")
+    if MT.alias_reference(param):
+        T.md("**Display name.** " + MT.alias_reference(param))
+    from neuroadapt_model.registry import REGISTRY
     defn = _engine_definition(g.param)
     T.md(
         f"**What it represents.** {g.represents}\n\n"
         f"**Increasing it.** {g.increase}\n\n"
         f"**Decreasing it.** {g.decrease}\n\n"
         f"**Where it enters the model.** {g.equation}\n\n"
-        + (f"**Engine definition** (registry, verbatim): {defn}\n\n" if defn else "")
+        + (f"{MT.alias_note(g.equation)}\n\n" if MT.alias_note(g.equation) else "")
+        + (f"**Engine definition** ({'registry, verbatim' if MT.description(g.param) == REGISTRY[g.param].description else 'registry, with display names'}): {defn}\n\n" if defn else "")
         + f"**Evidence status.** {PG.evidence_status(g.param)}"
         + (f"\n\n**Limitation.** {g.limitation}" if g.limitation else "")
     )
+
+
+def display_name_rows(identifiers: bool = True) -> list:
+    """Rows of the display-name reference: display name, original equation symbol, identifier used in data and exports,
+    what it is, and its existing definition (engine registry description, or the plotted-variable meaning for G)."""
+    from neuroadapt_model.registry import REGISTRY
+    from app.core import display_names as DN
+    from app.core import variables as V
+    rows = []
+    for a in DN.ALIASES:
+        defn = MT.render(MT.description(a.canonical), block=False) if a.canonical in REGISTRY else V.BY_NAME[a.canonical].meaning
+        row = {"Display name": MT.inline(a.canonical), "Equation symbol": MT.original_inline(a.canonical)}
+        if identifiers:                     # the Model Architecture page shows no code identifiers
+            row["Identifier in data and exports"] = f"`{a.canonical}`"
+        rows.append({**row, "What it is": a.kind, "Definition": defn})
+    return rows
+
+
+def display_name_reference(identifiers: bool = True) -> None:
+    """The display-name reference table with its explanation (Tutorial dictionary, Model Architecture page)."""
+    import pandas as pd
+    from app.ui import theme as T
+    from app.core import display_names as DN
+    T.caption("Six quantities are shown in the simulator under display names chosen for this app. A display name is only a "
+              "label: the model, its equations, exported data (CSV columns, JSON keys) and reproducibility records all keep the "
+              "original identifier, and equations are written with the original symbols. The display names are not "
+              "scientific terms and add no meaning of their own.")
+    T.table(pd.DataFrame(display_name_rows(identifiers)))
+    T.caption("**pD and D.** " + DN.BY_CANONICAL["tau_p"].note)

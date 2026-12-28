@@ -17,6 +17,7 @@ from __future__ import annotations
 import re
 from typing import Dict, List, Optional
 from . import engine_bridge as _eb  # noqa: F401  (puts the engine on sys.path)
+from . import display_names as DN
 from neuroadapt_model.algebra import Algebraics  # noqa: E402
 from neuroadapt_model.registry import REGISTRY  # noqa: E402
 from neuroadapt_model.state import EQUATION_OF_STATE, STATE_NAMES  # noqa: E402
@@ -73,13 +74,64 @@ def _auto(name: str) -> str:
 
 
 def latex_of(name: str) -> str:
-    """LaTeX of an engine identifier (state, algebraic quantity or parameter)."""
+    """LaTeX of an engine identifier (state, algebraic quantity or parameter) in the ORIGINAL mathematical notation.
+    Used for equations, formulas and the symbol inventory; never replaced by a display name."""
     return _auto(name)
 
 
+def label_tex(name: str) -> str:
+    """LaTeX of the symbol as shown in interface LABELS: the user-defined display name (`display_names`) if the identifier
+    has one, otherwise the original notation. Presentation only; the identifier itself is unchanged."""
+    return DN.tex_of(name) or latex_of(name)
+
+
 def inline(name: str) -> str:
-    """`$...$` markdown for an engine identifier."""
+    """`$...$` markdown for an engine identifier as an interface label (display name where one is defined)."""
+    return f"${label_tex(name)}$"
+
+
+def original_inline(name: str) -> str:
+    """`$...$` markdown in the original equation notation (never the display name)."""
     return f"${latex_of(name)}$"
+
+
+def description(name: str) -> str:
+    """User-facing description of a registry entry: the engine registry text with display names applied
+    (`display_names.DESCRIPTION_WORDING`). The registry is not modified."""
+    return DN.display_description(name, REGISTRY[name].description)
+
+
+def alias_reference(name: str) -> str:
+    """One sentence linking a display name to the original equation symbol, or '' when `name` has no display name."""
+    a = DN.BY_CANONICAL.get(name)
+    if a is None:
+        return ""
+    out = f"Display name {inline(name)}; in the model equations this is {original_inline(name)}."
+    return out + (" " + render(a.note, block=False) if a.note else "")
+
+
+_NOTE_OPEN = '<div class="na-alias-note">'
+
+
+def aliased_in(text: str) -> List[str]:
+    """Identifiers with a display name whose ORIGINAL symbol occurs in the math of `text` (`$...$` spans, or the whole
+    string when it has no `$`), in order of first appearance."""
+    spans = [m.group(1) or m.group(2) for m in re.finditer(r"\$\$(.+?)\$\$|\$(.+?)\$", text, re.S)] if "$" in text else [text]
+    out: List[str] = []
+    for tex in spans:
+        for n in symbols_in(tex):
+            if n in DN.BY_CANONICAL and n not in out:
+                out.append(n)
+    return out
+
+
+def alias_note(text: str) -> str:
+    """'Display names in this formula: $\\mathrm{exG}$ is $G$, ...' for the aliased symbols that appear in `text`, or ''
+    if there are none."""
+    names = aliased_in(text)
+    if not names:
+        return ""
+    return "Display names in this formula: " + ", ".join(f"{inline(n)} is ${latex_of(n)}$" for n in names) + "."
 
 
 def _algebraic_names() -> set:
@@ -304,18 +356,21 @@ def glue(text: str) -> str:
     return _CLOSE.sub(lambda m: m.group(1) + _WJ + m.group(2), text)
 
 
-def render(text: str, block: bool = True) -> str:
+def render(text: str, block: bool = True, original: bool = False) -> str:
     """Typeset a prose string: `[[name]]` tokens and bare engine identifiers become KaTeX; operators such as `->` become
     symbols. Existing `$...$`, `$$...$$`, code spans and HTML tags are left exactly as they are (idempotent).
     A display equation (`$$...$$`) is placed in its own `<div class="na-eq">` paragraph (`block=True`), which the stylesheet
-    makes horizontally scrollable on narrow screens; table cells pass `block=False` (no paragraphs inside a cell)."""
+    makes horizontally scrollable on narrow screens; table cells pass `block=False` (no paragraphs inside a cell).
+    `original=True` typesets tokens in the original equation notation instead of display names (text that quotes where a
+    symbol enters an equation)."""
     if not text:
         return text
 
     def one(chunk: str) -> str:
         # one pass: a `[[name]]` token or a bare identifier is typeset exactly once, never twice
         pat = re.compile(r"\[\[([A-Za-z0-9_]+)\]\]|" + _auto_pattern().pattern)
-        chunk = pat.sub(lambda m: inline(m.group(1) or m.group(2)), chunk)
+        sym = original_inline if original else inline
+        chunk = pat.sub(lambda m: sym(m.group(1) or m.group(2)), chunk)
         for rx, rep in _OPS:
             chunk = rx.sub(rep, chunk)
         return chunk
@@ -325,7 +380,10 @@ def render(text: str, block: bool = True) -> str:
         out.append(one(text[last:m.start()]))
         if m.group(0).startswith("$$") and block:
             already = text[:m.start()].rstrip().endswith(_EQ_OPEN)
-            out.append("\n\n" + m.group(0) + "\n\n" if already else f"\n\n{_EQ_OPEN}\n\n{m.group(0)}\n\n</div>\n\n")
+            noted = text[m.end():].lstrip().startswith(_NOTE_OPEN)
+            note = alias_note(m.group(0))
+            note = f"{_NOTE_OPEN}\n\n{note}\n\n</div>\n\n" if note and not noted else ""
+            out.append("\n\n" + m.group(0) + "\n\n" + note if already else f"\n\n{_EQ_OPEN}\n\n{m.group(0)}\n\n{note}</div>\n\n")
         elif m.group(0).startswith("$$"):
             out.append(m.group(0))
         else:
@@ -415,8 +473,8 @@ def tex_to_html(tex: str, italic: bool = True) -> str:
 
 
 def html(name: str) -> str:
-    """Rich-text symbol of an engine identifier for Plotly."""
-    return tex_to_html(latex_of(name))
+    """Rich-text symbol of an engine identifier for Plotly labels (display name where one is defined)."""
+    return tex_to_html(label_tex(name))
 
 
 def rich(text: str) -> str:
@@ -436,5 +494,5 @@ def condition_label(record: dict) -> str:
     if record.get("M_bias"):
         bits.append(f"${latex_of('M_bias')} = {record['M_bias']:+g}$")
     for k, v in sorted((record.get("model_overrides") or {}).items()):
-        bits.append(f"${latex_of(k)} = {v:.4g}$")
+        bits.append(f"${label_tex(k)} = {v:.4g}$")
     return head + (": " + ", ".join(bits) if bits else "")

@@ -75,14 +75,15 @@ def test_symbol_notation_examples():
               "eps_A1": r"\varepsilon_{\mathrm{A1}}", "M": r"M_{\mathrm{bias}}", "Ca": r"\mathrm{Ca}", "Gamma": r"\Gamma"}
     for name, tex in expect.items():
         assert MT.latex_of(name) == tex, name
-    assert MT.html("tau_p") == "<i>τ</i><sub><i>p</i></sub>" and MT.html("Ca") == "Ca"
+    assert MT.html("tau_Ca") == "<i>τ</i><sub>Ca</sub>" and MT.html("Ca") == "Ca"
+    assert MT.html("tau_p") == "pD"   # display name (app/core/display_names.py); latex_of above keeps the original
 
 
 def test_render_is_idempotent_and_leaves_math_code_and_html_alone():
     src = "raising [[Nu]] and K_G, V_G -> x7; $a_N = 0$ and `tau_p` <span class=\"na-ref\">W1</span> A stays A"
     once = MT.render(src)
     assert MT.render(once) == once
-    assert "$K_G$" in once and "$V_G$" in once and "$\\rightarrow$" in once and "`tau_p`" in once and "$a_N = 0$" in once
+    assert MT.inline("K_G") in once and MT.inline("V_G") in once and "$\\rightarrow$" in once and "`tau_p`" in once and "$a_N = 0$" in once
     assert "[[" not in once and "<span class=\"na-ref\">$W_1$</span>" in once and "A stays A" in once
 
 
@@ -90,7 +91,7 @@ def test_units_and_condition_labels_are_typeset():
     assert MT.unit("1/h") == r"$\mathrm{h}^{-1}$" and MT.unit("-") == "dimensionless" and MT.unit(None) == "dimensionless"
     rec = {"condition": "Hypothetical altered condition (not clinically calibrated): M_bias=+0.25, V_G=42", "M_bias": 0.25,
            "model_overrides": {"V_G": 42.0}}
-    assert MT.condition_label(rec) == r"Hypothetical altered condition (not clinically calibrated): $M_{\mathrm{bias}} = +0.25$, $V_G = 42$"
+    assert MT.condition_label(rec) == r"Hypothetical altered condition (not clinically calibrated): $M_{\mathrm{bias}} = +0.25$, $\mathrm{mxG} = 42$"
 
 
 def test_display_aligns_multi_line_equations():
@@ -291,7 +292,7 @@ def test_prose_conversion_heuristic_has_no_false_positives_and_keeps_code_and_ma
     for t in untouched:
         assert strip(MT.render(t, block=False)) == t, t
     got = strip(MT.render("Raising k_E and V_G lowers Nu, W1 and tau_p; rho_A = 0.", block=False))
-    assert got == r"Raising $k_E$ and $V_G$ lowers $\mathrm{Nu}$, $W_1$ and $\tau_p$; $\rho_A$ = 0."
+    assert got == r"Raising $k_E$ and $\mathrm{mxG}$ lowers $\mathrm{Nu}$, $W_1$ and $\mathrm{pD}$; $\rho_A$ = 0."   # display names
     for t in untouched + [got]:
         assert MT.render(MT.render(t, block=False), block=False) == MT.render(t, block=False)
 

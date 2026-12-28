@@ -237,7 +237,7 @@ def parameter_rows(key: str) -> List[Dict[str, object]]:
         spec = REGISTRY[p]
         g = PG.GUIDE.get(p)
         ev = [r["id"] for r in EV.rows() if p in EV.tokens(r["parameter_symbols"])]
-        rows.append({"param": p, "symbol": MT.inline(p), "name": g.name if g else spec.description, "unit": MT.unit(spec.unit),
+        rows.append({"param": p, "symbol": MT.inline(p), "name": g.name if g else MT.description(p), "unit": MT.unit(spec.unit),
                      "reference": None if spec.default is None else float(spec.default),
                      "reference_text": ("not set: it takes the value of " + MT.inline("K_A2A")) if spec.default is None else f"${float(spec.default):g}$ {MT.unit(spec.unit)}",
                      "where": where_used(key, p),

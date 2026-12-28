@@ -158,7 +158,7 @@ def _parameters() -> None:
                              "Role": F.ROLE_LABEL[r["role"]] + (" (switch)" if r["switch"] else ""), "Where": where,
                              "Explore": "slider" if r["explore"]["adjustable"] else "fixed"})
             T.table(pd.DataFrame(rows))
-    T.md("**Switches.** " + "; ".join(f"{MT.inline(p)}: {MT.render(REGISTRY[p].description, block=False)}, Reference value "
+    T.md("**Switches.** " + "; ".join(f"{MT.inline(p)}: {MT.render(MT.description(p), block=False)}, Reference value "
                                      f"${float(REGISTRY[p].default):g}$" for p in AR.SWITCH_PARAMETERS)
          + ". At $0$ the term or dependence each controls is present in the equations but contributes nothing; Explore keeps them at $0$. "
            "The abstract bias knob $M_{\\mathrm{bias}}$ is also $0$ in the Reference. See [Section B: switches](#mech-9).")
@@ -205,8 +205,8 @@ def _constants_input() -> None:
         T.md(f"$$ {MT.INPUT_FUNCTION[k]} $$")
     T.md(f"It enters E1 directly, with amplitude {MT.inline('A')}, and the cortical drive $$ {MT.RELATIONS['u']} $$ "
          "Because $\\varepsilon(t)$ jumps at each onset and offset, the solver integrates each piece separately (subsection G).")
-    rows = [{"Protocol": f"{r['key']} ({r['role']})", "$n$": r["values"]["n"], "$A$": r["values"]["A"], "$\\tau_p$ (h)": r["values"]["tau_p"],
-             "$T_{\\mathrm{int}}$ (h)": r["values"]["T_int"], "$T_{\\mathrm{rec}}$ (h)": r["values"]["T_rec"], "$t_{\\mathrm{lead}}$ (h)": r["lead_in"]}
+    rows = [{"Protocol": f"{r['key']} ({r['role']})", "$n$": r["values"]["n"], "$A$": r["values"]["A"], MT.inline("tau_p") + " (h)": r["values"]["tau_p"],
+             MT.inline("T_int") + " (h)": r["values"]["T_int"], "$T_{\\mathrm{rec}}$ (h)": r["values"]["T_rec"], "$t_{\\mathrm{lead}}$ (h)": r["lead_in"]}
             for r in F.protocol_rows()]
     T.table(pd.DataFrame(rows), fmt="{:g}")
     T.caption("The documented protocols. They are computational settings, not a dosing regimen; the registry records the input as an "

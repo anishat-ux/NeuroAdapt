@@ -8,6 +8,7 @@ from app.ui import explorer_section as ES
 from app.ui import foundations_section as FS
 from app.ui import interaction_sections as IS
 from app.ui import mechanism_sections as MS
+from app.ui import param_ui as PU
 from app.ui import theme as T
 
 NODE_HTML = {"pn": "", "st": "$D$", "dv": "$\\tilde{d}$", "md": "$N_1$", "ex": "$\\varepsilon(t)$"}
@@ -59,7 +60,7 @@ def _disabled_summary() -> None:
     for L in AR.graph()["links"]:
         if L["active"]:
             continue
-        sw = ", ".join(f"{MT.inline(p)} $= {float(AR.REGISTRY[p].default):g}$ ({AR.REGISTRY[p].description})" for p in L["switches"])
+        sw = ", ".join(f"{MT.inline(p)} $= {float(AR.REGISTRY[p].default):g}$ ({MT.description(p)})" for p in L["switches"])
         rows.append(f"- {sym(L['source'])} \u2192 {sym(L['destination'])} ({name_of(L['source'])} \u2192 {name_of(L['destination'])}): {sw}")
     T.md("\n".join(rows))
 
@@ -116,7 +117,7 @@ def _inspect_link(src: str, dst: str) -> None:
 
 
 def REG_DESC(p: str) -> str:
-    return AR.REGISTRY[p].description
+    return MT.description(p)
 
 
 def _inspector() -> tuple:
@@ -159,6 +160,10 @@ def main() -> None:
     st.title("Model Architecture & Mechanisms")
     T.caption("How the NeuroAdapt equations are organised and what depends on what. This page describes a simplified mathematical model, "
               "not biological reality.")
+    with st.expander("Display names and equation symbols"):
+        T.caption("Labels on this page use the app's display names; every equation and formula keeps the original symbols, "
+                  "and a note under each displayed equation links the two.")
+        PU.display_name_reference(identifiers=False)
     st.markdown('<div id="section-a"></div>', unsafe_allow_html=True)
     T.section("A \u00b7 The biological system")
     T.md("The diagram groups the model's 12 state variables by the biological structure they stand for and draws **only** the "

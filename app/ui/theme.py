@@ -299,6 +299,7 @@ div[data-testid="stMarkdownContainer"] .na-tech p { color: var(--na-tech); }
    on narrow screens instead of letting it run out of its container */
 div[data-testid="stMarkdownContainer"] .na-eq { margin: 0.5rem 0 0.9rem 0; padding: 0.2rem 0 0.35rem 0; overflow-x: auto; overflow-y: hidden; max-width: 100%; }
 div[data-testid="stMarkdownContainer"] .na-eq p { margin: 0; line-height: 1.5; white-space: nowrap; }
+div[data-testid="stMarkdownContainer"] .na-eq .na-alias-note p { white-space: normal; font-size: 0.82rem; color: var(--na-muted); margin-top: 0.15rem; }
 .katex { white-space: nowrap; }
 .na-section::before { content: ""; display: inline-block; width: 0.28rem; height: 1.05em; background: var(--na-accent);
   border-radius: 2px; margin-right: 0.6rem; vertical-align: -0.12em; }

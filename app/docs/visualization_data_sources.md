@@ -24,7 +24,7 @@ Recovery chart (group E): deviation $\lvert x(t) - x_{\mathrm{base}}\rvert$ divi
 
 | variable | kind | scale | equation | data source |
 |---|---|---|---|---|
-| Extracellular glutamate $G$ (`G`) | state | $\times$ Reference baseline | $\frac{dG}{dt} = s_G\,r - \frac{V_G\,U\,G}{K_G + G} - k_G\,G$ | State G (equation E2, `equations.py`), integrated by `simulate.simulate` (Radau, relative tolerance $10^{-8}$); sampled from the dense solution with `Trajectory.state_at`. |
+| Extracellular glutamate $\mathrm{exG}$ (`G`) | state | $\times$ Reference baseline | $\frac{dG}{dt} = s_G\,r - \frac{V_G\,U\,G}{K_G + G} - k_G\,G$ | State G (equation E2, `equations.py`), integrated by `simulate.simulate` (Radau, relative tolerance $10^{-8}$); sampled from the dense solution with `Trajectory.state_at`. |
 | Glutamate-uptake capacity $U$ (`U`) | state | $\times$ Reference baseline | $\frac{dU}{dt} = \frac{1 - U}{\tau_U} + k_{\mathrm{UG}}\,[G - G_a]_+\,(U_{\max} - U) - U\,\big(k_{\mathrm{UC}}\,[\hat{c} - c_0^{\mathrm{ref}}]_+ + k_{\mathrm{UD}}\,H_D\big),\qquad H_D = \frac{\tilde{d}}{K_{\mathrm{UD}} + \tilde{d}}$ | State U (equation E8, `equations.py`), integrated by `simulate.simulate` (Radau, relative tolerance $10^{-8}$); sampled from the dense solution with `Trajectory.state_at`. |
 | Astrocytic calcium $\mathrm{Ca}$ (observational) (`Ca`) | state | dimensionless index | $\frac{d\mathrm{Ca}}{dt} = \frac{-\mathrm{Ca} + \varphi_{\mathrm{Ca}}\Big[w_D\,\frac{\tilde{d}}{K_{\mathrm{CaD}} + \tilde{d}} + (1 - w_D)\,\frac{\tilde{g}}{K_{\mathrm{CaG}} + \tilde{g}}\Big]}{\tau_{\mathrm{Ca}}}$ | State Ca (equation E3, `equations.py`), integrated by `simulate.simulate` (Radau, relative tolerance $10^{-8}$); sampled from the dense solution with `Trajectory.state_at`. |
 

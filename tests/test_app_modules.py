@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from app.core import controls as C  # noqa: E402
 from app.core import engine_bridge as eb  # noqa: E402
+from app.core import mathtext as MT  # noqa: E402
 from app.core import modules as M  # noqa: E402
 from app.core import param_guide as PG  # noqa: E402
 from app.ui import plots as P  # noqa: E402
@@ -80,11 +81,12 @@ def test_derived_quantities_match_algebra_source():
             assert tok in line, (sym, tok, line)
 def test_display_label_uses_scientific_name_then_symbol():
     plain = lambda s: s.replace("\u2060", "")   # U+2060 (word joiner) only keeps the parentheses attached to the formula  # noqa: E731
-    assert plain(PG.display("V_G")) == "Astrocytic glutamate uptake capacity ($V_G$)"
+    assert plain(PG.display("V_G")) == r"Astrocytic glutamate uptake capacity ($\mathrm{mxG}$)"   # display name of V_G
     assert plain(PG.display("K_S")).endswith("($K_S$)") and "constant" in PG.display("K_S").lower()
 def test_fixed_parameter_table_leads_with_the_registry_name():
     rows = C.fixed_parameters({})
-    assert all(r["parameter"] == REGISTRY[r["symbol"]].description for r in rows)
+    assert all(r["parameter"] == MT.description(r["symbol"]) for r in rows)   # registry text, display names applied (K_G only)
+    assert all(r["parameter"] == REGISTRY[r["symbol"]].description for r in rows if r["symbol"] != "K_G")
 def test_frozen_files_and_config_hash_unchanged():
     assert all(eb.frozen_status().values())
 def test_modules_page_renders_and_shows_calcium_verdict():

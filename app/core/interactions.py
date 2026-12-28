@@ -228,7 +228,7 @@ def switch_rows() -> List[Dict[str, object]]:
         c = cards[p]
         whole = [L for L in links() if not L.active and p in L.switches]
         part = [L for L in links() if L.partly_disabled and p in L.switches]
-        rows.append({"param": p, "description": AR.REGISTRY[p].description, "default": float(AR.REGISTRY[p].default),
+        rows.append({"param": p, "description": MT.description(p), "default": float(AR.REGISTRY[p].default),
                      "terms_off": c["terms_off"], "dependencies_off": c["dependencies_off"], "links_disabled": whole,
                      "links_partly": part, "evidence": c["evidence"], "standings": c["standings"]})
     return rows

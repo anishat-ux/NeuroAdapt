@@ -93,7 +93,7 @@ def parameter_groups() -> List[Dict[str, object]]:
 def parameter_row(param: str) -> Dict[str, object]:
     spec = REGISTRY[param]
     g = PG.GUIDE.get(param)
-    return {"param": param, "symbol": MT.inline(param), "description": spec.description, "name": g.name if g else spec.description,
+    return {"param": param, "symbol": MT.inline(param), "description": MT.description(param), "name": g.name if g else MT.description(param),
             "default": spec.default, "unit": MT.unit(spec.unit), "hard_range": spec.hard_range, "role": role(param),
             "written_in": written_in(param), "calibration": calibration_uses(param), "switch": param in AR.SWITCH_PARAMETERS,
             "explore": AR.explore_info(param), "value_status": PG.evidence_status(param), "constraint": spec.constraint}

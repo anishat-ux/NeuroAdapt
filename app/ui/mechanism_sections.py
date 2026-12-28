@@ -154,7 +154,7 @@ def _switch_mathematics() -> None:
          "equations. In the frozen Reference every switch is $0$, so the term is identically zero (or the dependence is absent).")
     for c in AR.switch_cards():
         p = c["param"]
-        T.md(f"**{MT.inline(p)}**: {AR.REGISTRY[p].description}. Reference value ${c['default']:g}$ ({c['kind']}).")
+        T.md(f"**{MT.inline(p)}**: {MT.description(p)}. Reference value ${c['default']:g}$ ({c['kind']}).")
         if p == "M":
             T.md(f"It enters only the cortical drive: $$ {c['relation']} $$ At $M_{{\\mathrm{{bias}}}} = 0$ it has no effect on the Reference.")
             continue

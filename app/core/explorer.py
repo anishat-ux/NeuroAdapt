@@ -97,7 +97,7 @@ def parameter_rows(name: str) -> List[Dict[str, object]]:
     for p in direct_parameters(name):
         spec = REGISTRY[p]
         g = PG.GUIDE.get(p)
-        rows.append({"param": p, "symbol": MT.inline(p), "name": g.name if g else spec.description,
+        rows.append({"param": p, "symbol": MT.inline(p), "name": g.name if g else MT.description(p),
                      "reference": None if spec.default is None else float(spec.default),
                      "unit": MT.unit(spec.unit), "increase": g.increase if g else "", "decrease": g.decrease if g else "",
                      "explore": AR.explore_info(p), "slider": slider_spec(p), "value_status": PG.evidence_status(p)})

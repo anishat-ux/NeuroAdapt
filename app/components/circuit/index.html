@@ -37,6 +37,7 @@ let args = null, payload = null, shown = 0, queue = [], timer = null, lastNeed =
 const COL = { bg: "#0B1117", panel: "#111A23", grid: "#22303F", text: "#D6E2EE", muted: "#8B9AAB",
               ref: "#9AA5B1", alt: "#E2E8F0", pulse: "#FFB000", node: "#1B2733", onFill: "#0B1117" };
 let FAM = {};               // family colours from Python (same as Plotly)
+let LBL = {};               // display names from Python (app/core/display_names.py), keyed by engine identifier
 
 // ------------------------------------------------------------------ Streamlit component protocol
 function send(type, data) { window.parent.postMessage(Object.assign({ isStreamlitMessage: true, type: type }, data), "*"); }
@@ -59,6 +60,7 @@ function applyTheme(t) {
 function onRender(a) {
   args = a;
   FAM = a.colors || {};
+  LBL = a.labels || {};
   applyTheme(a.theme);
   legend();
   if (a.payload) { store[a.hash] = a.payload; }
@@ -213,7 +215,7 @@ function drawPanel(x0, y0, w, h, c, st, pulse) {
     ctx.save(); ctx.beginPath(); ctx.ellipse(asX, asY + 6, w * 0.22, h * 0.11, 0, 0, Math.PI * 2);
     ctx.fillStyle = rgba(FAM.glutamate, 0.05 + 0.5 * lv(L, "glut")); ctx.fill(); ctx.restore();
   }
-  text("G " + fmt(R.G) + " ×ref", asX, asY + h * 0.13 + 16, { align: "center", color: FAM.glutamate, size: 11 });
+  text((LBL.G || "G") + " " + fmt(R.G) + " ×ref", asX, asY + h * 0.13 + 16, { align: "center", color: FAM.glutamate, size: 11 });
 
   // cortical input + synapses (W1, W2): thickness = W level
   rrect(cxX - 52, cxY - 15, 104, 30, 6, COL.node, COL.muted, 1);
@@ -370,7 +372,7 @@ function draw() {
 // legend (static)
 function legend() {
   const items = [["d1", "D1-type population / synapse <i>W</i><sub>1</sub>"], ["d2", "D2-type population / synapse <i>W</i><sub>2</sub>"],
-                 ["dopamine", "dopamine input <i>D</i> (dashed, modulatory)"], ["glutamate", "glutamate <i>G</i>, astrocyte uptake <i>U</i>"],
+                 ["dopamine", "dopamine input <i>D</i> (dashed, modulatory)"], ["glutamate", `glutamate ${LBL.G || "<i>G</i>"}, astrocyte uptake <i>U</i>`],
                  ["calcium", "astrocytic Ca (observational)"], ["nucleotide", "nucleotides Nu, P2Y12 / P2X7 links"],
                  ["adenosine", "adenosine Ad, A1-type links (<i>a</i><sub>1</sub>)"], ["microglia", "microglia: surveillance Mp, reactivity Mr"],
                  ["cytokine", "cytokine Cy"], ["stress", "stress <i>S</i>"], ["reserve", "repair reserve <i>R</i>"]];

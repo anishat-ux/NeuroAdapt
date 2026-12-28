@@ -58,13 +58,13 @@ elif choice == sections[1]:
     T.md(
         "- **Neurons (two populations, D1-type and D2-type).** Striatal projection neurons whose activity (N1, N2) "
         "responds to cortical input and dopamine. Their cortical synapse strengths (W1, W2) change with use.\n"
-        "- **Astrocytes.** Glial cells that clear extracellular **glutamate** (G) through an uptake capacity (U), and "
+        "- **Astrocytes.** Glial cells that clear extracellular **glutamate** ([[G]]) through an uptake capacity (U), and "
         "whose **calcium** (Ca) responds to dopamine and glutamate.\n"
         "- **Microglia.** Immune cells that **sense** extracellular nucleotides (a surveillance state) and can become "
         "**reactive** (Mr), producing **cytokines** (Cy).\n"
         "- **Dopamine signaling (D).** The stimulation input; it raises the dopamine signal, which gates neuronal "
         "activity and synaptic plasticity.\n"
-        "- **Glutamate signaling (G).** Released with cortical drive, cleared by astrocytes; excess glutamate "
+        "- **Glutamate signaling ([[G]]).** Released with cortical drive, cleared by astrocytes; excess glutamate "
         "contributes to accumulated stress.\n"
         "- **Neuroimmune / purinergic signaling (Nu, Ad).** Activity and stress release **nucleotides** (Nu), which are "
         "converted to **adenosine** (Ad) and sensed by microglia; adenosine feeds back onto neurons (A1) and the D2 "
@@ -80,7 +80,7 @@ elif choice == sections[1]:
         T.caption("Same colours as the schematic.")
         fam = T.FAMILY_COLORS
         legend = [("Dopamine input (D)", "dopamine"), ("D1-type neuron / synapse W1", "d1"),
-                  ("D2-type neuron / synapse W2", "d2"), ("Glutamate (G) & uptake (U)", "glutamate"),
+                  ("D2-type neuron / synapse W2", "d2"), ("Glutamate ([[G]]) & uptake (U)", "glutamate"),
                   ("Astrocytic calcium (Ca) — observational", "calcium"), ("Nucleotides (Nu) & microglial links", "nucleotide"),
                   ("Adenosine (Ad) & A1 links", "adenosine"), ("Microglia: sensing & reactivity (Mr)", "microglia"),
                   ("Cytokines (Cy)", "cytokine"), ("Accumulated stress (S)", "stress"), ("Repair reserve (R)", "reserve")]
@@ -141,6 +141,8 @@ elif choice == sections[3]:
             total += 1
             with st.expander(f"{g.name}  ·  {g.sym}"):
                 PU.explanation(g.param)
+    T.subheader("Display names and equation symbols")
+    PU.display_name_reference()
     T.subheader("Quantities that appear in the equations but are not settings")
     T.caption("These are computed inside the model from the settings above. They are listed so that symbols such as P1 "
                "or Q2, which you may meet in the documentation, are not mistaken for sliders.")

@@ -50,7 +50,8 @@ class ParamGuide:
     def __post_init__(self):
         # typeset once at construction: `[[symbol]]` tokens and bare identifiers become KaTeX (idempotent)
         for f in ("equation", "represents", "increase", "decrease", "limitation"):
-            object.__setattr__(self, f, MT.render(getattr(self, f)))
+            # `equation` quotes where the symbol enters the model, so it keeps the original equation notation
+            object.__setattr__(self, f, MT.render(getattr(self, f), original=(f == "equation")))
     # ---- live facts pulled from the registry so they cannot drift ----
     @property
     def symbol(self) -> str:
@@ -311,7 +312,7 @@ def display(param: str) -> str:
     if g is not None:
         return MT.glue(f"{g.name} ({g.sym})")
     spec = REGISTRY.get(param)
-    return MT.glue(f"{MT.render(spec.description)} ({MT.inline(param)})") if spec is not None and MT.known(param) else param
+    return MT.glue(f"{MT.render(MT.description(param))} ({MT.inline(param)})") if spec is not None and MT.known(param) else param
 
 
 def preset_plain(preset: str) -> str:
