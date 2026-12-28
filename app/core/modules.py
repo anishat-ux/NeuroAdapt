@@ -21,13 +21,14 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 from . import controls as C
 from . import engine_bridge as eb
+from . import mathtext as MT
 from . import param_guide as PG
 from .variables import BY_NAME
 from neuroadapt_model.state import STATE_NAMES  # noqa: E402
 
-#: |difference| at or below this (relative to max(1, max|Reference|)) is reported as numerically unchanged. Same rule and
-#: value as `app.ui.plots.NOISE_ABS` (adaptive-step solver noise, not a model effect). Duplicated as a number only so
-#: this module stays free of plotting imports; a test asserts the two stay equal.
+#: |difference| at or below this (relative to max(1, max|Reference|)) is reported as numerically unchanged (adaptive-step
+#: solver noise: two runs with different step sequences differ by ~1e-9 even where the model says they are identical). The
+#: single definition: `app.ui.plots` imports it.
 NOISE_ABS = 1e-6
 
 STATUS_LABEL = {
@@ -68,82 +69,83 @@ MODULES: Tuple[Module, ...] = (
         "Dopamine-related input", "protocol", ("A", "tau_p"), C.GROUP_VARIABLES["Dopamine-related input"],
         mechanism="A repeated dopamine-elevating stimulation delivered to the circuit as rectangular pulses. It is a "
                   "generic dopamine elevation, not a specific substance, dose or release profile.",
-        function="E1 relaxes the dopamine signal D toward 1 + A while a pulse is on (eps = 1) and back to 1 when it is off: "
-                 "tau_D dD/dt = 1 + A·eps(t) − D. A sets the height and tau_p the duration of every pulse.",
-        equations="E1 directly. Through d~ = [D − 1]+ it also enters: the dopamine gate s_DA (plasticity drives P1 and Q2 in "
-                  "E9/E10), the D1 and D2 input drives I1 and I2 (D1 facilitation beta1, D2 division by beta2), the "
-                  "calcium drive in E3, and the exposure term of E8 (k_UD).",
-        expected="D peaks near 1 + A during each pulse. D1/D2 activity (N1, N2) and the dopamine gate change at once; "
-                 "synaptic strengths W1/W2 and, through activity, nucleotides follow. " + C.DOPAMINE_NOTE +
-                 " The two controls do not act alike: in protocol A-secondary, raising A alone lowered peak stress, "
-                 "whereas lengthening tau_p by x1.5 alone moved the run to the persistent state. Changing both together "
+        function="E1 relaxes the dopamine signal [[D]] toward $1 + A$ while a pulse is on ($\\varepsilon = 1$) and back to $1$ "
+                 "when it is off: $$" + MT.EQUATIONS["E1"] + "$$ [[A]] sets the height and [[tau_p]] the duration of every pulse.",
+        equations="E1 directly. Through $\\tilde{d} = [D - 1]_+$ it also enters: the dopamine gate [[s_DA]] (plasticity drives "
+                  "[[P1]] and [[Q2]] in E9/E10), the D1 and D2 input drives [[I1]] and [[I2]] (D1 facilitation [[beta1]], D2 "
+                  "division by [[beta2]]), the calcium drive in E3, and the exposure term of E8 ([[k_UD]]).",
+        expected="[[D]] peaks near $1 + A$ during each pulse. D1/D2 activity ([[N1]], [[N2]]) and the dopamine gate change at "
+                 "once; synaptic strengths [[W1]]/[[W2]] and, through activity, nucleotides follow. " + C.DOPAMINE_NOTE +
+                 " The two controls do not act alike: in protocol A-secondary, raising [[A]] alone lowered peak stress, "
+                 "whereas lengthening [[tau_p]] by $\\times 1.5$ alone moved the run to the persistent state. Changing both together "
                  "(the default in the live comparison) therefore mixes both effects; change one at a time to separate them.",
         interpretation="An abstract dopamine-elevating perturbation of a reward-circuit module. " + _FIREWALL,
-        trace="Protocol input. A and tau_p are passed to `make_protocol` and change eps(t), which the solver integrates "
-              "through E1. Verified: changing either changes D and the downstream variables.",
+        trace="Protocol input. [[A]] and [[tau_p]] are passed to `make_protocol` and change $\\varepsilon(t)$, which the solver "
+              "integrates through E1. Verified: changing either changes [[D]] and the downstream variables.",
     ),
     Module(
         "Repeated input", "protocol", ("n", "T_int", "T_rec"), C.GROUP_VARIABLES["Repeated input"],
         mechanism="How many times the stimulation is repeated, how far apart the pulses are, and how long the circuit is "
                   "observed after the last pulse.",
-        function="The schedule defines eps(t): n pulses whose onsets are T_int apart after a fixed 24 h lead-in. eps(t) "
-                 "drives E1 and the cortical drive u(t) = (1 + mu_g·M)[1 + c_cue(1 + mu_c·M)·eps(t)], so every pulse also "
-                 "carries a cue-related cortical-drive increase. T_rec only sets how long the run continues after the "
-                 "last pulse; it enters no equation.",
-        equations="eps(t) enters E1 and the release drive r (hence E2 and the input drives I1, I2). n and T_int change "
-                  "when eps = 1; T_rec changes only the simulated horizon and the recovery-time censoring limit.",
-        expected="More pulses or shorter gaps give the slow variables (U, W1, W2, Mr, Cy, S, R) less time to relax between "
-                 "pulses. T_rec changes no trajectory value before the run ends; it changes whether recovery can be "
-                 "confirmed (recovery time is censored when it cannot).",
+        function="The schedule defines $\\varepsilon(t)$: $n$ pulses whose onsets are [[T_int]] apart after a fixed $24$ h lead-in. "
+                 "$\\varepsilon(t)$ drives E1 and the cortical drive $$" + MT.RELATIONS["u"] + "$$ so every pulse also "
+                 "carries a cue-related cortical-drive increase ($c_{\\mathrm{cue}} = 0.5$). [[T_rec]] only sets how long the run "
+                 "continues after the last pulse; it enters no equation.",
+        equations="$\\varepsilon(t)$ enters E1 and the release drive $r$ (hence E2 and the input drives [[I1]], [[I2]]). $n$ and "
+                  "[[T_int]] change when $\\varepsilon = 1$; [[T_rec]] changes only the simulated horizon and the "
+                  "recovery-time censoring limit.",
+        expected="More pulses or shorter gaps give the slow variables ([[U]], [[W1]], [[W2]], [[Mr]], [[Cy]], [[S]], [[R]]) less "
+                 "time to relax between pulses. [[T_rec]] changes no trajectory value before the run ends; it changes whether "
+                 "recovery can be confirmed (recovery time is censored when it cannot).",
         interpretation="The number and spacing of repeated challenges in an abstract schedule, not a dosing regimen. "
                        + _FIREWALL,
-        trace="Protocol input. n, T_int and T_rec reach `make_protocol`. n and T_int change the pulse train; T_rec only "
-              "extends the horizon (the shared part of the trajectory is unchanged, checked in the tests).",
+        trace="Protocol input. $n$, [[T_int]] and [[T_rec]] reach `make_protocol`. $n$ and [[T_int]] change the pulse train; "
+              "[[T_rec]] only extends the horizon (the shared part of the trajectory is unchanged, checked in the tests).",
     ),
     Module(
         "Astrocytic glutamate uptake", "parameters", ("V_G", "K_G"), C.GROUP_VARIABLES["Astrocytic glutamate uptake"],
-        mechanism="Astrocytes clear extracellular glutamate with a saturable transporter-like uptake whose capacity U is "
+        mechanism="Astrocytes clear extracellular glutamate with a saturable transporter-like uptake whose capacity [[U]] is "
                   "itself a slow variable.",
-        function="Michaelis–Menten removal in E2: dG/dt = s_G·r − V_G·U·G/(K_G + G) − k_G·G. V_G is the maximal rate, K_G "
-                 "the glutamate level at half-maximal uptake.",
-        equations="E2 directly. G then enters the neuronal drives I1 and I2 (zeta·(G − 1)), the calcium drive in E3, the "
-                  "adaptive-uptake term of E8, and the glutamate stress term of E11 (sigma_G·[G − G_S]+).",
-        expected="Lower V_G or higher K_G leaves more glutamate (G higher); the opposite lowers G. Because stress is driven "
-                 "when G exceeds a threshold, this module can change whether the run recovers or settles into the "
-                 "persistent state (see the glial preset G1 in Experiments).",
+        function="Michaelis–Menten removal in E2: $$" + MT.EQUATIONS["E2"] + "$$ [[V_G]] is the maximal rate, [[K_G]] the glutamate "
+                 "level at half-maximal uptake.",
+        equations="E2 directly. [[G]] then enters the neuronal drives [[I1]] and [[I2]] ($\\zeta\\,(G - 1)$), the calcium drive in "
+                  "E3, the adaptive-uptake term of E8, and the glutamate stress term of E11 "
+                  "($\\sigma_G\\,[G - G_S]_+$).",
+        expected="Lower [[V_G]] or higher [[K_G]] leaves more glutamate ([[G]] higher); the opposite lowers [[G]]. Because stress "
+                 "is driven when [[G]] exceeds a threshold, this module can change whether the run recovers or settles into "
+                 "the persistent state (see the glial preset G1 in Experiments).",
         interpretation="Lumped astrocytic glutamate-clearance capacity. Normalized to baseline, not a concentration. "
                        + _FIREWALL,
-        trace="Connected. V_G and K_G are read by `equations.rhs` in E2; the change propagates to every other state.",
+        trace="Connected. [[V_G]] and [[K_G]] are read by `equations.rhs` in E2; the change propagates to every other state.",
     ),
     Module(
         "Astrocytic calcium response", "observational", ("phi_Ca", "tau_Ca"),
         C.GROUP_VARIABLES["Astrocytic calcium response"],
         mechanism="Astrocytic calcium rises in response to dopamine and glutamate.",
-        function="E3: tau_Ca dCa/dt = −Ca + phi_Ca[w_D·d~/(K_CaD + d~) + (1 − w_D)·g~/(K_CaG + g~)]. phi_Ca scales the "
-                 "response; tau_Ca sets its speed.",
-        equations="E3 only. The sole route out of Ca is the term rho_A·Ca in E4 (nucleotide release), and rho_A is the "
-                  "contested coupling switched OFF (0) in the frozen Reference and not adjustable in the app.",
-        expected="Only the Ca trace changes. Every other variable, and every outcome (end state, stress, recovery time), "
+        function="E3: $$" + MT.EQUATIONS["E3"] + "$$ [[phi_Ca]] scales the response; [[tau_Ca]] sets its speed.",
+        equations="E3 only. The sole route out of [[Ca]] is the term $\\rho_A\\,\\mathrm{Ca}$ in E4 (nucleotide release), and "
+                  "[[rho_A]] is the contested coupling switched OFF ($0$) in the frozen Reference and not adjustable in the app.",
+        expected="Only the [[Ca]] trace changes. Every other variable, and every outcome (end state, stress, recovery time), "
                  "is numerically identical to the Reference.",
         interpretation="Calcium is simulated and shown, but at the frozen settings it is a read-out: it influences "
                        "nothing else in the model. This is a modelling choice about a contested mechanism, not a finding "
                        "that astrocytic calcium is biologically inert.",
-        trace="Connected but terminal (observational). phi_Ca/tau_Ca are read by E3; nothing reads Ca while rho_A = 0. "
-              "Verified by the live comparison: only Ca differs from the Reference.",
+        trace="Connected but terminal (observational). [[phi_Ca]]/[[tau_Ca]] are read by E3; nothing reads [[Ca]] while "
+              "[[rho_A]] $= 0$. Verified by the live comparison: only [[Ca]] differs from the Reference.",
     ),
     Module(
         "Purinergic signaling", "parameters", ("a_N", "k_E", "k_Ad", "r7"), C.GROUP_VARIABLES["Purinergic signaling"],
         mechanism="Neuronal activity and stress release extracellular nucleotides (ATP/ADP-like), which are converted to "
                   "adenosine and cleared. Nucleotides are sensed by microglia through a sensitive (P2Y12-type) and a "
                   "high-threshold (P2X7-type) pathway; adenosine acts back on neurons through A1-type receptors.",
-        function="E4: dNu/dt = a_0 + a_N·N-bar + rho_A·Ca + a_S·S_hat − k_T·Nu − J_ect, with J_ect = k_E(1 + eps_M·Mp)·Nu. "
-                 "E5: dAd/dt = a_Ad0 + xi·J_ect − k_Ad·Ad. P2X7-type activation x7 = Nu²/(K_7² + Nu²) with K_7 = r7·K_12.",
-        equations="E4, E5, the algebraic x7 and y12 (entering E6), and adenosine occupancy a1 (reduces release r in E2 and "
-                  "inhibits N1/N2).",
-        expected="a_N raises nucleotides; k_E moves nucleotide into adenosine; k_Ad lowers adenosine; r7 sets how much "
-                 "nucleotide is needed before x7 (the drive to microglial reactivity) turns on. Changes reach microglia, "
-                 "cytokines, stress and (through A1) neuronal activity.",
-        interpretation="Lumped purinergic signaling. r7 is a normalized ratio, NOT an affinity or concentration. "
+        function="E4 and E5: $$" + MT.display(MT.EQUATIONS["E4"], MT.EQUATIONS["E5"])[2:-2] + "$$ with $"
+                 + MT.EQUATION_HELPERS["E4"]["J_ect"] + "$. P2X7-type activation: $$" + MT.full_relation("x7").replace(r",\qquad", r",\ \ ") + "$$",
+        equations="E4, E5, the algebraic [[x7]] and [[y12]] (entering E6), and adenosine occupancy [[a1]] (reduces release $r$ in "
+                  "E2 and inhibits [[N1]]/[[N2]]).",
+        expected="[[a_N]] raises nucleotides; [[k_E]] moves nucleotide into adenosine; [[k_Ad]] lowers adenosine; [[r7]] sets how "
+                 "much nucleotide is needed before [[x7]] (the drive to microglial reactivity) turns on. Changes reach "
+                 "microglia, cytokines, stress and (through A1) neuronal activity.",
+        interpretation="Lumped purinergic signaling. [[r7]] is a normalized ratio, NOT an affinity or concentration. "
                        + _FIREWALL,
         trace="Connected. All four parameters are read by E4/E5/algebra and the change propagates to every state.",
     ),
@@ -151,13 +153,13 @@ MODULES: Tuple[Module, ...] = (
         "Microglial state", "parameters", ("s_M", "k_X7", "k_Cy", "k_off"), C.GROUP_VARIABLES["Microglial state"],
         mechanism="Surveilling microglia sense nucleotides and can become reactive; reactive microglia produce cytokines, "
                   "which can feed back to increase reactivity and suppress astrocytic uptake.",
-        function="E6: dMr/dt = (1 − Mr)(k_X7·x7 + k_Cy·c_hat + k_MS·S_hat)·Gamma − k_off·Mr. E7: dCy/dt = q_M·Mr − k_C·Cy. "
-                 "Sensing engagement Mp = s_M·y12·(1 − nu·Mr) scales ectonucleotidase conversion in E4/E5.",
-        equations="E6, E7 and Mp (in E4/E5). Cytokines then enter E8 (uptake suppression k_UC) and E11 (cytokine stress "
-                  "sigma_C). The cytokine-to-plasticity path (iota_C) is 0 at the frozen settings.",
-        expected="Higher k_X7 or k_Cy raises reactivity Mr and cytokine Cy; higher k_off lowers them; s_M changes sensing "
-                 "engagement and nucleotide conversion. The positive cytokine loop is part of what allows a persistent "
-                 "state.",
+        function="E6 and E7: $$" + MT.display(MT.EQUATIONS["E6"], MT.EQUATIONS["E7"])[2:-2] + "$$ Sensing engagement "
+                 "$\\mathrm{Mp} = s_M\\,y_{12}\\,(1 - \\nu\\,\\mathrm{Mr})$ scales ectonucleotidase conversion in E4/E5.",
+        equations="E6, E7 and [[Mp]] (in E4/E5). Cytokines then enter E8 (uptake suppression [[k_UC]]) and E11 (cytokine stress "
+                  "[[sigma_C]]). The cytokine-to-plasticity path ([[iota_C]]) is $0$ at the frozen settings.",
+        expected="Higher [[k_X7]] or [[k_Cy]] raises reactivity [[Mr]] and cytokine [[Cy]]; higher [[k_off]] lowers them; [[s_M]] "
+                 "changes sensing engagement and nucleotide conversion. The positive cytokine loop is part of what allows a "
+                 "persistent state.",
         interpretation="Lumped microglial reactivity and a generic cytokine index; neither is a measured biomarker. "
                        + _FIREWALL,
         trace="Connected. All four parameters are read by E6/algebra and the change propagates to every state.",
@@ -166,27 +168,27 @@ MODULES: Tuple[Module, ...] = (
         "Synaptic plasticity", "parameters", ("eta1", "eta2", "kappa1", "lambda2"),
         C.GROUP_VARIABLES["Synaptic plasticity"],
         mechanism="Cortical synapses onto D1-type and D2-type neurons strengthen or weaken depending on activity and on "
-                  "whether dopamine is elevated; they relax slowly back toward 1.",
-        function="E9: dW1/dt = eta1·g_C(P1(W_max − W1) − Q1(W1 − W_min)) − (W1 − 1)/tau_W1, and the same form for W2 in "
-                 "E10. D1 potentiation drive P1 = kappa1·e1·s_DA; D2 depression drive Q2 = lambda2·e2·s_DA. P2 is "
-                 "identically 0 (psi2 = 0, contested).",
-        equations="E9, E10 and the drives P1, Q1, P2, Q2. W1 and W2 feed back into I1, I2 (W·r), hence N1, N2, N-bar, "
-                  "nucleotide release (E4) and activity stress (E11).",
-        expected="W1/W2 move faster or further after dopamine pulses, and the changed synaptic strengths feed back on "
-                 "activity. In the runs checked (protocols A-secondary, A and B; each control x1.5 and /1.5) the change in "
-                 "peak stress was small relative to the other modules; the live comparison shows the size for any setting.",
+                  "whether dopamine is elevated; they relax slowly back toward $1$.",
+        function="E9 (and the same form for [[W2]] in E10): $$" + MT.EQUATIONS["E9"] + "$$ D1 potentiation drive "
+                 "$P_1 = \\kappa_1\\,e_1\\,s_{\\mathrm{DA}}$; D2 depression drive $Q_2 = \\lambda_2\\,e_2\\,s_{\\mathrm{DA}}$. "
+                 "[[P2]] is identically $0$ ([[psi2]] $= 0$, contested).",
+        equations="E9, E10 and the drives [[P1]], [[Q1]], [[P2]], [[Q2]]. [[W1]] and [[W2]] feed back into [[I1]], [[I2]] "
+                  "($W\\,r$), hence [[N1]], [[N2]], [[Nbar]], nucleotide release (E4) and activity stress (E11).",
+        expected="[[W1]]/[[W2]] move faster or further after dopamine pulses, and the changed synaptic strengths feed back on "
+                 "activity. In the runs checked (protocols A-secondary, A and B; each control $\\times 1.5$ and $\\div 1.5$) the "
+                 "change in peak stress was small relative to the other modules; the live comparison shows the size for any "
+                 "setting.",
         interpretation="A rate-based surrogate for dopamine-gated plasticity of two lumped pathways. " + _FIREWALL,
-        trace="Connected. All four parameters are read by E9/E10/algebra; W1/W2 feed back on activity, so other states "
+        trace="Connected. All four parameters are read by E9/E10/algebra; [[W1]]/[[W2]] feed back on activity, so other states "
               "change too (by small amounts in the frozen Reference).",
     ),
     Module(
         "Stress & repair reserve", "always_on", (), ("S", "R"),
         mechanism="Accumulated cellular stress builds when glutamate, activity or cytokines exceed thresholds and is "
                   "repaired in proportion to a repair reserve that is used up while stress is present.",
-        function="E11: dS/dt = sigma_G[G − G_S]+ + sigma_N[N-bar − N_S]+ + sigma_C[Cy − C_S]+ − kappa0·R·S. "
-                 "E12: dR/dt = k_Rg(1 − R) − k_Ru·S_hat·R.",
-        equations="E11, E12. S_hat = S/(K_S + S) also feeds nucleotide efflux (E4), reactivity (E6) and reserve use (E12).",
-        expected="No control changes it directly. S and R respond to every other module; they are the model's main "
+        function="E11 and E12: $$" + MT.display(MT.EQUATIONS["E11"], MT.EQUATIONS["E12"])[2:-2] + "$$",
+        equations="E11, E12. [[S_hat]] also feeds nucleotide efflux (E4), reactivity (E6) and reserve use (E12).",
+        expected="No control changes it directly. [[S]] and [[R]] respond to every other module; they are the model's main "
                  "outcome variables (peak stress, stress AUC, end state, recovery time).",
         interpretation="Abstract stress and reserve indices without physical units. " + _FIREWALL,
         trace="Always active in the engine (E11/E12). None of its parameters is adjustable in the app, so the selector "
@@ -277,10 +279,10 @@ def variable_differences(ref, mod, names: Tuple[str, ...] = COMPARED) -> List[di
     return rows
 
 
-OUTCOME_ROWS = (("end_state", "End state"), ("S_peak", "Peak accumulated stress (S_peak)"),
-                ("S_AUC", "Stress AUC (S_AUC)"), ("G_peak", "Glutamate peak (G_peak)"),
-                ("peak_N1_max", "Peak D1-type activity (N1)"), ("peak_N2_max", "Peak D2-type activity (N2)"),
-                ("W1_D_max", "Peak D1 synaptic strength (W1)"), ("W2_D_max", "Peak D2 synaptic strength (W2)"),
+OUTCOME_ROWS = (("end_state", "End state"), ("S_peak", "Peak accumulated stress ([[S_peak]])"),
+                ("S_AUC", "Stress AUC ([[S_AUC]])"), ("G_peak", "Glutamate peak ([[G_peak]])"),
+                ("peak_N1_max", "Peak D1-type activity ([[N1]])"), ("peak_N2_max", "Peak D2-type activity ([[N2]])"),
+                ("W1_D_max", "Peak D1 synaptic strength ([[W1]])"), ("W2_D_max", "Peak D2 synaptic strength ([[W2]])"),
                 ("rec_overall", "Recovery time (h)"))
 
 
@@ -310,10 +312,9 @@ def verdict(module: Module, var_rows: List[dict], out_rows: List[dict]) -> Dict[
 
 
 def label(name: str) -> str:
+    """Variable name with its symbol typeset as KaTeX (markdown contexts)."""
     v = BY_NAME.get(name)
-    if v is not None:
-        return v.label
-    return {"N1": "D1-type activity N1", "N2": "D2-type activity N2"}.get(name, name)
+    return v.math_label if v is not None else (MT.inline(name) if MT.known(name) else name)
 
 
 def param_names(module: Module) -> str:

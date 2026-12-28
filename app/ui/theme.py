@@ -16,6 +16,7 @@ is not an inversion: family colours are re-chosen darker so each keeps contrast 
 """
 from __future__ import annotations
 import html as _html
+import re
 import plotly.graph_objects as go
 import plotly.io as pio
 
@@ -157,7 +158,7 @@ def _template(m: str | None = None) -> go.layout.Template:
     m = m or mode()
     p, fam = PALETTES[m], FAMILY[m]
     axis = dict(gridcolor=p["GRID"], zerolinecolor=p["GRID"], linecolor=p["GRID"], tickcolor=p["MUTED"], ticks="outside",
-                exponentformat="e")  # "e": SI prefixes such as "10µ" would suggest physical units for dimensionless variables
+                exponentformat="power")  # 10⁻⁸ as elsewhere in the app; never SI prefixes ("10µ" would suggest physical units)
     t = go.layout.Template()
     t.layout = go.Layout(
         paper_bgcolor=p["PANEL"], plot_bgcolor=p["PLOT_BG"],
@@ -192,10 +193,79 @@ def _vars_block(m: str) -> str:
              "info-bg": "INFO_BG", "info-line": "INFO_LINE", "warn-bg": "WARN_BG", "warn-line": "WARN_LINE",
              "ok-bg": "OK_BG", "ok-line": "OK_LINE", "err-bg": "ERR_BG", "err-line": "ERR_LINE"}
     body = " ".join(f"--na-{k}: {p[v]};" for k, v in pairs.items())
+    body += " " + " ".join(f"--na-f-{k}: {v};" for k, v in FAMILY[m].items())   # variable-family colours (architecture diagram)
     return f":root {{ color-scheme: {m}; {body} }}"
 
 
 _CSS_RULES = """
+/* ---- model architecture diagram (section A): colours only from --na-* variables ---- */
+.na-arch-wrap { container-type: inline-size; width: 100%; margin: 0.4rem 0 1rem 0; }
+.na-arch { position: relative; width: 100%; display: none; font-size: clamp(10px, 1.42cqw, 15px); line-height: 1.2; }
+.na-arch.wide { display: block; }
+@container (max-width: 700px) {
+  .na-arch.wide { display: none; }
+  .na-arch.tall { display: block; font-size: clamp(10.5px, 3.3cqw, 15px); }
+}
+.na-arch-hint { display: none; font-size: 0.84rem; color: var(--na-muted); margin: 0 0 0.5rem 0; padding: 0.4rem 0.6rem; border-left: 3px solid var(--na-accent); background: var(--na-info-bg); border-radius: 4px; }
+@container (max-width: 700px) { .na-arch-hint { display: block; } }
+.na-arch svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.na-arch p { margin: 0; padding: 0; line-height: 1.15; }
+.na-arch .pbg { fill: color-mix(in srgb, var(--c) 8%, var(--na-panel)); stroke: color-mix(in srgb, var(--c) 50%, transparent); stroke-width: 1.2; }
+.na-arch .pnl.dim { opacity: 0.5; }
+.na-arch .ill .proc { fill: none; stroke: var(--c); stroke-width: 2.4; stroke-linecap: round; opacity: 0.38; }
+.na-arch .ill .proc.thin { stroke-width: 1.3; }
+.na-arch .ill .cellbody { fill: color-mix(in srgb, var(--c) 30%, var(--na-panel)); stroke: var(--c); stroke-width: 1.4; opacity: 0.72; }
+.na-arch .ill .dot { fill: var(--c); opacity: 0.5; }
+.na-arch .ill .dot.k1 { opacity: 0.26; }
+.na-arch .seg { fill: none; stroke: var(--c); stroke-width: 2.2; opacity: 0.8; }
+.na-arch .seg.off { stroke-dasharray: 6 5; opacity: 0.9; }
+.na-arch .seg.dim { opacity: 0.1; }
+.na-arch .seg.hl { stroke-width: 3.8; opacity: 1; }
+.na-arch .route { fill: none; stroke: var(--na-text); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1 6; opacity: 0.95; }
+.na-arch .pt { position: absolute; font-weight: 600; font-size: 0.92em; color: color-mix(in srgb, var(--c) 62%, var(--na-text)); line-height: 1.15; }
+.na-arch .nd { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; border-radius: 10px; background: var(--na-panel); border: 1.8px solid var(--c); padding: 0.1em 0.2em; overflow: hidden; }
+.na-arch .nd .katex { font-size: 1.2em; }
+.na-arch .nd .cap { font-size: 0.74em; color: var(--na-muted); line-height: 1.1; margin-top: 0.1em; }
+.na-arch .nd.hub { border: 4px double var(--c); border-radius: 16px; }
+.na-arch .nd.hub .katex { font-size: 1.05em; }
+.na-arch .nd.ext { border: 1.8px dashed var(--na-accent); border-radius: 999px; background: color-mix(in srgb, var(--na-accent) 8%, var(--na-panel)); }
+.na-arch .dq { position: absolute; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 0.9em;
+  border: 1.4px dotted var(--c); border-radius: 999px; background: color-mix(in srgb, var(--c) 7%, var(--na-panel)); overflow: visible; padding-top: 0.12em; }
+.na-arch .nd.dim, .na-arch .dq.dim, .na-arch .pt.dim, .na-arch .bd.dim { opacity: 0.4; }
+.na-arch .nd.sel { box-shadow: 0 0 0 3px color-mix(in srgb, var(--na-accent) 60%, transparent); }
+.na-arch .bd { position: absolute; box-sizing: border-box; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; font-size: 0.7em; line-height: 1.1; border: 1.3px dashed var(--na-warn-line); border-radius: 8px;
+  background: var(--na-panel); color: var(--na-text); padding: 0.1em 0.3em; }
+.na-arch .bd .bt { font-weight: 600; color: var(--na-alt); }
+.na-arch .bd .katex { font-size: 1em; }
+.na-lg { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0.2rem 0 0.8rem 0; font-size: 0.86rem; color: var(--na-muted); }
+.na-lg .it { display: inline-flex; align-items: center; gap: 0.5rem; }
+.na-lg .sw { display: inline-flex; align-items: center; justify-content: center; min-width: 2.4rem; height: 1.7rem; box-sizing: border-box; padding: 0 0.35rem; background: var(--na-panel); color: var(--na-text); }
+.na-lg .sw p { margin: 0; }
+.na-lg .sw.pn { border: 1.2px solid var(--na-grid); border-radius: 8px; background: color-mix(in srgb, var(--na-f-calcium) 12%, var(--na-panel)); }
+.na-lg .sw.st { border: 1.8px solid var(--na-f-calcium); border-radius: 8px; }
+.na-lg .sw.dv { border: 1.4px dotted var(--na-f-calcium); border-radius: 999px; }
+.na-lg .sw.md { border: 4px double var(--na-f-d2); border-radius: 10px; }
+.na-lg .sw.ex { border: 1.8px dashed var(--na-accent); border-radius: 999px; }
+.na-lg svg { width: 2.6rem; height: 1rem; }
+.na-lg svg path { fill: none; stroke: var(--na-text); stroke-width: 2.2; }
+.na-lg svg path.off { stroke-dasharray: 6 5; }
+.na-badge { display: inline-block; padding: 0.08rem 0.55rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; border: 1.2px solid var(--na-accent); color: var(--na-accent-text); background: color-mix(in srgb, var(--na-accent) 10%, transparent); margin-right: 0.4rem; }
+.na-badge.obs { border-color: var(--na-warn-line); color: var(--na-alt); background: var(--na-warn-bg); }
+.na-badge.off { border: 1.2px dashed var(--na-grid); color: var(--na-muted); background: transparent; }
+.na-matrix-wrap { overflow-x: auto; max-width: 100%; margin: 0.3rem 0 0.4rem 0; }
+.na-matrix { border-collapse: separate; border-spacing: 3px; margin: 0 auto; font-size: 0.9rem; width: auto !important; min-width: 0 !important; table-layout: auto; }  /* the generic wide-table min-width must not apply to this compact grid */
+.na-matrix th { font-weight: 600; color: var(--na-muted); padding: 0.25rem 0.5rem; text-align: center; white-space: nowrap; }
+.na-matrix th.corner { width: 1px; padding: 0; }
+.na-matrix th.rowh { text-align: right; width: 1px; }
+.na-matrix td.c { min-width: clamp(2rem, 4.5vw, 3.2rem); height: 2.1rem; padding: 0 0.2rem; text-align: center; border-radius: 6px; border: 1.2px solid var(--na-grid); color: var(--na-text); }
+.na-matrix td.c.none { border-color: transparent; background: color-mix(in srgb, var(--na-grid) 25%, transparent); }
+.na-matrix td.c.active { background: color-mix(in srgb, var(--na-accent) 26%, var(--na-panel)); border-color: var(--na-accent); font-weight: 600; }
+.na-matrix td.c.mixed { background: color-mix(in srgb, var(--na-accent) 16%, var(--na-panel)); border: 1.6px dashed var(--na-accent); font-weight: 600; }
+.na-matrix td.c.disabled { background: transparent; border: 1.6px dashed var(--na-muted); color: var(--na-muted); font-weight: 600; }
+.na-matrix td.c.diag:not(.none) { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--na-text) 14%, transparent); }
+.na-card { border: 1px solid var(--na-grid); border-radius: 10px; background: var(--na-panel); padding: 0.6rem 0.8rem; height: 100%; }
 /* ---- app frame (colours come only from the --na-* variables above) ---- */
 .stApp, div[data-testid="stApp"] { background: var(--na-bg); color: var(--na-text); }
 header[data-testid="stHeader"] { background: transparent; }
@@ -215,6 +285,21 @@ div[data-testid="stHeading"] h3 { font-size: 1.2rem; font-weight: 600; line-heig
 div[data-testid="stHeading"] h4 { font-size: 1.02rem; font-weight: 600; padding: 0.8rem 0 0.1rem 0; margin: 0; }
 .na-section { font-size: 1.6rem; font-weight: 700; line-height: 1.3; color: var(--na-text);
   border-bottom: 1px solid var(--na-grid); padding: 2rem 0 0.5rem 0; margin: 0.8rem 0 0.7rem 0; }
+.na-section p, .na-sub p, .na-desc p, .na-tech p, .na-note p { margin: 0; font: inherit; line-height: inherit; }
+/* the blank lines that let KaTeX render inside these blocks wrap the text in <p>: keep it inheriting the block's type */
+div[data-testid="stMarkdownContainer"] :is(.na-section, .na-sub, .na-desc, .na-tech, .na-note) p {
+  margin: 0; font: inherit; line-height: inherit; }
+div[data-testid="stMarkdownContainer"] :is(.na-section, .na-sub) p { display: inline; font-weight: inherit; }
+div[data-testid="stMarkdownContainer"] .na-section p, div[data-testid="stMarkdownContainer"] .na-sub p { color: var(--na-text); }
+div[data-testid="stMarkdownContainer"] .na-desc p, div[data-testid="stMarkdownContainer"] .na-note p { color: var(--na-muted); }
+div[data-testid="stMarkdownContainer"] .na-tech p { color: var(--na-tech); }
+.katex { font-size: 1.05em; }
+.na-tech .katex, .na-desc .katex { font-size: 1em; }
+/* display equations: Streamlit typesets `$$...$$` as one unbreakable inline formula, so the wrapper scrolls it sideways
+   on narrow screens instead of letting it run out of its container */
+div[data-testid="stMarkdownContainer"] .na-eq { margin: 0.5rem 0 0.9rem 0; padding: 0.2rem 0 0.35rem 0; overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+div[data-testid="stMarkdownContainer"] .na-eq p { margin: 0; line-height: 1.5; white-space: nowrap; }
+.katex { white-space: nowrap; }
 .na-section::before { content: ""; display: inline-block; width: 0.28rem; height: 1.05em; background: var(--na-accent);
   border-radius: 2px; margin-right: 0.6rem; vertical-align: -0.12em; }
 section[data-testid="stSidebar"] .na-section { font-size: 1.15rem; padding: 1.3rem 0 0.4rem 0; margin: 0.4rem 0 0.4rem 0; }
@@ -294,6 +379,9 @@ div[data-testid="stElementContainer"]:has(> div[data-testid="stExpander"]) { mar
 div[data-testid="stExpander"] summary { display: flex; align-items: center; min-height: 2.75rem; padding: 0.3rem 1rem;
   font-weight: 500; color: var(--na-text); }
 div[data-testid="stExpander"] summary:hover { background: var(--na-hover); }
+/* an open expander's header: Streamlit paints it with a fixed dark colour that ignores Light mode; keep it on the theme */
+div[data-testid="stExpander"] details[open] > summary { background: var(--na-panel); }
+div[data-testid="stExpander"] details[open] > summary:hover { background: var(--na-hover); }
 div[data-testid="stExpander"] summary p, div[data-testid="stExpander"] summary span { margin: 0; line-height: 1.4; color: var(--na-text); }
 div[data-testid="stExpander"] summary svg { color: var(--na-muted); fill: var(--na-muted); }
 /* simulation timeline (custom component) and charts: clear separation from neighbouring content */
@@ -334,13 +422,26 @@ div[data-testid="stMetric"] { background: var(--na-panel); border: 1px solid var
 div[data-testid="stMetricLabel"] p { color: var(--na-muted); font-size: 0.85rem; }
 div[data-testid="stMetricValue"], div[data-testid="stMetricValue"] div { color: var(--na-text); }
 div[data-testid="stMetricDelta"], div[data-testid="stMetricDelta"] div { color: var(--na-muted); }
-.na-table-wrap { overflow: auto; border: 1px solid var(--na-grid); border-radius: 0.5rem; background: var(--na-panel); margin: 0.4rem 0; }
-table.na-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; color: var(--na-text); }
-table.na-table th { position: sticky; top: 0; background: var(--na-node); color: var(--na-muted); font-weight: 600; text-align: left;
-  padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--na-grid); vertical-align: bottom; }
-table.na-table td { padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--na-grid); vertical-align: top; }
-table.na-table tr:last-child td { border-bottom: none; }
-table.na-table td.num, table.na-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+div[data-testid="stMarkdownContainer"] table { width: 100%; border-collapse: collapse; font-size: 0.86rem; color: var(--na-text);
+  border: 1px solid var(--na-grid); border-radius: 0.5rem; background: var(--na-panel); margin: 0.4rem 0 0.8rem 0; }
+div[data-testid="stMarkdownContainer"] table th { background: var(--na-node); color: var(--na-muted); font-weight: 600; text-align: left;
+  padding: 0.5rem 0.7rem; border: 0; border-bottom: 1px solid var(--na-grid); vertical-align: bottom; }
+div[data-testid="stMarkdownContainer"] table td { padding: 0.45rem 0.7rem; border: 0; border-bottom: 1px solid var(--na-grid);
+  vertical-align: top; color: var(--na-text); }
+div[data-testid="stMarkdownContainer"] table tr:last-child td { border-bottom: none; }
+/* wide tables scroll sideways inside their own box instead of being crushed to one word per line or clipped */
+div:has(> table) { overflow-x: auto; max-width: 100%; }
+table:has(th:nth-child(4)) { min-width: 36rem; }
+table:has(th:nth-child(6)) { min-width: 48rem; }
+table:has(th:nth-child(8)) { min-width: 60rem; }
+table th, table td { overflow-wrap: break-word; }
+/* pills (e.g. the glial presets): wrap onto several lines and show the whole label instead of one clipped, scrolling row */
+div[data-testid="stButtonGroup"] :has(> button[data-variant="pills"]) { flex-wrap: wrap; overflow: visible; gap: 0.4rem; }
+button[data-variant="pills"] { white-space: normal; height: auto; min-height: 2rem; overflow: visible; text-align: left; max-width: 100%;
+  flex: 0 1 auto; padding-top: 0.25rem; padding-bottom: 0.25rem; }
+button[data-variant="pills"] div[data-testid="stMarkdownContainer"] p { white-space: normal; text-align: left; margin: 0; }
+div[data-testid="stMarkdownContainer"] table td[style*="right"], div[data-testid="stMarkdownContainer"] table th[style*="right"] {
+  font-variant-numeric: tabular-nums; }
 pre.na-code { margin: 0.4rem 0; padding: 0.8rem 1rem; max-height: 22rem; overflow: auto; background: var(--na-panel);
   border: 1px solid var(--na-grid); border-radius: 0.5rem; color: var(--na-text); font-size: 0.8rem; line-height: 1.5; }
 .na-toggle-label { font-size: 0.8rem; color: var(--na-muted); margin: 0 0 0.25rem 0; letter-spacing: 0.04em; text-transform: uppercase; }
@@ -402,32 +503,113 @@ def theme_toggle() -> None:
 
 
 # --------------------------------------------------------------------------------------------- small HTML helpers
+_EXTRA_LABELS = {"eps": ("Input pulse $\\varepsilon$ on/off", "Input pulse <i>ε</i> on/off"),
+                 "u": ("Cortical drive $u$", "Cortical drive <i>u</i>")}
+
+
+def label(name: str) -> str:
+    """Variable label with its symbol typeset as KaTeX (markdown, widget labels, pills, tables)."""
+    from app.core.variables import BY_NAME
+    v = BY_NAME.get(name)
+    return v.math_label if v is not None else _EXTRA_LABELS.get(name, (name, name))[0]
+
+
+def plotly_label(name: str) -> str:
+    """Variable label for Plotly (italic symbol, subscripts, Greek letters)."""
+    from app.core.variables import BY_NAME
+    v = BY_NAME.get(name)
+    return v.html_label if v is not None else _EXTRA_LABELS.get(name, (name, name))[1]
+
+
+def _html_kw(rendered: str, kw: dict) -> dict:
+    """A display equation travels in a `<div class="na-eq">` wrapper (see `MathText.render`), which markdown only keeps when
+    HTML is allowed. The text is produced by this app (code, registry, run records), never typed by a visitor."""
+    if 'class="na-eq"' in rendered:
+        return {**kw, "unsafe_allow_html": True}
+    return kw
+
+
+def md(text: str, **kw) -> None:
+    """`st.markdown` with the application's math rendering (`[[symbol]]` tokens, linked identifiers, KaTeX)."""
+    import streamlit as st
+    from app.core import mathtext as MT
+    out = MT.render(text)
+    st.markdown(out, **_html_kw(out, kw))
+
+
+def caption(text: str, **kw) -> None:
+    import streamlit as st
+    from app.core import mathtext as MT
+    out = MT.render(text)
+    st.caption(out, **_html_kw(out, kw))
+
+
+def subheader(text: str, **kw) -> None:
+    import streamlit as st
+    from app.core import mathtext as MT
+    out = MT.render(text)
+    st.subheader(out, **_html_kw(out, kw))
+
+
+def _alert(kind: str, text: str, **kw) -> None:
+    import streamlit as st
+    from app.core import mathtext as MT
+    out = MT.render(text)
+    getattr(st, kind)(out, **_html_kw(out, kw))
+
+
+def info(text: str, **kw) -> None:
+    _alert("info", text, **kw)
+
+
+def warning(text: str, **kw) -> None:
+    _alert("warning", text, **kw)
+
+
+def success(text: str, **kw) -> None:
+    _alert("success", text, **kw)
+
+
+def error(text: str, **kw) -> None:
+    _alert("error", text, **kw)
+
+
+def _block(cls: str, text: str) -> None:
+    """Styled block whose text is real markdown (so KaTeX renders): the blank lines make the HTML wrapper a block and
+    let the markdown inside be parsed."""
+    import streamlit as st
+    from app.core import mathtext as MT
+    st.markdown(f'<div class="{cls}">\n\n{MT.render(text)}\n\n</div>', unsafe_allow_html=True)
+
+
 def section(title: str) -> None:
     """Section heading (second level of the hierarchy: page title > section > subsection)."""
-    import streamlit as st
-    st.markdown(f'<div class="na-section">{title}</div>', unsafe_allow_html=True)
+    _block("na-section", title)
 
 
 def subsection(title: str) -> None:
     """Subsection heading, for places where `st.subheader` cannot be used (e.g. inside HTML blocks)."""
-    import streamlit as st
-    st.markdown(f'<div class="na-sub">{title}</div>', unsafe_allow_html=True)
+    _block("na-sub", title)
 
 
 def desc(text: str) -> None:
     """Secondary, readable description under a heading or control."""
-    import streamlit as st
-    st.markdown(f'<div class="na-desc">{text}</div>', unsafe_allow_html=True)
+    _block("na-desc", text)
 
 
 def tech(text: str) -> None:
     """Subtle technical annotation (unit, range, default, symbol)."""
-    import streamlit as st
-    st.markdown(f'<div class="na-tech">{text}</div>', unsafe_allow_html=True)
+    _block("na-tech", text)
 
 
-def _cell(v, fmt: str) -> tuple[str, bool]:
-    """(escaped text, is_numeric)."""
+def note(text: str) -> None:
+    """Muted note under a control."""
+    _block("na-note", text)
+
+
+def _md_cell(v, fmt: str) -> tuple[str, bool]:
+    """(markdown text, is_numeric). Pipes are escaped so they cannot split a cell; math (`$...$`) passes through."""
+    from app.core import mathtext as MT
     if v is None:
         return "", False
     if isinstance(v, bool):
@@ -435,31 +617,38 @@ def _cell(v, fmt: str) -> tuple[str, bool]:
     if isinstance(v, int):
         return str(v), True
     if isinstance(v, float):
-        return ("" if v != v else fmt.format(v)), True
-    return _html.escape(str(v)), False
+        if v != v:
+            return "", True
+        s = fmt.format(v)
+        m = re.fullmatch(r"(-?[\d.]+)e([-+]?\d+)", s)                        # 4.938e-06 -> 4.938 × 10⁻⁶, typeset like the rest of the app
+        return (f"${m.group(1)}\\times10^{{{int(m.group(2))}}}$" if m else s), True
+    txt = MT.render(str(v), block=False).replace("\n", " ")
+    return re.sub(r"(?<!\\)\|", r"\\|", txt), False
 
 
 def table(df, fmt: str = "{:.6g}", max_height: str | None = None) -> None:
-    """Theme-aware table. Replaces `st.dataframe`, whose canvas grid cannot follow the app's Light/Dark switch. Every
-    column heading and cell is shown in full (wrapping), numbers are right-aligned, long tables scroll inside the box."""
+    """Theme-aware table rendered as a markdown table, so every cell and heading can contain KaTeX (symbols, units,
+    equations). Replaces `st.dataframe`, whose canvas grid can neither follow the Light/Dark switch nor typeset math.
+    Numbers are right-aligned; a long table scrolls inside a fixed-height box (`max_height`, in rem)."""
     import streamlit as st
+    from app.core import mathtext as MT
     cols = list(df.columns)
-    numeric = {c: all(isinstance(v, (int, float)) and not isinstance(v, bool) or v is None for v in df[c]) and len(df) > 0
+    numeric = {c: len(df) > 0 and all(isinstance(v, (int, float)) and not isinstance(v, bool) or v is None for v in df[c])
                for c in cols}
-    head = "".join(f'<th class="{"num" if numeric[c] else ""}">{_html.escape(str(c))}</th>' for c in cols)
-    body = []
-    for row in df.itertuples(index=False):
-        cells = []
-        for c, v in zip(cols, row):
-            txt, is_num = _cell(v, fmt)
-            cells.append(f'<td class="{"num" if numeric[c] else ""}">{txt}</td>')
-        body.append("<tr>" + "".join(cells) + "</tr>")
-    style = f' style="max-height:{max_height}"' if max_height else ""
-    st.html(f'<div class="na-table-wrap"{style}><table class="na-table"><thead><tr>{head}</tr></thead>'
-            f'<tbody>{"".join(body)}</tbody></table></div>')
+    head = "| " + " | ".join(MT.render(str(c)).replace("|", r"\|") for c in cols) + " |"
+    rule = "| " + " | ".join("---:" if numeric[c] else "---" for c in cols) + " |"
+    body = ["| " + " | ".join(_md_cell(v, fmt)[0] for v in row) + " |" for row in df.itertuples(index=False)]
+    md = "\n".join([head, rule] + body)
+    if max_height:
+        px = int(float(max_height.replace("rem", "")) * 16)
+        with st.container(height=px, border=True):
+            st.markdown(md)
+    else:
+        st.markdown(md)
 
 
 def code_block(text: str) -> None:
-    """Theme-aware preformatted block (replaces st.code / st.json for reproducibility records)."""
+    """Theme-aware preformatted block for DATA (JSON reproducibility records), not for mathematics: its content is shown
+    literally on purpose."""
     import streamlit as st
     st.html(f'<pre class="na-code">{_html.escape(text)}</pre>')

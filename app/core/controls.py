@@ -16,6 +16,7 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 
 from . import engine_bridge as eb  # noqa: F401  (puts the engine on sys.path)
+from . import mathtext as MT
 from neuroadapt_model.registry import REGISTRY  # noqa: E402
 from neuroadapt_model.scenarios import PRESETS, Scenario  # noqa: E402
 
@@ -63,10 +64,10 @@ class Control:
         return sorted(set(grid) | set(float(x) for x in exact if lo <= x <= hi))
 
 
-DOPAMINE_NOTE = ("In the current model configuration dopamine is net protective (via the D2 term); larger amplitude lowers "
+DOPAMINE_NOTE = MT.render("In the current model configuration dopamine is net protective (via the D2 term); larger amplitude lowers "
                  "later glutamate and stress peaks. Model result, not a biological conclusion.")
-CA_NOTE = ("With the contested astrocyte-to-nucleotide coupling switched off (rho_A = 0, frozen default), astrocytic calcium "
-           "does not feed back on any other variable: these controls change the Ca trace only.")
+CA_NOTE = MT.render("With the contested astrocyte-to-nucleotide coupling switched off ([[rho_A]] $= 0$, frozen default), astrocytic calcium "
+           "does not feed back on any other variable: these controls change the [[Ca]] trace only.")
 
 CONTROLS: Tuple[Control, ...] = (
     # experimental inputs (protocol)
@@ -119,7 +120,7 @@ def preset_values(preset: str, direction: Optional[str] = None) -> Dict[str, flo
 
 def preset_label(preset: str) -> str:
     names, _, direction, label = PRESETS[preset]
-    return f"{preset}: {label}, default direction '{direction}'"
+    return MT.render(f"{preset}: {label}, default direction '{direction}'")
 
 
 def fixed_parameters(overrides: Dict[str, float]) -> List[dict]:

@@ -63,13 +63,17 @@ def test_no_physical_units_claimed():
     allowed = {V.X_BASE, V.FRAC, V.INDEX}
     assert all(v.scale in allowed for v in V.VARS)
     layout = T._template().layout
-    assert layout.yaxis.exponentformat == "e" and layout.xaxis.exponentformat == "e"  # no SI prefixes like "10µ"
+    assert layout.yaxis.exponentformat == "power" and layout.xaxis.exponentformat == "power"  # 10⁻⁸, never SI prefixes like "10µ"
 
 
-def test_state_equations_come_from_engine_docs():
+def test_state_equations_come_from_the_single_typeset_source():
+    """One definition per equation (`mathtext.EQUATIONS`, verified against the engine by tests/test_app_math.py); the legacy
+    plain-text copies (`Var.expression`, `STATE_EQUATIONS`) no longer exist."""
+    from app.core import mathtext as MT
+    assert not hasattr(V, "STATE_EQUATIONS") and not hasattr(V.Var, "equation")
     for n in STATE_NAMES:
-        eq = V.BY_NAME[n].equation
-        assert eq.startswith("tau_") or eq.startswith("d"), (n, eq)
+        assert V.BY_NAME[n].latex == MT.equation_of(n)
+        assert V.BY_NAME[n].latex.startswith((r"\tau", r"\frac{d"))
 
 
 def test_data_source_document_is_current():
@@ -235,7 +239,8 @@ def test_visualization_page_renders_every_group():
     from streamlit.testing.v1 import AppTest
     at = AppTest.from_file(APP, default_timeout=180).run()
     at.switch_page("views/visualize.py").run()
-    at.selectbox(key="viz_preset").set_value("G1").run()
+    at.session_state["viz_preset"] = "G1"  # the preset picker is a pills control (its labels carry typeset symbols)
+    at.run()
     assert not at.exception, at.exception
     for gk in "ABCDE":
         at.session_state["viz_group"] = gk

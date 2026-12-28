@@ -1,12 +1,16 @@
 """Rendering helpers for parameter labels, tooltips, and expandable explanations (Phase 2/3).
-
-Pure presentation over `app.core.param_guide`. No model facts are defined here.
+Pure presentation over `app.core.param_guide`. No model facts are defined here. Every symbol, unit and equation is typeset
+by `app.core.mathtext` (KaTeX in markdown, widget labels and tooltips), so a slider reads
+"Astrocytic glutamate uptake capacity ($V_G$, h⁻¹)" in the browser, never "V_G".
 """
 from __future__ import annotations
-
 import streamlit as st
-
+from app.core import mathtext as MT
 from app.core import param_guide as PG
+
+
+def _unit(g) -> str:
+    return MT.unit(g.unit)
 
 
 def tooltip(param: str) -> str:
@@ -15,33 +19,37 @@ def tooltip(param: str) -> str:
     if g is None:
         return ""
     lo, hi = g.bounds
-    return (f"{g.name} ({g.symbol}). Unit: {g.unit}. Range {lo:g}–{hi:g}, default {g.default:g}. "
-            f"{g.represents} Increasing: {g.increase} Decreasing: {g.decrease} "
-            f"Enters {g.equation}. Status: {PG.evidence_status(param)}.")
+    return MT.render(f"{g.name} ({g.sym}). Unit: {_unit(g)}. Range ${lo:g}$–${hi:g}$, default ${g.default:g}$. "
+                     f"{g.represents} Increasing: {g.increase} Decreasing: {g.decrease} "
+                     f"Enters {g.equation}. Status: {PG.evidence_status(param)}.")
 
 
 def slider_label(param: str) -> str:
-    """Plain-language slider caption with the symbol and unit kept visible."""
+    """Slider caption: scientific name first, symbol (and unit) typeset in parentheses."""
     g = PG.get(param)
     if g is None:
-        return param
-    unit = "" if g.unit == "dimensionless" else f", {g.unit}"
-    return f"{g.name} ({g.symbol}{unit})"
+        return MT.render(f"[[{param}]]") if MT.known(param) else param
+    unit = "" if g.unit == "dimensionless" else f", {_unit(g)}"
+    return MT.glue(f"{g.name} ({g.sym}{unit})")
 
 
 def _engine_definition(param: str) -> str:
     from neuroadapt_model.registry import REGISTRY
     spec = REGISTRY.get(param)
-    return spec.description if spec is not None else ""
+    return MT.render(spec.description) if spec is not None else ""
+
+
 def protocol_sentence(values) -> str:
-    """Readable protocol description with scientific names: 'Number of stimulation pulses (n) = 4; ...'."""
+    """Readable protocol description with scientific names: 'Number of stimulation pulses ($n$) = $4$; ...'."""
     parts = []
     for k in ("n", "A", "tau_p", "T_int", "T_rec"):
         if k in values:
             g = PG.GUIDE[k]
-            unit = " h" if g.unit == "h" else (" x baseline" if g.unit == "x baseline" else "")
-            parts.append(f"{g.name} ({k}) = {float(values[k]):g}{unit}")
-    return "; ".join(parts)
+            unit = " h" if g.unit == "h" else (r" $\times$ baseline" if g.unit == "x baseline" else "")
+            parts.append(f"{g.name} ({g.sym}) $= {float(values[k]):g}${unit}")
+    return MT.glue("; ".join(parts))
+
+
 def under_slider(param: str) -> None:
     """Concise description shown directly under a slider: what it represents (secondary text), its technical annotation
     (symbol, unit, default, range) and a popover with the direct effect of increasing / decreasing it."""
@@ -51,24 +59,27 @@ def under_slider(param: str) -> None:
         return
     lo, hi = g.bounds
     T.desc(g.represents)
-    T.tech(f"<code>{g.symbol}</code> &middot; unit: {g.unit} &middot; default {g.default:g} &middot; range {lo:g}&ndash;{hi:g}")
+    T.tech(f"{g.sym} &middot; unit: {_unit(g)} &middot; default ${g.default:g}$ &middot; range ${lo:g}$–${hi:g}$")
     with st.popover("What changing it does", width="stretch"):
-        st.markdown(f"**Increasing it.** {g.increase}\n\n**Decreasing it.** {g.decrease}\n\n"
-                    f"**Enters the model at.** {g.equation}")
+        T.md(f"**Increasing it.** {g.increase}\n\n**Decreasing it.** {g.decrease}\n\n"
+             f"**Enters the model at.** {g.equation}")
         if g.limitation:
-            st.caption("Limitation: " + g.limitation)
+            T.caption("Limitation: " + g.limitation)
+
+
 def explanation(param: str, current: float | None = None) -> None:
     """Full explanation card with every required field. Use inside an expander or container."""
+    from app.ui import theme as T
     g = PG.get(param)
     if g is None:
         st.write(param)
         return
     lo, hi = g.bounds
     cur = g.default if current is None else current
-    st.markdown(f"#### {g.name}  \n<span class='na-tech'><code>{g.symbol}</code> &middot; unit: {g.unit} &middot; "
-                f"current {cur:g} (default {g.default:g}; allowed {lo:g}&ndash;{hi:g})</span>", unsafe_allow_html=True)
+    T.md(f"#### {g.name}")
+    T.tech(f"{g.sym} &middot; unit: {_unit(g)} &middot; current ${cur:g}$ (default ${g.default:g}$; allowed ${lo:g}$–${hi:g}$)")
     defn = _engine_definition(g.param)
-    st.markdown(
+    T.md(
         f"**What it represents.** {g.represents}\n\n"
         f"**Increasing it.** {g.increase}\n\n"
         f"**Decreasing it.** {g.decrease}\n\n"

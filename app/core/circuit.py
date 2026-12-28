@@ -22,6 +22,7 @@ from typing import Dict, List, Optional, Sequence
 import numpy as np
 
 from . import engine_bridge as eb  # noqa: F401  (puts the engine on sys.path)
+from . import mathtext as MT
 from . import variables as V
 
 from neuroadapt_model.registry import REGISTRY  # noqa: E402
@@ -180,7 +181,7 @@ def mapping_markdown() -> str:
          "`clip((x - lo) / (hi - lo), 0, 1)` with the range below. Levels are display scales, not concentrations or "
          "physical units. The schematic shows conceptual model populations, not anatomy.", "",
          "Time: the playback cursor indexes the same time grid as the Plotly figures. Pulse highlighting uses the engine's "
-         "input indicator eps(t); pulse numbers come from the protocol.", "",
+         "input indicator $\\varepsilon(t)$; pulse numbers come from the protocol.", "",
          "| element | visual property | engine variable | data source | display range |", "|---|---|---|---|---|"]
     rng = {"fraction": "[0, 1] (model fraction)", "shared": "min-max over both conditions and their baselines (shared scale)"}
     for p in PROPS:
@@ -191,4 +192,4 @@ def mapping_markdown() -> str:
         L.append(f"| {p.element} | {p.visual} | {v.label} (`{p.var}`) | {v.kind}: {v.source.split(';')[0]} | {r} |")
     L += ["", "Static elements (no variable): cortical input node, cell outlines, labels. The calcium glow has no outgoing link "
           "because Ca has no downstream effect at rho_A = 0. The dopamine pathway has no visual link to stress."]
-    return "\n".join(L)
+    return MT.render("\n".join(L), block=False)   # bare identifiers (U_max, rho_A, eps(t) ...) become typeset symbols

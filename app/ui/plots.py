@@ -15,15 +15,23 @@ import numpy as np
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
+from app.core import mathtext as MT
+from app.core.modules import NOISE_ABS  # noqa: F401  (single definition: |diff| <= this is labelled numerically zero)
 from app.core.variables import BY_NAME
 
 from . import theme as T
 
 RECOVERY_VARS = ("G", "S", "U", "W1", "W2", "Mr", "Cy")  # = AnalysisSettings.required_recovery (tested)
+_RECOVERY_YTITLE = MT.rich(r"$|x - x_{\mathrm{base}}| / s_x$")
+
+
+def _pow10(x: float) -> str:
+    """1e-06 as Plotly rich text: 10<sup>−6</sup> (a coefficient other than 1 is kept)."""
+    m, e = f"{x:.0e}".split("e")
+    return (f"{m}×" if m != "1" else "") + f"10<sup>{int(e)}</sup>".replace("-", "−")
+
+
 LOG_FLOOR = 1e-8  # display floor for log-scale deviations (values below are drawn at the floor)
-#: In difference view, |altered - Reference| at or below this (relative to max(1, |Reference|)) is labelled numerically
-#: zero: two runs with different adaptive step sequences differ by ~1e-9 even where the model says they are identical.
-NOISE_ABS = 1e-6
 
 
 # ------------------------------------------------------------------------------ extraction
@@ -136,7 +144,7 @@ def group_figure(result, names: Sequence[str], reference=None, mode: str = "over
     if not plot_names:
         return empty_figure("No data for the selected variables."), issues
     fig = make_subplots(rows=len(plot_names), cols=1, shared_xaxes=True, vertical_spacing=0.05,
-                        subplot_titles=[BY_NAME[n].label if n in BY_NAME else n for n in plot_names])
+                        subplot_titles=[T.plotly_label(n) for n in plot_names])
     for i, n in enumerate(plot_names, start=1):
         v = BY_NAME.get(n)
         scale = v.scale if v else ""
@@ -147,10 +155,10 @@ def group_figure(result, names: Sequence[str], reference=None, mode: str = "over
                                      hovertemplate=_hover("altered − Reference")), row=i, col=1)
             fig.add_hline(y=0.0, line=dict(color=T.REFERENCE, width=1, dash="dash"), row=i, col=1)
             if np.nanmax(np.abs(y)) <= NOISE_ABS * max(1.0, float(np.nanmax(np.abs(exr.data[n])))):
-                fig.add_annotation(text=f"|Δ| ≤ {NOISE_ABS:g}: numerically zero (adaptive-step solver noise, not a model effect)",
+                fig.add_annotation(text=f"|Δ| ≤ {_pow10(NOISE_ABS)}: numerically zero (adaptive-step solver noise, not a model effect)",
                                    x=0.99, y=0.95, xref="x domain", yref="y domain", xanchor="right", yanchor="top",
                                    showarrow=False, font=dict(size=11, color=T.MUTED), name="noise", row=i, col=1)
-            ytitle = f"Δ ({scale})"
+            ytitle = f"Δ ({MT.rich(MT.unit(scale))})"
         else:
             ref_ex = ex if reference_only else exr
             if ref_ex is not None and n in ref_ex.data:
@@ -163,7 +171,7 @@ def group_figure(result, names: Sequence[str], reference=None, mode: str = "over
                                          hovertemplate=_hover("altered")), row=i, col=1)
             if n in result.baseline:
                 fig.add_hline(y=result.baseline[n], line=dict(dash="dot", width=1, color=T.MUTED), row=i, col=1)
-            ytitle = scale
+            ytitle = MT.rich(MT.unit(scale))
         fig.update_yaxes(title_text=ytitle, title_font=dict(size=11, color=T.MUTED), row=i, col=1)
     add_pulses(fig, result.pulses)
     if cursor is not None:
@@ -196,7 +204,7 @@ def recovery_figure(result, reference=None, t_range: Optional[Tuple[float, float
     reference_only = len(runs) == 1
     fig = make_subplots(rows=4, cols=2, shared_xaxes=False, vertical_spacing=0.09, horizontal_spacing=0.08,
                         specs=[[{}, {}], [{}, {}], [{}, {}], [{}, None]],
-                        subplot_titles=[BY_NAME[v].label.split(" (")[0] for v in RECOVERY_VARS])
+                        subplot_titles=[T.plotly_label(v) for v in RECOVERY_VARS])
     for k, v in enumerate(RECOVERY_VARS):
         row, col = k // 2 + 1, k % 2 + 1
         for tag, r in runs:
@@ -211,26 +219,33 @@ def recovery_figure(result, reference=None, t_range: Optional[Tuple[float, float
             style = dict(width=1.4, dash="dash", color=T.REFERENCE) if is_ref else dict(width=1.8, color=T.color(v))
             nm = "Reference (grey dashed)" if is_ref else "Hypothetical altered (solid)"
             fig.add_trace(go.Scatter(x=ex.t, y=y, mode="lines", name=nm, line=style, legendgroup=tag,
-                                     showlegend=(k == 0), hovertemplate=_hover(f"|Δ{v}|/s_x ({'Ref' if is_ref else 'alt'})")),
+                                     showlegend=(k == 0), hovertemplate=_hover(f"|Δ{MT.html(v)}|/{MT.html('s_x')} ({'Ref' if is_ref else 'alt'})")),
                           row=row, col=col)
             fig.add_hline(y=max(pv["tol"] / sx, LOG_FLOOR), line=dict(color=style["color"], width=1, dash="dot"),
                           row=row, col=col)
             if not pv["censored"] and not pv["unperturbed"] and pv["t_rec"] is not None:
                 fig.add_vline(x=r.recovery["t_L"] + pv["t_rec"], line=dict(color=style["color"], width=1.5),
                               row=row, col=col)
-        fig.update_yaxes(type="log", title_text="|x − x_base| / s_x", title_font=dict(size=10, color=T.MUTED),
+        fig.update_yaxes(type="log", title_text=_RECOVERY_YTITLE, title_font=dict(size=10, color=T.MUTED),
                          row=row, col=col)
     rec = result.recovery
-    for xv, lab in ((rec["t_L"], "last pulse ends"), (rec["censor_limit"], "censoring limit")):
+    # The two dash-dot lines run through every panel; each label sits above the top panel of BOTH columns, at its
+    # line (censoring limit ends at its line, so it stays inside its column), just above the subplot titles.
+    # Two short lines each, so both labels fit side by side in a narrow (phone-width) column.
+    for xv, lab, anchor in ((rec["t_L"], "last pulse<br>ends", "center"), (rec["censor_limit"], "censoring<br>limit", "right")):
         fig.add_vline(x=xv, line=dict(color=T.MUTED, width=1, dash="dashdot"))
-        fig.add_annotation(x=xv, y=1.0, xref="x", yref="paper", yanchor="bottom", text=lab, showarrow=False, yshift=26,
-                           font=dict(size=10, color=T.MUTED), name="marker")
+        for xr in ("x", "x2"):
+            fig.add_annotation(x=xv, y=1.0, xref=xr, yref="paper", yanchor="bottom", xanchor=anchor, text=lab,
+                               showarrow=False, yshift=22, font=dict(size=10, color=T.MUTED), name="marker")
     fig.update_xaxes(title_text="model time (h)", title_font=dict(size=11, color=T.MUTED), title_standoff=10, row=4, col=1)
     fig.update_xaxes(title_text="model time (h)", title_font=dict(size=11, color=T.MUTED), title_standoff=10, row=3, col=2)
     if t_range is not None:
         fig.update_xaxes(range=list(t_range))
-    fig.update_layout(template=T.TEMPLATE, height=940, margin=dict(l=70, r=20, t=110, b=72),
-                      legend=dict(orientation="h", yref="container", yanchor="top", y=0.995, x=1.0, xanchor="right"))
+    # legend at the bottom-left of the figure: away from the Plotly toolbar (top-right) and the marker labels (top),
+    # with room to wrap onto a second row on phone-width screens
+    fig.update_layout(template=T.TEMPLATE, height=940, margin=dict(l=70, r=20, t=110, b=118),
+                      legend=dict(orientation="h", yref="container", yanchor="bottom", y=0.0,
+                                  xref="container", x=0.0, xanchor="left"))
     for ann in fig.layout.annotations:
         if ann.name not in ("pulse", "marker"):
             ann.font = dict(size=12, color=T.TEXT)

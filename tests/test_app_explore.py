@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from app.core import controls as C  # noqa: E402
+from app.core import mathtext as MT  # noqa: E402
 from app.core import engine_bridge as eb  # noqa: E402
 from app.core import playback as PB  # noqa: E402
 from neuroadapt_model.registry import REGISTRY  # noqa: E402
@@ -144,10 +145,10 @@ def _submit(at):
 def test_page_reference_mode_disables_model_parameters():
     at = _explore()
     assert _metric(at, "End state") == "recovered"
-    assert _metric(at, "Peak stress S_peak") == "0.1077"
-    vg = [s for s in at.select_slider if "(V_G" in s.label][0]
+    assert _metric(at, MT.render("Peak stress [[S_peak]]")) == "0.1077"
+    vg = [s for s in at.select_slider if "(" + MT.inline("V_G") in s.label.replace("\u2060", "")][0]
     assert vg.disabled
-    assert not [s for s in at.select_slider if "(A," in s.label][0].disabled
+    assert not [s for s in at.select_slider if "(" + MT.inline("A") in s.label.replace("\u2060", "")][0].disabled
 
 
 def test_page_preset_and_run_change_the_result():

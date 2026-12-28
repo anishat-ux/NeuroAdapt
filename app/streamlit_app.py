@@ -25,6 +25,7 @@ pages = [
     st.Page(VIEWS / "tutorial.py", title="Tutorial & Guide"),
     st.Page(VIEWS / "explore.py", title="Explore the Model"),
     st.Page(VIEWS / "modules.py", title="Model Modules"),
+    st.Page(VIEWS / "architecture.py", title="Model Architecture"),
     st.Page(VIEWS / "experiment.py", title="Experiments"),
     st.Page(VIEWS / "visualize.py", title="Results & Visualizations"),
     st.Page(VIEWS / "model_notes.py", title="About the Model"),

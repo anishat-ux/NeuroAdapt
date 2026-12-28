@@ -15,6 +15,7 @@ from app.core import engine_bridge as eb
 from app.core import param_guide as PG
 from app.core import playback as PB
 from app.core import wording as W
+from app.core import mathtext as MT
 from app.ui import param_ui as PU
 from app.ui import theme as T
 from app.ui.plots import timeseries
@@ -91,15 +92,47 @@ def _reset_playback():
     SS["pb_i"] = 0
 
 
+def _apply_handoff():
+    """A one-shot request from the Model Architecture page (Section D) to show one slider at a chosen value. It only sets that
+    slider (and, for a model parameter, selects the hypothetical altered condition); nothing runs until Run simulation is pressed,
+    and the Reference is never changed. The request is validated against the slider's own options before it is applied."""
+    h = SS.pop("ex_handoff", None)
+    if not h:
+        return
+    from app.core import explorer as EXP
+    try:
+        ok = EXP.explore_handoff(h["param"], h["value"])
+    except (KeyError, ValueError):
+        return
+    if "ex_req" not in SS:
+        # first visit: pin the "last run" to the inputs as they were BEFORE the handoff, so the handed-off value is not simulated
+        # until the user presses Run simulation (Explore otherwise runs its initial inputs automatically)
+        pv = {c.param: SS[_key(c.param)] for c in C.CONTROLS if c.kind == "protocol"}
+        mv = {c.param: SS[_key(c.param)] for c in C.CONTROLS if c.kind == "model"}
+        SS["ex_req"] = C.request_from_values(pv, mv, SS.get("ctl_M", 0.0), SS.get("ex_altered", False),
+                                             protocol_label=C.matching_protocol(pv))
+    SS[ok["key"]] = ok["value"]
+    if ok["altered"]:
+        SS["ex_altered"] = True
+    SS["ex_handoff_note"] = ok
+
+
 _restore()  # before _init(): a returning user keeps their inputs; only a first visit loads the defaults
 _init()
+_apply_handoff()
 
 # ------------------------------------------------------------------------------ header
 st.title("Explore the Model")
-st.caption(f"{W.MODEL_STATUS} {W.REFERENCE}")
-st.markdown("Set the stimulation and, optionally, a hypothetical altered condition in the sidebar, press **Run "
+T.caption(f"{W.MODEL_STATUS} {W.REFERENCE}")
+T.md("Set the stimulation and, optionally, a hypothetical altered condition in the sidebar, press **Run "
             "simulation**, then read the summary and graphs below. To see what each group of parameters does to the "
             "model, open **Model Modules**.")
+_note = SS.pop("ex_handoff_note", None)
+if _note:
+    T.info(f"Opened from **Model Architecture \u00b7 Explore a mechanism**: {PG.display(_note['param'])} is set to "
+           f"${_note['value']:g}$" + (" in a hypothetical altered condition" if _note["altered"] else "") +
+           ". Nothing has been simulated yet: press **Run simulation** in the sidebar. The Reference is unchanged and is shown "
+           "alongside for comparison.")
 
 # ------------------------------------------------------------------------------ sidebar: inputs
 with st.sidebar:
@@ -108,16 +141,16 @@ with st.sidebar:
                        index=1 if SS["ex_altered"] else 0, label_visibility="collapsed") != "Reference (frozen defaults)"
     SS["ex_altered"] = altered
     if altered:
-        st.caption(W.M_BIAS + " Glial presets are hypothetical parameter perturbations, not established bipolar-disorder "
+        T.caption(W.M_BIAS + " Glial presets are hypothetical parameter perturbations, not established bipolar-disorder "
                    "profiles.")
         cols = st.columns(len(C.GLIAL_PRESETS))
         for col, pre in zip(cols, C.GLIAL_PRESETS):
             col.button(pre, on_click=_apply_preset, args=(pre,), help=C.preset_label(pre), width="stretch")
-        st.caption("  \n".join(PG.preset_display(pre) + f" — default direction: {C.preset_label(pre).split(', default direction ')[1].strip(chr(39))}"
+        T.caption("  \n".join(PG.preset_display(pre) + f" — default direction: {C.preset_label(pre).split(', default direction ')[1].strip(chr(39))}"
                               for pre in C.GLIAL_PRESETS))
         st.button("Reset model parameters to Reference", on_click=_reset_model, width="stretch")
     else:
-        st.info("Reference mode: the model-parameter sliders in section 4 are intentionally disabled and show their frozen "
+        T.info("Reference mode: the model-parameter sliders in section 4 are intentionally disabled and show their frozen "
                 "defaults. Select **Hypothetical altered condition** above to enable them and to populate the altered "
                 "circuit panel.")
 
@@ -127,7 +160,7 @@ with st.sidebar:
 
     with st.form("explore_inputs"):
         T.section("3 · Stimulation (the experimental input)")
-        st.caption("These describe the repeated dopamine-elevating stimulation and are always adjustable.")
+        T.caption("These describe the repeated dopamine-elevating stimulation and are always adjustable.")
         proto_vals = {}
         for group in ("Dopamine-related input", "Repeated input"):
             for c in (c for c in C.CONTROLS if c.group == group):
@@ -135,10 +168,10 @@ with st.sidebar:
                                                        format_func=lambda v: f"{v:.4g}", help=PU.tooltip(c.param))
                 PU.under_slider(c.param)
                 if c.note:
-                    st.markdown(f'<div class="na-note">{c.note}</div>', unsafe_allow_html=True)
+                    T.note(c.note)
 
         T.section("4 · Model parameters (altered condition only)")
-        st.caption("Grouped by the biological process each affects. Each slider shows its scientific name with the "
+        T.caption("Grouped by the biological process each affects. Each slider shows its scientific name with the "
                    "symbol in parentheses; open a group to see what each parameter represents and what changing it does. "
                    "Adjustable only in a hypothetical altered condition.")
         M = st.select_slider(PU.slider_label("M"), options=C.M_OPTIONS, key="ctl_M",
@@ -159,7 +192,7 @@ with st.sidebar:
                         format_func=lambda v: f"{v:.4g}", help=PU.tooltip(pm))
                     PU.under_slider(pm)
                     if c.note:
-                        st.markdown(f'<div class="na-note">{c.note}</div>', unsafe_allow_html=True)
+                        T.note(c.note)
         submitted = st.form_submit_button("Run simulation", type="primary", width="stretch")
 _save()
 
@@ -171,27 +204,27 @@ if submitted or "ex_req" not in SS:
     SS["pb_i"], SS["pb_playing"] = None, False
 req = SS["ex_req"]
 if req != C.request_from_values(proto_vals, model_vals, M, altered, protocol_label=label):
-    st.info("Inputs changed. Press **Run simulation** to compute them; the results below are from the last run.")
+    T.info("Inputs changed. Press **Run simulation** to compute them; the results below are from the last run.")
 
 ref = run_cached(req.reference())
 alt = None if req.is_reference else run_cached(req)
 if not ref.ok:
-    st.error("The Reference run failed for this protocol: " + "; ".join(ref.errors))
+    T.error("The Reference run failed for this protocol: " + "; ".join(ref.errors))
     st.stop()
 if alt is not None and not alt.ok:
-    st.error("The hypothetical altered condition could not be simulated: " + "; ".join(alt.errors))
+    T.error("The hypothetical altered condition could not be simulated: " + "; ".join(alt.errors))
     alt = None
 shown = alt or ref
 for wmsg in (alt.warnings if alt else []):
-    st.warning(wmsg)
+    T.warning(wmsg)
 if req.protocol_label == "B":
-    st.info(W.PROTOCOL_B)
+    T.info(W.PROTOCOL_B)
 
 # ------------------------------------------------------------------------------ outcome summary
 T.section("Run summary")
-st.markdown(
+T.md(
     f'<span class="na-badge na-ref">Reference — grey dashed</span>'
-    + (f'<span class="na-badge na-alt">{alt.record["condition"]} — solid colour</span>' if alt else ""),
+    + (f'<span class="na-badge na-alt">{MT.condition_label(alt.record)} — solid colour</span>' if alt else ""),
     unsafe_allow_html=True)
 
 
@@ -199,18 +232,18 @@ def _fmt(v, f="{:.4g}"):
     return "censored" if v is None else f.format(v)
 
 
-rows = [("End state", lambda r: r.end_class.get("label", "?")), ("Peak stress S_peak", lambda r: _fmt(r.outcomes["S_peak"])),
+rows = [("End state", lambda r: r.end_class.get("label", "?")), ("Peak stress [[S_peak]]", lambda r: _fmt(r.outcomes["S_peak"])),
         ("Stress AUC", lambda r: _fmt(r.outcomes["S_AUC"])), ("Recovery time (h)", lambda r: _fmt(r.outcomes["rec_overall"], "{:.1f}")),
         ("Glutamate peak", lambda r: _fmt(r.outcomes["G_peak"]))]
-st.caption("S_peak = peak accumulated stress; Stress AUC = area under the stress curve; Glutamate peak = highest extracellular "
+T.caption("[[S_peak]] = peak accumulated stress; Stress AUC = area under the stress curve; Glutamate peak = highest extracellular "
            "glutamate (x Reference baseline). All are dimensionless model quantities.")
 cols = st.columns(len(rows))
 for col, (name, fn) in zip(cols, rows):
-    col.metric(name, fn(alt) if alt else fn(ref), delta=(f"Reference: {fn(ref)}" if alt else None), delta_color="off", delta_arrow="off")
+    col.metric(MT.render(name), fn(alt) if alt else fn(ref), delta=(f"Reference: {fn(ref)}" if alt else None), delta_color="off", delta_arrow="off")
 p = dict(req.protocol)
-st.caption(f"Protocol {req.protocol_label}: {p['n']} pulses (n) of dopamine stimulation intensity A = {p['A']:g}, each lasting "
-           f"{p['tau_p']:g} h (tau_p), onsets {p['T_int']:g} h apart (T_int), then a {p['T_rec']:g} h post-stimulation recovery "
-           f"period (T_rec). Recovery is censored after T_rec − 24 h (confirmation interval). "
+T.caption(f"Protocol {req.protocol_label}: {p['n']} pulses (n) of dopamine stimulation intensity A = {p['A']:g}, each lasting "
+           f"{p['tau_p']:g} h ([[tau_p]]), onsets {p['T_int']:g} h apart ([[T_int]]), then a {p['T_rec']:g} h post-stimulation recovery "
+           f"period ([[T_rec]]). Recovery is censored after [[T_rec]] $- 24$ h (confirmation interval). "
            "End state = what the no-input system does from the final state.")
 
 # ------------------------------------------------------------------------------ playback + plots
@@ -224,11 +257,11 @@ c1.button("▶ Play" if (SS["pb_i"] or 0) < len(t) - 1 else "▶ Replay", on_cli
           width="stretch")
 c2.button("⏸ Pause", on_click=_pause, disabled=not SS["pb_playing"], width="stretch")
 c3.button("⟲ Reset", on_click=_reset_playback, width="stretch")
-c4.markdown('<div class="na-note">Playback moves a time cursor over the already computed trajectory; pausing does not '
-            'stop or alter the solver. Playback slows during pulses because they are sampled more finely.</div>',
-            unsafe_allow_html=True)
+with c4:
+    T.note("Playback moves a time cursor over the already computed trajectory; pausing does not "
+           "stop or alter the solver. Playback slows during pulses because they are sampled more finely.")
 T.subsection("Simulation timeline")
-st.caption("Move the time cursor to see the circuit and the graphs at one moment of model time.")
+T.caption("Move the time cursor to see the circuit and the graphs at one moment of model time.")
 show_circuit = st.toggle("Show circuit schematic (driven by the same cursor)", value=True, key="ex_show_circuit")
 @st.fragment(run_every=PB.TICK_S if SS["pb_playing"] else None)
 def playback_view():
@@ -241,7 +274,7 @@ def playback_view():
     i = st.select_slider("Model time", options=list(range(n)), key="pb_i", format_func=lambda k: f"{t[k]:.2f} h",
                          disabled=SS["pb_playing"])
     on = bool(shown.series["eps"][i])
-    st.markdown(f'<span class="na-badge">t = {t[i]:.2f} h</span>'
+    T.md(f'<span class="na-badge">$t$ = {t[i]:.2f} h</span>'
                 f'<span class="na-badge" style="color:{T.PULSE_TEXT if on else T.MUTED}">input pulse {"ON" if on else "off"}</span>',
                 unsafe_allow_html=True)
     if show_circuit:
@@ -251,7 +284,7 @@ def playback_view():
                                   key="ex_module", required=True,
                                   help="Chooses which variables are plotted below. It does not change the simulation. "
                                        "To see what a module does to the model, open Model Modules.")
-    st.caption("Display only: this selector changes which variables are plotted, not the computation. The parameters of "
+    T.caption("Display only: this selector changes which variables are plotted, not the computation. The parameters of "
                "each process are the sliders in the sidebar; Model Modules shows what each group changes.")
     left, right = st.columns([3, 1])
     names = MODULES[module]
@@ -263,7 +296,7 @@ def playback_view():
     if alt:
         readout["altered"] = []
     for nm in names + tuple(x for x in ("S", "N1", "N2") if x not in names):
-        readout["variable"].append(T.LABELS.get(nm, nm))
+        readout["variable"].append(T.label(nm))
         readout["Reference"].append(float(ref.series[nm][i]))
         if alt:
             readout["altered"].append(float(alt.series[nm][i]))
@@ -271,9 +304,9 @@ def playback_view():
     with right:
         T.table(pd.DataFrame(readout), fmt="{:.4g}")
     if module == "Astrocytic calcium response":
-        st.caption(C.CA_NOTE)
+        T.caption(C.CA_NOTE)
     if module == "Dopamine-related input":
-        st.caption(C.DOPAMINE_NOTE)
+        T.caption(C.DOPAMINE_NOTE)
     _save()  # the selector and time cursor live in this fragment, which can rerun without the rest of the page
 playback_view()
 # ------------------------------------------------------------------------------ parameter status + record
@@ -285,12 +318,13 @@ with st.expander("Fixed model parameters vs adjustable inputs"):
     only = st.toggle("Show only adjustable / changed parameters", value=True)
     if only:
         df = df[(df["status"] != "fixed (frozen default)") | df["changed"]]
+    df = df.assign(symbol=df["symbol"].map(MT.inline), unit=df["unit"].map(MT.unit))  # typeset symbols and units
     T.table(df, max_height="28rem")
-    st.caption("Protocol inputs (n, A, T_int, tau_p, T_rec) are experimental inputs and are always adjustable. "
-               "Fixed parameters, calibration anchors, derived constants and the contested switches (rho_A, psi2) are "
+    T.caption("Protocol inputs ($n$, $A$, [[T_int]], [[tau_p]], [[T_rec]]) are experimental inputs and are always adjustable. "
+               "Fixed parameters, calibration anchors, derived constants and the contested switches ([[rho_A]], [[psi2]]) are "
                "never changed by the app.")
 with st.expander("What does each setting mean? (plain-language guide)"):
-    st.caption("Every adjustable setting, with its symbol, unit, range, what it represents, the effect of changing it, the "
+    T.caption("Every adjustable setting, with its symbol, unit, range, what it represents, the effect of changing it, the "
                "model equation it enters, and its evidence status. Full details are also in Tutorial & Guide.")
     gcur = dict(req.overrides) | ({"M": req.M} if req.M else {})
     for cat, guides in PG.by_category().items():

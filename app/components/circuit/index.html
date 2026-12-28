@@ -89,10 +89,14 @@ function play(tickMs) {
 
 // ------------------------------------------------------------------ canvas helpers
 const H_PANEL = 470, TL_GAP = 40, H_TIME = 156;   // TL_GAP: clear space between the circuit panels and the timeline strip
+const STACK_BELOW = 640, P_GAP = 12;  // narrower frames (phones): panels stacked at true size instead of shrinking two side by side
+let stacked = false;
 function resize() {
-  const w = Math.max(640, document.getElementById("wrap").clientWidth - 4);
+  const avail = document.getElementById("wrap").clientWidth - 4;
+  stacked = avail < STACK_BELOW;
+  const w = stacked ? Math.max(300, avail) : avail;
   const dpr = window.devicePixelRatio || 1;
-  const h = H_PANEL + TL_GAP + H_TIME + 12;
+  const h = (stacked ? 2 * H_PANEL + P_GAP : H_PANEL) + TL_GAP + H_TIME + 12;
   cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + "px";
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   return { w: w, h: h };
@@ -101,18 +105,31 @@ function rgba(hex, a) {
   const n = parseInt(hex.slice(1), 16);
   return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
 }
+const SUP = { "-": "\u207b", "0": "\u2070", "1": "\u00b9", "2": "\u00b2", "3": "\u00b3", "4": "\u2074", "5": "\u2075",
+              "6": "\u2076", "7": "\u2077", "8": "\u2078", "9": "\u2079" };
+const SUB = { "0": "\u2080", "1": "\u2081", "2": "\u2082", "3": "\u2083", "4": "\u2084", "5": "\u2085", "6": "\u2086",
+              "7": "\u2087", "8": "\u2088", "9": "\u2089" };
+const sub = (t) => t.replace(/[0-9]/g, (d) => SUB[d]);                       // N1 -> N\u2081
 function fmt(x) {
   if (x === null || x === undefined) return "n/a";
   const ax = Math.abs(x);
-  if (ax !== 0 && (ax < 1e-3 || ax >= 1e4)) return x.toExponential(2);
+  if (ax !== 0 && (ax < 1e-3 || ax >= 1e4)) {                                 // 1.19e-6 -> 1.19\u00d710\u207b\u2076
+    const [m, e] = x.toExponential(2).split("e");
+    return m + "\u00d710" + String(parseInt(e, 10)).replace(/[-0-9]/g, (c) => SUP[c]);
+  }
   return x.toPrecision(3);
 }
 function text(s, x, y, o) {
   o = o || {};
   ctx.font = `${o.bold ? "600 " : ""}${o.size || 11.5}px Inter, "Segoe UI", Roboto, sans-serif`;
   ctx.fillStyle = o.color || COL.text; ctx.textAlign = o.align || "left"; ctx.textBaseline = o.base || "alphabetic";
+  if (o.halo) { ctx.save(); ctx.strokeStyle = COL.panel; ctx.lineWidth = 4; ctx.lineJoin = "round"; ctx.strokeText(s, x, y); ctx.restore(); }
   ctx.fillText(s, x, y);
 }
+const textWidth = (s, size, bold) => {
+  ctx.font = `${bold ? "600 " : ""}${size}px Inter, "Segoe UI", Roboto, sans-serif`;
+  return ctx.measureText(s).width;
+};
 function wrapText(s, cx, cy, maxWidth, lineH, o) {
   o = o || {};
   ctx.font = `${o.size || 12}px Inter, "Segoe UI", Roboto, sans-serif`;
@@ -209,8 +226,9 @@ function drawPanel(x0, y0, w, h, c, st, pulse) {
   };
   syn(d1X, d1Y, "syn1", "W1", FAM.d1);
   syn(d2X, d2Y, "syn2", "W2", FAM.d2);
-  text("W1 " + fmt(R.W1), (cxX + d1X) / 2 - 18, (cxY + d1Y) / 2 - 2, { color: FAM.d1, size: 11, align: "right" });
-  text("W2 " + fmt(R.W2), (cxX + d2X) / 2 + 26, (cxY + d2Y) / 2 - 18, { color: FAM.d2, size: 11 });
+  text(sub("W1") + " " + fmt(R.W1), (cxX + d1X) / 2 - 18, (cxY + d1Y) / 2 - 2, { color: FAM.d1, size: 11, align: "right", halo: true });
+  const w2x = cxX + 30 + 0.8 * (d2X - cxX - 30), w2y = cxY + 15 + 0.8 * (d2Y - rN - cxY - 15);
+  text(sub("W2") + " " + fmt(R.W2), w2x + 14, w2y - 16, { color: FAM.d2, size: 11, halo: true });
 
   // dopamine input pathway (D): modulatory, dashed; brighter/wider with (D - 1)/A
   const dl = na(L, "dopamine") ? 0 : lv(L, "dopamine");
@@ -234,16 +252,22 @@ function drawPanel(x0, y0, w, h, c, st, pulse) {
     text(name, x, y - 2, { align: "center", bold: true, size: 12.5, color: v !== null && v > 0.55 ? COL.onFill : COL.text });
     text(fmt(val), x, y + 14, { align: "center", size: 11.5, color: v !== null && v > 0.55 ? COL.onFill : COL.text });
   };
-  pop(d1X, d1Y, "n1", FAM.d1, "D1 · N1", R.N1);
-  pop(d2X, d2Y, "n2", FAM.d2, "D2 · N2", R.N2);
+  pop(d1X, d1Y, "n1", FAM.d1, "D1 · " + sub("N1"), R.N1);      // D1 / D2 / A1 are receptor names (plain text app-wide);
+  pop(d2X, d2Y, "n2", FAM.d2, "D2 · " + sub("N2"), R.N2);      // only model symbols (N1, W1, a1) get subscripts
 
   // astrocyte: uptake rim (U) and calcium glow (Ca, observational: dashed, no outgoing link)
   const up = lv(L, "uptake"), ca = lv(L, "calcium"), rA = Math.min(w * 0.06, 28);
   star(asX, asY, rA, 7, rgba(FAM.glutamate, 0.10), na(L, "uptake") ? COL.grid : FAM.glutamate, 1 + 6 * (up || 0));
   circle(asX, asY, rA * 0.42, na(L, "calcium") ? null : rgba(FAM.calcium, 0.08 + 0.9 * ca), FAM.calcium, 1.2, [3, 3]);
-  text("Astrocyte", asX, asY - rA - 8, { align: "center", size: 11.5, bold: true, color: FAM.glutamate });
+  text("Astrocyte", asX, asY - rA - 8, { align: "center", size: 11.5, bold: true, color: FAM.glutamate, halo: true });
   text("uptake U " + fmt(R.U), asX, asY + rA + 15, { align: "center", size: 10.5, color: FAM.glutamate });
-  text("Ca " + fmt(R.Ca) + " (observational)", asX, asY + rA + 28, { align: "center", size: 10, color: COL.muted });
+  const caLabel = "Ca " + fmt(R.Ca) + " (observational)", caRoom = (d2X - d1X) - 2 * rN - 12;
+  if (textWidth(caLabel, 10) <= caRoom) {
+    text(caLabel, asX, asY + rA + 28, { align: "center", size: 10, color: COL.muted });
+  } else {                                     // narrow panel: same text on two lines, between the D1 and D2 nodes
+    text("Ca " + fmt(R.Ca), asX, asY + rA + 28, { align: "center", size: 10, color: COL.muted });
+    text("(observational)", asX, asY + rA + 40, { align: "center", size: 10, color: COL.muted });
+  }
 
   // activity / stress -> nucleotide release (static path), nucleotide -> adenosine (static path)
   line(d1X, d1Y + rN, nuX - 8, nuY - 18, rgba(FAM.nucleotide, 0.35), 1, [1, 4]);
@@ -258,14 +282,15 @@ function drawPanel(x0, y0, w, h, c, st, pulse) {
   };
   halo(nuX, nuY, "nucleotide", FAM.nucleotide, "Nu", R.Nu);
   halo(adX, adY, "adenosine", FAM.adenosine, "Ad", R.Ad);
-  text("A1 " + fmt(R.a1), adX + 34, adY - 24, { size: 10.5, color: FAM.adenosine });
+  text(sub("a1") + " " + fmt(R.a1), adX + 34, adY - 24, { size: 10.5, color: FAM.adenosine, halo: true });
 
   // nucleotide -> microglia: P2Y12-type (solid) and P2X7-type (dotted)
   const y12 = lv(L, "y12") || 0, x7 = lv(L, "x7") || 0;
   line(nuX - 4, nuY + 14, mgX - 18, mgY - 14, rgba(FAM.nucleotide, 0.4 + 0.5 * y12), 1 + 6 * y12);
   line(nuX + 8, nuY + 16, mgX - 8, mgY - 20, rgba(FAM.nucleotide, 0.4 + 0.5 * x7), 1 + 6 * x7, [2, 3]);
-  text("P2Y12 " + fmt(R.y12), nuX - 24, nuY + 40, { align: "right", size: 10, color: FAM.nucleotide });
-  text("P2X7 " + fmt(R.x7), nuX - 24, nuY + 53, { align: "right", size: 10, color: FAM.nucleotide });
+  const p2x = nuX - Math.max(24, textWidth(fmt(R.Nu) + " ×ref", 10.5) / 2 + 6);   // right edge clear of the Nu value label
+  text("P2Y12 " + fmt(R.y12), p2x, nuY + 44, { align: "right", size: 10, color: FAM.nucleotide });
+  text("P2X7 " + fmt(R.x7), p2x, nuY + 57, { align: "right", size: 10, color: FAM.nucleotide });
 
   // microglia: surveillance processes (Mp), reactive fill (Mr), cytokine ring (Cy)
   const rM = Math.min(w * 0.04, 20), sens = lv(L, "sensing"), react = lv(L, "reactivity"), cy = lv(L, "cytokine");
@@ -276,18 +301,26 @@ function drawPanel(x0, y0, w, h, c, st, pulse) {
          sens === null ? COL.grid : rgba(FAM.microglia, 0.75), 1.6);
   }
   circle(mgX, mgY, rM, react === null ? COL.grid : rgba(FAM.microglia, 0.12 + 0.85 * react), FAM.microglia, 1.6);
-  text("Microglia", mgX + rM * 2.3 + 6, mgY - 8, { size: 11.5, bold: true, color: FAM.microglia });
-  text("surveillance Mp " + fmt(R.Mp), mgX + rM * 2.3 + 6, mgY + 7, { size: 10.5, color: FAM.microglia });
-  text("reactivity Mr " + fmt(R.Mr) + " · cytokine Cy " + fmt(R.Cy), mgX + rM * 2.3 + 6, mgY + 21, { size: 10.5, color: FAM.cytokine });
+  const mgLines = [["Microglia", 11.5, true, FAM.microglia, -8], ["surveillance Mp " + fmt(R.Mp), 10.5, false, FAM.microglia, 7],
+                   ["reactivity Mr " + fmt(R.Mr), 10.5, false, FAM.cytokine, 21], ["cytokine Cy " + fmt(R.Cy), 10.5, false, FAM.cytokine, 35]];
+  const mgW = Math.max(...mgLines.map(([t, sz, b]) => textWidth(t, sz, b)));
+  const mgRight = mgX + rM * 2.3 + 6 + mgW <= x0 + w - 8;
+  for (const [t, sz, b, colr, dy] of mgLines) {
+    text(t, mgRight ? mgX + rM * 2.3 + 6 : mgX - rM * 2.3 - 6, mgY + dy, { size: sz, bold: b, color: colr, align: mgRight ? "left" : "right" });
+  }
 
   // stress and repair-reserve gauges (separate indicator)
   const gx = x0 + 16, gw = Math.min(w * 0.22, 130);
+  const nuR = 18 + 10 + 3;                     // largest Nu glow radius (18 + 10 * level) plus a small margin
   const gauge = (y, id, label, colr, val, scale) => {
-    const v = lv(L, id);
-    text(label + "  " + fmt(val), gx, y - 6, { size: 11, color: colr, bold: true });
+    const v = lv(L, id), full = label + "  " + fmt(val), fw = textWidth(full, 11, true);
+    const px = Math.min(Math.max(nuX, gx), gx + fw), py = Math.min(Math.max(nuY, y - 15), y - 3);
+    const clear = (px - nuX) ** 2 + (py - nuY) ** 2 > nuR ** 2;   // label row stays outside the Nu glow
+    text(clear ? full : label, gx, y - 6, { size: 11, color: colr, bold: true });
     rrect(gx, y, gw, 10, 4, COL.node, COL.grid, 1);
     if (v !== null && v > 0) rrect(gx, y, Math.max(2, gw * v), 10, 4, colr);
     text(scale, gx, y + 23, { size: 9.5, color: COL.muted });
+    if (!clear) text(fmt(val), gx + textWidth(scale, 9.5) + 8, y + 23, { size: 11, color: colr, bold: true });   // narrow panels
   };
   const gy = y0 + h * 0.62;
   gauge(gy, "stress", "Stress S", FAM.stress, R.S, "shared display scale");
@@ -301,16 +334,21 @@ function drawTimeline(x0, y0, w, i) {
   const yb = y0 + 118;                      // bar centre. Rows: title y0+28, readout y0+60, pulse labels yb-24, end labels y0+H_TIME-14
   line(X(0), yb, X(tEnd), yb, COL.grid, 2);
   const n = payload.pulses.length;
+  const minStep = Math.min(Infinity, ...payload.pulses.slice(1).map((p, k) => X(p[0]) - X(payload.pulses[k][0])));
+  const longLabels = n <= 4 && minStep >= textWidth("Pulse 4", 10) + 6;   // short "#k" labels when the long ones would touch
   payload.pulses.forEach((p, k) => {
     ctx.fillStyle = rgba(COL.pulse, 0.9); ctx.fillRect(X(p[0]) - 1, yb - 9, Math.max(2, X(p[1]) - X(p[0])), 18);
-    text(n <= 4 ? "Pulse " + (k + 1) : "#" + (k + 1), X(p[0]), yb - 24, { align: "center", size: 10, color: COL.pulse });
+    text(longLabels ? "Pulse " + (k + 1) : "#" + (k + 1), X(p[0]), yb - 24, { align: "center", size: 10, color: COL.pulse });
   });
   line(X(t[i]), yb - 14, X(t[i]), yb + 12, "#F8FAFC", 2);
   const pi = CC.pulseInfo(payload, i);
   text("Simulation timeline", x0 + 16, y0 + 28, { bold: true, size: 14 });
-  text(`t = ${t[i].toFixed(3)} h (model time)`, x0 + 16, y0 + 60, { size: 12.5 });
-  text(pi.on ? `input pulse ${pi.k} of ${pi.n}: ON` : `pulses delivered: ${pi.k} of ${pi.n} \u00b7 input off`,
-       x0 + w - 16, y0 + 60, { align: "right", size: 12.5, color: pi.on ? COL.pulse : COL.muted, bold: pi.on });
+  const tLabel = `t = ${t[i].toFixed(3)} h (model time)`;
+  const pLabel = pi.on ? `input pulse ${pi.k} of ${pi.n}: ON` : `pulses delivered: ${pi.k} of ${pi.n} \u00b7 input off`;
+  const oneRow = textWidth(tLabel, 12.5) + textWidth(pLabel, 12.5, pi.on) + 24 <= w - 32;   // else two rows (narrow frames)
+  text(tLabel, x0 + 16, y0 + (oneRow ? 60 : 52), { size: 12.5 });
+  text(pLabel, oneRow ? x0 + w - 16 : x0 + 16, y0 + (oneRow ? 60 : 70),
+       { align: oneRow ? "right" : "left", size: 12.5, color: pi.on ? COL.pulse : COL.muted, bold: pi.on });
   text("0 h", x0 + 16, y0 + H_TIME - 14, { size: 10.5, color: COL.muted });
   text(`${tEnd.toFixed(2)} h`, x0 + w - 16, y0 + H_TIME - 14, { align: "right", size: 10.5, color: COL.muted });
 }
@@ -322,26 +360,27 @@ function draw() {
   const s = resize();
   ctx.fillStyle = COL.bg; ctx.fillRect(0, 0, s.w, s.h);
   const i = CC.clampIndex(shown, payload.t.length), pulse = CC.pulseInfo(payload, i);
-  const gap = 12, pw = (s.w - gap) / 2;
-  payload.conditions.forEach((c, k) => drawPanel(k * (pw + gap), 0, pw, H_PANEL, c, CC.frameState(payload, k, i), pulse));
-  drawTimeline(0, H_PANEL + TL_GAP, s.w, i);
+  const pw = stacked ? s.w : (s.w - P_GAP) / 2;
+  payload.conditions.forEach((c, k) => drawPanel(stacked ? 0 : k * (pw + P_GAP), stacked ? k * (H_PANEL + P_GAP) : 0,
+                                                  pw, H_PANEL, c, CC.frameState(payload, k, i), pulse));
+  drawTimeline(0, (stacked ? 2 * H_PANEL + P_GAP : H_PANEL) + TL_GAP, s.w, i);
   setHeight(document.body.scrollHeight);
 }
 
 // legend (static)
 function legend() {
-  const items = [["d1", "D1-type population / synapse W1"], ["d2", "D2-type population / synapse W2"],
-                 ["dopamine", "dopamine input D (dashed, modulatory)"], ["glutamate", "glutamate G, astrocyte uptake U"],
+  const items = [["d1", "D1-type population / synapse <i>W</i><sub>1</sub>"], ["d2", "D2-type population / synapse <i>W</i><sub>2</sub>"],
+                 ["dopamine", "dopamine input <i>D</i> (dashed, modulatory)"], ["glutamate", "glutamate <i>G</i>, astrocyte uptake <i>U</i>"],
                  ["calcium", "astrocytic Ca (observational)"], ["nucleotide", "nucleotides Nu, P2Y12 / P2X7 links"],
-                 ["adenosine", "adenosine Ad, A1 links"], ["microglia", "microglia: surveillance Mp, reactivity Mr"],
-                 ["cytokine", "cytokine Cy"], ["stress", "stress S"], ["reserve", "repair reserve R"]];
+                 ["adenosine", "adenosine Ad, A1-type links (<i>a</i><sub>1</sub>)"], ["microglia", "microglia: surveillance Mp, reactivity Mr"],
+                 ["cytokine", "cytokine Cy"], ["stress", "stress <i>S</i>"], ["reserve", "repair reserve <i>R</i>"]];
   document.getElementById("legend").innerHTML = items.map(([f, l]) =>
     `<span><span class="sw" style="background:${FAM[f] || "#888"}"></span>${l}</span>`).join("");
-  document.getElementById("note").textContent =
+  document.getElementById("note").innerHTML =
     "Schematic of conceptual model populations, not anatomy. Brightness, width, thickness and bar length are display levels of " +
     "engine variables (fractions, model bounds, or a scale shared by both panels); none is a concentration or physical unit. " +
     "Numbers are the engine values at the cursor (\u00d7ref = multiple of the Reference baseline). Ca has no outgoing link: it " +
-    "has no downstream effect while rho_A = 0. Microglia are shown with both surveillance and reactive states.";
+    "has no downstream effect while ρ<sub><i>A</i></sub> = 0. Microglia are shown with both surveillance and reactive states.";
 }
 window.addEventListener("resize", () => draw());
 </script>

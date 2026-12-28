@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from app.core import controls as C  # noqa: E402
+from app.core import mathtext as MT  # noqa: E402
 from app.core import engine_bridge as eb  # noqa: E402
 from app.core import param_guide as PG  # noqa: E402
 from app.ui import param_ui as PU  # noqa: E402
@@ -78,7 +79,7 @@ def test_evidence_status_is_read_not_invented_and_never_claims_calibration():
 def test_tooltip_and_explanation_include_required_fields():
     g = PG.GUIDE["V_G"]
     tip = PU.tooltip("V_G")
-    for token in (g.name, g.symbol, g.unit):
+    for token in (g.name, g.symbol, MT.unit(g.unit)):  # the unit is typeset ($\mathrm{h}^{-1}$), not the plain "1/h"
         assert token in tip
     assert "Increasing" in tip and "Decreasing" in tip and "Status" in tip
     assert PU.slider_label("V_G").startswith(g.name)

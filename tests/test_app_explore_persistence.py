@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.core import controls as C  # noqa: E402
+from app.core import mathtext as MT  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 APP = str(ROOT / "app" / "streamlit_app.py")
 OTHER_PAGES = ("views/modules.py", "views/experiment.py", "views/visualize.py", "views/home.py")
@@ -16,8 +17,8 @@ def _app():
     assert not at.exception, at.exception
     return at
 def _slider(at, sym):
-    pat = re.compile(r"\(" + re.escape(sym) + r"[,)]")
-    hits = [s for s in at.select_slider if pat.search(s.label)]
+    pat = re.compile(re.escape("(" + MT.inline(sym)) + r"[,)]")
+    hits = [s for s in at.select_slider if pat.search(s.label.replace("\u2060", ""))]   # U+2060 only keeps punctuation attached
     assert len(hits) == 1, (sym, [s.label for s in at.select_slider])
     return hits[0]
 def _values(at):
@@ -51,7 +52,7 @@ def _modified_run(at):
 def test_modified_inputs_survive_leaving_and_returning_to_explore():
     at = _app()
     chosen = _modified_run(at)
-    before, req, endstate, speak = _values(at), at.session_state["ex_req"], _metric(at, "End state"), _metric(at, "Peak stress S_peak")
+    before, req, endstate, speak = _values(at), at.session_state["ex_req"], _metric(at, "End state"), _metric(at, MT.render("Peak stress [[S_peak]]"))
     assert not _banner(at)
     for page in OTHER_PAGES:
         _go(at, page)
@@ -61,7 +62,7 @@ def test_modified_inputs_survive_leaving_and_returning_to_explore():
             assert _slider(at, sym).value == v, (page, sym)
         assert not _banner(at), page                              # restored inputs still equal the last run
         assert at.session_state["ex_req"] == req, page            # and no run was triggered by navigating
-        assert (_metric(at, "End state"), _metric(at, "Peak stress S_peak")) == (endstate, speak), page
+        assert (_metric(at, "End state"), _metric(at, MT.render("Peak stress [[S_peak]]"))) == (endstate, speak), page
 def test_default_inputs_are_still_shown_as_defaults_after_a_round_trip():
     at = _app()
     before = _values(at)

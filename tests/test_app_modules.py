@@ -26,7 +26,7 @@ def test_every_control_belongs_to_exactly_one_module():
     seen = [p for m in M.MODULES for p in m.params]
     assert sorted(seen) == sorted(C.BY_PARAM) and len(seen) == len(set(seen))
 def test_noise_threshold_matches_plot_rule():
-    assert M.NOISE_ABS == P.NOISE_ABS
+    assert M.NOISE_ABS is P.NOISE_ABS  # one definition, imported by plots
 def test_calcium_module_is_observational_and_only_changes_ca():
     for direction in ("increase", "decrease"):
         mod, ref, alt, vr, orow, v = _compare("Astrocytic calcium response", direction)
@@ -79,8 +79,9 @@ def test_derived_quantities_match_algebra_source():
         for tok in re.findall(r"[A-Za-z_][A-Za-z0-9_]*", rhs):
             assert tok in line, (sym, tok, line)
 def test_display_label_uses_scientific_name_then_symbol():
-    assert PG.display("V_G") == "Astrocytic glutamate uptake capacity (V_G)"
-    assert PG.display("K_S").endswith("(K_S)") and "constant" in PG.display("K_S").lower()
+    plain = lambda s: s.replace("\u2060", "")   # U+2060 (word joiner) only keeps the parentheses attached to the formula  # noqa: E731
+    assert plain(PG.display("V_G")) == "Astrocytic glutamate uptake capacity ($V_G$)"
+    assert plain(PG.display("K_S")).endswith("($K_S$)") and "constant" in PG.display("K_S").lower()
 def test_fixed_parameter_table_leads_with_the_registry_name():
     rows = C.fixed_parameters({})
     assert all(r["parameter"] == REGISTRY[r["symbol"]].description for r in rows)
