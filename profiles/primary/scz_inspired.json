@@ -1,0 +1,59 @@
+{
+  "schema": "neuroadapt-profile/1",
+  "key": "scz_inspired",
+  "name": "Schizophrenia-inspired hypothetical profile",
+  "kind": "primary",
+  "description": "Hypothetical exploratory configuration inspired by literature on schizophrenia. Not a model of diagnosed individuals and not clinically validated.",
+  "hypothetical": true,
+  "clinically_validated": false,
+  "parameterized": false,
+  "parameterization_status": "unparameterized: every value equals the Reference",
+  "status_note": "NOT YET PARAMETERIZED: every parameter value equals the Reference. The candidate directions are research hypotheses recorded for later investigation and are NOT applied. Identical outputs to the Reference would not establish biological equivalence.",
+  "parameter_values": {
+    "V_G": 60.0,
+    "K_G": 0.5,
+    "phi_Ca": 1.0,
+    "tau_Ca": 0.05,
+    "a_N": 3.0,
+    "k_E": 6.0,
+    "k_Ad": 12.0,
+    "r7": 300.0,
+    "s_M": 1.0,
+    "k_X7": 0.5,
+    "k_Cy": 0.02,
+    "k_off": 0.1,
+    "eta1": 0.2,
+    "eta2": 0.2,
+    "kappa1": 1.0,
+    "lambda2": 0.5
+  },
+  "M_bias": 0.0,
+  "evidence_status": "candidate direction recorded, not applied: possible reduction in V_G (moderate evidence according to the supplied review). Microglial findings are heterogeneous (null, lower or subgroup-specific) and do not support a parameter change.",
+  "candidate_directions": [
+    {
+      "parameter": "V_G",
+      "finding": "Reduced EAAT2 and other astrocyte markers in deep anterior cingulate layers (postmortem, layer-specific).",
+      "direction": "reduce",
+      "applied": false,
+      "magnitude": null,
+      "evidence_strength_in_review": "moderate (review's rating)",
+      "evidence_kind": "human postmortem, layer-specific anterior cingulate (EAAT2 and other astrocyte markers); indirect",
+      "limitations": [
+        "The review gives a direction only; no source supplies a numerical magnitude for this model parameter.",
+        "Marker expression and bulk metabolite levels are indirect readouts and do not map one-to-one onto an uptake rate.",
+        "The cited findings are mainly from frontolimbic / anterior cingulate cortex; the model is a corticostriatal reward circuit.",
+        "The review states that diagnoses are not unitary biological profiles and that diagnosis-averaged parameters can mislead."
+      ],
+      "sources_cited_by_review": [
+        "Katsel et al., 2011",
+        "Notter, 2021",
+        "De Oliveira Figueiredo et al., 2022"
+      ],
+      "citation_status": "cited in the user-supplied Consensus literature review; not independently retrieved or verified",
+      "source_document": "_NeuroAdapt_Scientific_Literature_Review_and_Evi.pdf"
+    }
+  ],
+  "parameter_settings": [],
+  "notes": "",
+  "primary_protocol": "A-secondary"
+}

@@ -1,0 +1,17 @@
+parameter,n_slider_positions,reference,slider_min,slider_max,boundaries,positions_recovered,positions_persistent,positions_invalid
+eta1,42,0.2,0.02,1.0,none found,42,0,0
+tau_Ca,42,0.05,0.02,0.5,none found,42,0,0
+phi_Ca,42,1.0,0.0,2.0,none found,42,0,0
+kappa1,42,1.0,0.0,3.0,none found,42,0,0
+a_N,41,3.0,0.0,10.0,none found,41,0,0
+k_Cy,42,0.02,0.0,0.2,0.0474406 (recovered->persistent); 0.100002 (persistent->invalid),11,11,20
+r7,42,300.0,3.0,3000.0,3.00589 (invalid->persistent); 10.1302 (persistent->recovered),34,7,1
+lambda2,41,0.5,0.0,1.0,none found,41,0,0
+k_off,41,0.1,0.02,0.5,0.0200081 (invalid->persistent); 0.0668539 (persistent->recovered),26,14,1
+eta2,42,0.2,0.02,1.0,none found,42,0,0
+K_G,42,0.5,0.2,2.0,0.746716 (recovered->persistent),14,28,0
+s_M,44,1.0,0.0,1.5,none found,44,0,0
+V_G,42,60.0,20.0,100.0,37.3243 (invalid->persistent); 55.2649 (persistent->recovered),24,9,9
+k_X7,42,0.5,0.0,2.0,none found,42,0,0
+k_Ad,42,12.0,2.0,30.0,20.6491 (recovered->persistent),36,6,0
+k_E,42,6.0,2.0,20.0,none found,42,0,0

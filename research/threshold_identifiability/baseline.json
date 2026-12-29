@@ -1,0 +1,619 @@
+{
+  "purpose": "Baseline for the threshold and identifiability analysis (frozen Reference, primary protocol A-secondary).",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "git_commit": "5afae2433c55180048efb6af8ae583098141b543",
+    "git_uncommitted_files": 3
+  },
+  "reference": {
+    "config_file": "configs/reference.yaml",
+    "config_hash": "57c5fec3b47f18f3bc6e0df3dd7b0d261dfa1d9d6d1c0390f0b1c6c65e5cdaf6",
+    "config_hash_equals_frozen": true,
+    "frozen_file_checks": {
+      "equations.py": true,
+      "algebra.py": true,
+      "baseline.py": true,
+      "configs/reference.yaml": true,
+      "config_hash": true
+    },
+    "engine_version": "0.1.0",
+    "adjustable_parameter_values": {
+      "V_G": 60.0,
+      "K_G": 0.5,
+      "phi_Ca": 1.0,
+      "tau_Ca": 0.05,
+      "a_N": 3.0,
+      "k_E": 6.0,
+      "k_Ad": 12.0,
+      "r7": 300.0,
+      "s_M": 1.0,
+      "k_X7": 0.5,
+      "k_Cy": 0.02,
+      "k_off": 0.1,
+      "eta1": 0.2,
+      "eta2": 0.2,
+      "kappa1": 1.0,
+      "lambda2": 0.5
+    },
+    "bounds": {
+      "V_G": [
+        20.0,
+        100.0
+      ],
+      "K_G": [
+        0.2,
+        2.0
+      ],
+      "phi_Ca": [
+        0.0,
+        2.0
+      ],
+      "tau_Ca": [
+        0.02,
+        0.5
+      ],
+      "a_N": [
+        0.0,
+        10.0
+      ],
+      "k_E": [
+        2.0,
+        20.0
+      ],
+      "k_Ad": [
+        2.0,
+        30.0
+      ],
+      "r7": [
+        3.0,
+        3000.0
+      ],
+      "s_M": [
+        0.0,
+        1.5
+      ],
+      "k_X7": [
+        0.0,
+        2.0
+      ],
+      "k_Cy": [
+        0.0,
+        0.2
+      ],
+      "k_off": [
+        0.02,
+        0.5
+      ],
+      "eta1": [
+        0.02,
+        1.0
+      ],
+      "eta2": [
+        0.02,
+        1.0
+      ],
+      "kappa1": [
+        0.0,
+        3.0
+      ],
+      "lambda2": [
+        0.0,
+        1.0
+      ]
+    },
+    "M_bias": 0.0
+  },
+  "protocol": {
+    "name": "A-secondary",
+    "n": 4,
+    "A": 2.0,
+    "T_int": 24.0,
+    "tau_p": 0.25,
+    "T_rec": 336.0,
+    "lead_in_h": null,
+    "t_last_pulse_end_h": 96.25,
+    "t_end_h": 432.25
+  },
+  "numerical_settings": {
+    "solver": {
+      "method": "Radau",
+      "rtol": 1e-08,
+      "atol": 1e-10,
+      "seed": 0
+    },
+    "analysis": {
+      "w": 2.0,
+      "T_conf": 24.0,
+      "f_rec": 0.05,
+      "f_rec_set": [
+        0.01,
+        0.05,
+        0.1
+      ],
+      "f_band": 0.05,
+      "f_band_set": [
+        0.01,
+        0.05,
+        0.1
+      ],
+      "peak_floor": 0.001,
+      "quiescent_Mr_max": 0.05,
+      "scale_mode": "peak_excursion",
+      "required_recovery": [
+        "G",
+        "S",
+        "U",
+        "W1",
+        "W2",
+        "Mr",
+        "Cy"
+      ],
+      "floors": {
+        "G": 0.001,
+        "S": 0.001,
+        "U": 0.001,
+        "W1": 0.001,
+        "W2": 0.001,
+        "Mr": 0.0001,
+        "Cy": 0.0001
+      },
+      "outcome_floors": {
+        "peak_N": 0.001,
+        "peak_G": 0.001,
+        "S_peak": 0.001,
+        "S_AUC": 0.01,
+        "D_W": 0.001,
+        "residual": 0.001,
+        "recovery_time": 0.5
+      },
+      "grid_dt": 0.05,
+      "peak_dt": 0.005
+    },
+    "fate_classifier": {
+      "integrator": "Radau",
+      "rtol": 1e-08,
+      "atol": 1e-10,
+      "horizon_h": 4000.0,
+      "band_scaled_distance": 0.001,
+      "note": "hard-coded inside neuroadapt_model.equilibria.classify_end"
+    },
+    "baseline_solver_tol": 1e-10
+  },
+  "classification_criteria": {
+    "fate (what the no-input system does from the final state at t_end)": "classify_end integrates the no-input equations from the state at the end of the 336 h recovery period, for up to 4000 h, stopping when the scaled distance max_i |x_i - base_i| / max(|base_i|, 1e-3) to the run's OWN resting baseline falls to <= 1e-3. 'recovered' = it reaches that band (or already is in it); 'persistent' = it instead settles onto a different, linearly stable equilibrium (root of the no-input equations with all eigenvalues stable); 'unsettled' = neither within the horizon.",
+    "recovery time (within the observation window)": "For each of G, S, U, W1, W2, Mr, Cy: tolerance = max(0.05 x peak excursion of that variable, its absolute floor); the variable is recovered at the first time after the last pulse from which it stays inside |x - base| <= tolerance for a 24 h confirmation window. Overall recovery time = the latest per-variable time. 'censored' when no variable-wise 24 h window exists before t_end (336 h after the last pulse); 'unperturbed' when the excursion is below its floor. A censored time is never zero.",
+    "combined label used in the tables": "'recovered' = fate recovered AND recovery time observed; 'recovered (slow)' = fate recovered but recovery time censored in the window; 'persistent'; 'unsettled'; 'invalid' = no stable low-stress resting baseline exists for that parameter set (the model cannot be run)."
+  },
+  "reference_run": {
+    "label": "recovered",
+    "fate": "recovered",
+    "fate_time_h": 3.198375857409505,
+    "recovery_status": "recovered",
+    "overall_recovery": {
+      "t_rec": 217.73131894106064,
+      "censored": false,
+      "limiting_variable": "W1"
+    },
+    "per_variable_recovery": {
+      "G": {
+        "t_rec": 103.80818519146328,
+        "censored": false,
+        "unperturbed": false,
+        "s_x": 2.059798285461268,
+        "tol": 0.10298991427306342
+      },
+      "S": {
+        "t_rec": 33.67398808594038,
+        "censored": false,
+        "unperturbed": false,
+        "s_x": 0.10767941600931974,
+        "tol": 0.005383970800465987
+      },
+      "U": {
+        "t_rec": 162.31598618587884,
+        "censored": false,
+        "unperturbed": false,
+        "s_x": 0.22479900638719685,
+        "tol": 0.011239950319359843
+      },
+      "W1": {
+        "t_rec": 217.73131894106064,
+        "censored": false,
+        "unperturbed": false,
+        "s_x": 0.03984624179744123,
+        "tol": 0.0019923120898720616
+      },
+      "W2": {
+        "t_rec": 62.87972622101023,
+        "censored": false,
+        "unperturbed": false,
+        "s_x": 0.0034901111583527378,
+        "tol": 0.001
+      },
+      "Mr": {
+        "t_rec": 78.51315961819563,
+        "censored": false,
+        "unperturbed": false,
+        "s_x": 0.15262488420625125,
+        "tol": 0.007631244210312563
+      },
+      "Cy": {
+        "t_rec": 80.89682823986607,
+        "censored": false,
+        "unperturbed": false,
+        "s_x": 0.300857407693034,
+        "tol": 0.0150428703846517
+      }
+    },
+    "key_outputs": {
+      "D_peak_exc": 1.8358300027457397,
+      "N1_peak": 0.7992838681379781,
+      "N2_peak": 0.44859022588576447,
+      "W1_Dmax": 0.03984624179744123,
+      "W2_Dmax": 0.0034901111583527378,
+      "W1_end_dev": -0.000187106407217974,
+      "W2_end_dev": -4.243336242382156e-06,
+      "Ca_peak_exc": 0.6387024391287527,
+      "G_peak": 2.059798285461268,
+      "Mr_peak_exc": 0.1526237317201089,
+      "Cy_peak_exc": 0.30084752954499183,
+      "S_peak": 0.10767941600931974,
+      "S_AUC": 2.640465863873557,
+      "R_min": 0.8827406184341601,
+      "R_end_dev": -0.00024967084452953703,
+      "rec_h": 217.73131894106064
+    },
+    "engine_outcomes": {
+      "S_peak": 0.10767941600931974,
+      "S_AUC": 2.640465863873557,
+      "G_peak": 2.059798285461268,
+      "peak_N1_max": 0.7992838681379781,
+      "peak_N2_max": 0.44859022588576447,
+      "W1_D_max": 0.03984624179744123,
+      "W2_D_max": 0.0034901111583527378,
+      "rec_overall": 217.73131894106064
+    },
+    "resting_baseline": {
+      "D": 1.0,
+      "G": 1.0,
+      "Ca": 0.0,
+      "Nu": 1.0,
+      "Ad": 1.0,
+      "Mr": 4.114698100194354e-05,
+      "Cy": 8.229396200388708e-05,
+      "U": 1.0,
+      "W1": 1.0,
+      "W2": 1.0,
+      "S": 0.0,
+      "R": 1.0,
+      "N1": 0.1999999999999999,
+      "N2": 0.19999999999999996
+    },
+    "hash_exact": "03e87f640e07781d2e9698eff09ac21b1f2428598be6c5df7878cd33c6e9d25d",
+    "hash_rounded": "7a28dd10cec13e744c35efcac44b6c1d3b155cc16d8c79defe1cab99e617691d",
+    "n_pulses": 4
+  },
+  "reproducibility": {
+    "recorded_hash_exact": "03e87f640e07781d2e9698eff09ac21b1f2428598be6c5df7878cd33c6e9d25d",
+    "recorded_hash_rounded": "7a28dd10cec13e744c35efcac44b6c1d3b155cc16d8c79defe1cab99e617691d",
+    "this_run_equals_recorded_exact": true,
+    "this_run_equals_recorded_rounded": true,
+    "two_identical_runs_have_identical_hash": true,
+    "analysis_helper_equals_app_hash": true,
+    "fate_mirror_equals_engine_classifier": true
+  },
+  "solver_variants": [
+    {
+      "method": "Radau",
+      "rtol": 1e-06,
+      "atol": 1e-08,
+      "wall_s": 0.3442855409812182,
+      "fate": "recovered",
+      "label": "recovered",
+      "hash_exact": "c6231a8e7336e72f3ff90e7d9121c2e2f8da7ef616c3701f7b0917ae9062ffc8",
+      "hash_rounded": "57663d270063aaf763ec38e5e06a8a1ee76ef9eddf647a6e697c46b6ee6fd687",
+      "metrics": {
+        "D_peak_exc": 1.835830001153981,
+        "N1_peak": 0.7992838686384123,
+        "N2_peak": 0.44859035134728087,
+        "W1_Dmax": 0.03984623513237362,
+        "W2_Dmax": 0.0034901567388067045,
+        "W1_end_dev": -0.0001871066652421316,
+        "W2_end_dev": -4.243395666070349e-06,
+        "Ca_peak_exc": 0.6387024783358979,
+        "G_peak": 2.0597990381045843,
+        "Mr_peak_exc": 0.15262374275984425,
+        "Cy_peak_exc": 0.30084762669072695,
+        "S_peak": 0.10767939969530593,
+        "S_AUC": 2.6404682853449337,
+        "R_min": 0.8827405291325895,
+        "R_end_dev": -0.0002496712085801045,
+        "rec_h": 217.73132947906544
+      }
+    },
+    {
+      "method": "Radau",
+      "rtol": 1e-08,
+      "atol": 1e-10,
+      "wall_s": 0.6567105410504155,
+      "fate": "recovered",
+      "label": "recovered",
+      "hash_exact": "03e87f640e07781d2e9698eff09ac21b1f2428598be6c5df7878cd33c6e9d25d",
+      "hash_rounded": "7a28dd10cec13e744c35efcac44b6c1d3b155cc16d8c79defe1cab99e617691d",
+      "metrics": {
+        "D_peak_exc": 1.8358300027457397,
+        "N1_peak": 0.7992838681379781,
+        "N2_peak": 0.44859022588576447,
+        "W1_Dmax": 0.03984624179744123,
+        "W2_Dmax": 0.0034901111583527378,
+        "W1_end_dev": -0.000187106407217974,
+        "W2_end_dev": -4.243336242382156e-06,
+        "Ca_peak_exc": 0.6387024391287527,
+        "G_peak": 2.059798285461268,
+        "Mr_peak_exc": 0.1526237317201089,
+        "Cy_peak_exc": 0.30084752954499183,
+        "S_peak": 0.10767941600931974,
+        "S_AUC": 2.640465863873557,
+        "R_min": 0.8827406184341601,
+        "R_end_dev": -0.00024967084452953703,
+        "rec_h": 217.73131894106064
+      }
+    },
+    {
+      "method": "Radau",
+      "rtol": 1e-10,
+      "atol": 1e-12,
+      "wall_s": 1.5880252090282738,
+      "fate": "recovered",
+      "label": "recovered",
+      "hash_exact": "d12b563343051734d1ce05a7fb8e90b44da39ebe1ab3d6ee700e1e969da0f34e",
+      "hash_rounded": "b54589efc14ef17a6cfde8dc5e8696ca094d1c9cc12c786473dba63450cc4a2a",
+      "metrics": {
+        "D_peak_exc": 1.8358300027521839,
+        "N1_peak": 0.7992838681383116,
+        "N2_peak": 0.44859022497937207,
+        "W1_Dmax": 0.039846241775393976,
+        "W2_Dmax": 0.0034901119311701034,
+        "W1_end_dev": -0.00018710640813868196,
+        "W2_end_dev": -4.243337131004665e-06,
+        "Ca_peak_exc": 0.6387024391717595,
+        "G_peak": 2.059798285994413,
+        "Mr_peak_exc": 0.15262373305283206,
+        "Cy_peak_exc": 0.3008475318235844,
+        "S_peak": 0.10767941760521087,
+        "S_AUC": 2.6404658841785538,
+        "R_min": 0.8827406175407674,
+        "R_end_dev": -0.00024967084542615314,
+        "rec_h": 217.73131927458792
+      }
+    },
+    {
+      "method": "BDF",
+      "rtol": 1e-08,
+      "atol": 1e-10,
+      "wall_s": 0.3955284580006264,
+      "fate": "recovered",
+      "label": "recovered",
+      "hash_exact": "58f4ca7bdd8fe3dc9a73f8b1c730575544aafe77263ac62473c20165291398f1",
+      "hash_rounded": "14b9db236d80e0f3fb5de51d85e4f43126fafd825e07f290e46dee82a954e81a",
+      "metrics": {
+        "D_peak_exc": 1.8358299884587472,
+        "N1_peak": 0.799283868261506,
+        "N2_peak": 0.4485902939889923,
+        "W1_Dmax": 0.03984623363309958,
+        "W2_Dmax": 0.0034900807270291656,
+        "W1_end_dev": -0.00018710664472987304,
+        "W2_end_dev": -4.2433088146554e-06,
+        "Ca_peak_exc": 0.6387024656322311,
+        "G_peak": 2.059798589849331,
+        "Mr_peak_exc": 0.15262383102788438,
+        "Cy_peak_exc": 0.30084773794094094,
+        "S_peak": 0.10767950733673702,
+        "S_AUC": 2.6404681692850605,
+        "R_min": 0.8827405312554244,
+        "R_end_dev": -0.00024967122793484453,
+        "rec_h": 217.73135900691534
+      }
+    },
+    {
+      "method": "LSODA",
+      "rtol": 1e-08,
+      "atol": 1e-10,
+      "wall_s": 0.22944299998926,
+      "fate": "recovered",
+      "label": "recovered",
+      "hash_exact": "553401f046ed20fab385146db94c4b6b0f1645b4f51ccecdb79bfab810e095a7",
+      "hash_rounded": "1bc4662e441edc80bbc84ff4e55dadc74b385b1aafae0bbb3997cbaeb85f3297",
+      "metrics": {
+        "D_peak_exc": 1.8358300037291677,
+        "N1_peak": 0.7992838681997556,
+        "N2_peak": 0.44859024782993673,
+        "W1_Dmax": 0.03984623978877333,
+        "W2_Dmax": 0.00349011387476994,
+        "W1_end_dev": -0.00018710645245945123,
+        "W2_end_dev": -4.2433419443765885e-06,
+        "Ca_peak_exc": 0.6387024455507407,
+        "G_peak": 2.0597983887386015,
+        "Mr_peak_exc": 0.15262375815902682,
+        "Cy_peak_exc": 0.30084758516114685,
+        "S_peak": 0.1076794477137109,
+        "S_AUC": 2.6404666174309575,
+        "R_min": 0.8827405926640862,
+        "R_end_dev": -0.00024967091278349507,
+        "rec_h": 217.73133393694792
+      }
+    },
+    {
+      "method": "DOP853",
+      "rtol": 1e-08,
+      "atol": 1e-10,
+      "wall_s": 0.9336151250172406,
+      "fate": "recovered",
+      "label": "recovered",
+      "hash_exact": "9f722c9d3749e2c1801d27aca80f5cdbf19a50d0b1853420f2d932af733e7bd1",
+      "hash_rounded": "b03e2686af83bc5688d741b2ffec3c9544034251db291a05480c4b2e1dfb9b0f",
+      "metrics": {
+        "D_peak_exc": 1.8358300027403387,
+        "N1_peak": 0.7992838675414577,
+        "N2_peak": 0.4485900502890825,
+        "W1_Dmax": 0.03984625647760498,
+        "W2_Dmax": 0.0034899111180243247,
+        "W1_end_dev": -0.00018710610984262743,
+        "W2_end_dev": -4.243108497337111e-06,
+        "Ca_peak_exc": 0.6387023833262225,
+        "G_peak": 2.059797284496544,
+        "Mr_peak_exc": 0.1526235518396625,
+        "Cy_peak_exc": 0.3008471746249484,
+        "S_peak": 0.10767927042473045,
+        "S_AUC": 2.640460859068048,
+        "R_min": 0.8827407983240775,
+        "R_end_dev": -0.0002496704536875116,
+        "rec_h": 217.73122111608558
+      }
+    }
+  ],
+  "analysis_grid_variants": [
+    {
+      "grid_dt": 0.05,
+      "peak_dt": 0.005,
+      "label": "recovered",
+      "metrics": {
+        "D_peak_exc": 1.8358300027457397,
+        "N1_peak": 0.7992838681379781,
+        "N2_peak": 0.44859022588576447,
+        "W1_Dmax": 0.03984624179744123,
+        "W2_Dmax": 0.0034901111583527378,
+        "W1_end_dev": -0.000187106407217974,
+        "W2_end_dev": -4.243336242382156e-06,
+        "Ca_peak_exc": 0.6387024391287527,
+        "G_peak": 2.059798285461268,
+        "Mr_peak_exc": 0.1526237317201089,
+        "Cy_peak_exc": 0.30084752954499183,
+        "S_peak": 0.10767941600931974,
+        "S_AUC": 2.640465863873557,
+        "R_min": 0.8827406184341601,
+        "R_end_dev": -0.00024967084452953703,
+        "rec_h": 217.73131894106064
+      }
+    },
+    {
+      "grid_dt": 0.1,
+      "peak_dt": 0.01,
+      "label": "recovered",
+      "metrics": {
+        "D_peak_exc": 1.8358300027457397,
+        "N1_peak": 0.7992838681379781,
+        "N2_peak": 0.44859022588576447,
+        "W1_Dmax": 0.03983280936277689,
+        "W2_Dmax": 0.0034866227916570125,
+        "W1_end_dev": -0.000187106407217974,
+        "W2_end_dev": -4.243336242382156e-06,
+        "Ca_peak_exc": 0.6387024391287527,
+        "G_peak": 2.059798285461268,
+        "Mr_peak_exc": 0.1526237317201089,
+        "Cy_peak_exc": 0.30084752954499183,
+        "S_peak": 0.10767941600931974,
+        "S_AUC": 2.640324373975388,
+        "R_min": 0.8827406184341601,
+        "R_end_dev": -0.00024967084452953703,
+        "rec_h": 217.74817710769673
+      }
+    },
+    {
+      "grid_dt": 0.02,
+      "peak_dt": 0.002,
+      "label": "recovered",
+      "metrics": {
+        "D_peak_exc": 1.8358300027457397,
+        "N1_peak": 0.7992838681379781,
+        "N2_peak": 0.44859022588576447,
+        "W1_Dmax": 0.039847887498060564,
+        "W2_Dmax": 0.0034908092503992405,
+        "W1_end_dev": -0.000187106407217974,
+        "W2_end_dev": -4.243336242382156e-06,
+        "Ca_peak_exc": 0.6387024391287527,
+        "G_peak": 2.059798285461268,
+        "Mr_peak_exc": 0.1526237317201089,
+        "Cy_peak_exc": 0.30084752954499183,
+        "S_peak": 0.10803723213528069,
+        "S_AUC": 2.6404516008109944,
+        "R_min": 0.8827406184341601,
+        "R_end_dev": -0.00024967084452953703,
+        "rec_h": 217.72925392114746
+      }
+    }
+  ],
+  "fate_classifier_variants": [
+    {
+      "fate_settings": {
+        "tol": 0.01
+      },
+      "fate": "recovered",
+      "fate_time_h": 0.0
+    },
+    {
+      "fate_settings": {
+        "tol": 0.001
+      },
+      "fate": "recovered",
+      "fate_time_h": 3.198375857409505
+    },
+    {
+      "fate_settings": {
+        "tol": 0.0001
+      },
+      "fate": "recovered",
+      "fate_time_h": 45.74853623686662
+    },
+    {
+      "fate_settings": {
+        "T": 2000.0
+      },
+      "fate": "recovered",
+      "fate_time_h": 3.198373715588054
+    },
+    {
+      "fate_settings": {
+        "T": 8000.0
+      },
+      "fate": "recovered",
+      "fate_time_h": 3.198375857409505
+    },
+    {
+      "fate_settings": {
+        "rtol": 1e-10,
+        "atol": 1e-12
+      },
+      "fate": "recovered",
+      "fate_time_h": 3.19832720329048
+    },
+    {
+      "fate_settings": {
+        "method": "BDF"
+      },
+      "fate": "recovered",
+      "fate_time_h": 3.197432258480048
+    }
+  ],
+  "numerical_noise_floor_relative": {
+    "D_peak_exc": 7.782306889306188e-09,
+    "N1_peak": 7.463185639291131e-10,
+    "N2_peak": 3.9144116799698755e-07,
+    "W1_Dmax": 0.00033710668957498885,
+    "W2_Dmax": 0.0009995001698947935,
+    "W1_end_dev": 2.9737534656959497e-07,
+    "W2_end_dev": 2.2774504504496917e-07,
+    "Ca_peak_exc": 8.736858783312111e-08,
+    "G_peak": 4.859527901645861e-07,
+    "Mr_peak_exc": 1.1785876571878626e-06,
+    "Cy_peak_exc": 1.1797339467846797e-06,
+    "S_peak": 0.0033229761009288686,
+    "S_AUC": 5.3585202560165624e-05,
+    "R_min": 2.0378570290067719e-07,
+    "R_end_dev": 3.908420254106204e-07,
+    "rec_h": 7.742646633515005e-05
+  },
+  "noise_floor_note": "Largest relative change of each output across the solver and analysis-grid variants above, with the parameters unchanged (relative to max(|Reference value|, the output's floor)). A parameter effect smaller than this is not distinguishable from numerical noise."
+}

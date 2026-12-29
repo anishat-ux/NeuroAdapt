@@ -29,3 +29,9 @@ venv/
 tmp/
 temp/
 src/*.egg-info/
+# Saved experiment results (generated locally by the app; exported on request, not committed)
+results/experiments/
+# Supplied research document (local reference only)
+_NeuroAdapt_Scientific_Literature_Review_and_Evi.pdf
+# Supplied research document 2 (local reference only)
+Conduct_a_rigorous_comprehensive_literature_revie.pdf

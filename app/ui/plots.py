@@ -250,3 +250,100 @@ def recovery_figure(result, reference=None, t_range: Optional[Tuple[float, float
         if ann.name not in ("pulse", "marker"):
             ann.font = dict(size=12, color=T.TEXT)
     return fig, issues
+
+
+# ------------------------------------------------------------------------------ saved-experiment overlays (N conditions)
+def same_pulses(runs: Sequence) -> bool:
+    p0 = [tuple(map(float, p)) for p in runs[0].pulses]
+    return all([tuple(map(float, p)) for p in r.pulses] == p0 for r in runs)
+
+
+def _condition_styles(kinds: Sequence[str]) -> List[dict]:
+    """Reference: grey dashed (drawn last, on top). Others: solid, one colour each, in the order given."""
+    out, k = [], 0
+    for kind in kinds:
+        if kind == "reference":
+            out.append(dict(width=2.2, dash="dash", color=T.REFERENCE))
+        else:
+            out.append(dict(width=2.0, color=T.condition_color(k)))
+            k += 1
+    return out
+
+
+def condition_overlay(runs: Sequence, labels: Sequence[str], kinds: Sequence[str], names: Sequence[str],
+                      t_range: Optional[Tuple[float, float]] = None, title: str = "",
+                      height_per: int = 190) -> Tuple[go.Figure, List[str]]:
+    """One panel per variable (so different scales never share an axis), every condition overlaid on the SAME time axis
+    with the same stimulation markers. All runs must share the protocol (checked)."""
+    names = list(names)
+    if not runs:
+        return empty_figure("No experiment selected."), []
+    if not same_pulses(runs):
+        return empty_figure("These experiments used different stimulation schedules; they are not overlaid."), ["different pulses"]
+    styles = _condition_styles(kinds)
+    order = [i for i, k in enumerate(kinds) if k != "reference"] + [i for i, k in enumerate(kinds) if k == "reference"]
+    issues: List[str] = []
+    exs = [extract(r, names) for r in runs]
+    for lab, ex in zip(labels, exs):
+        issues += [f"{lab}: {m}" for m in ex.issues]
+    fig = make_subplots(rows=len(names), cols=1, shared_xaxes=True, vertical_spacing=0.06,
+                        subplot_titles=[T.plotly_label(n) for n in names])
+    for row, n in enumerate(names, start=1):
+        for i in order:
+            ex = exs[i]
+            if ex.t is None or n not in ex.data:
+                continue
+            fig.add_trace(go.Scatter(x=ex.t, y=ex.data[n], mode="lines", name=labels[i], line=styles[i], legendgroup=str(i),
+                                     showlegend=(row == 1), hovertemplate=_hover(labels[i])), row=row, col=1)
+        v = BY_NAME.get(n)
+        fig.update_yaxes(title_text=MT.rich(MT.unit(v.scale if v else "")), title_font=dict(size=11, color=T.MUTED), row=row, col=1)
+    add_pulses(fig, runs[0].pulses)
+    t_end = max(float(r.series["t"][-1]) for r in runs if r.ok)
+    fig.update_xaxes(range=list(t_range) if t_range is not None else [0.0, t_end])
+    _style(fig, len(names), height_per, title)
+    # legend under the plot (bottom-left), away from the toolbar; one row per condition on narrow screens
+    fig.update_layout(height=height_per * len(names) + 150 + 22 * len(runs),
+                      margin=dict(l=70, r=20, t=118, b=78 + 22 * len(runs)),
+                      legend=dict(orientation="h", yref="container", yanchor="bottom", y=0.0, xref="container", x=0.0,
+                                  xanchor="left", font=dict(size=12)))
+    return fig, issues
+
+
+def recovery_overlay(runs: Sequence, labels: Sequence[str], kinds: Sequence[str], deviations: Sequence[Dict[str, tuple]],
+                     t_range: Optional[Tuple[float, float]] = None, title: str = "") -> Tuple[go.Figure, List[str]]:
+    """Recovery trajectories of every condition: |x - x_base| / s_x on a shared log axis per variable (each condition scaled
+    by its OWN engine scale s_x and baseline, as in the engine's recovery analysis), each condition's tolerance band
+    (dotted), the last-pulse line and the censoring limit. `deviations[i][v] = (t, y, tol)`."""
+    if not runs:
+        return empty_figure("No experiment selected."), []
+    if not same_pulses(runs):
+        return empty_figure("These experiments used different stimulation schedules; they are not overlaid."), ["different pulses"]
+    styles = _condition_styles(kinds)
+    order = [i for i, k in enumerate(kinds) if k != "reference"] + [i for i, k in enumerate(kinds) if k == "reference"]
+    rows = (len(RECOVERY_VARS) + 1) // 2
+    fig = make_subplots(rows=rows, cols=2, vertical_spacing=0.09, horizontal_spacing=0.08,
+                        specs=[[{}, {}]] * (rows - 1) + [[{}, None]], subplot_titles=[T.plotly_label(v) for v in RECOVERY_VARS])
+    for k, v in enumerate(RECOVERY_VARS):
+        row, col = k // 2 + 1, k % 2 + 1
+        for i in order:
+            t, y, tol = deviations[i][v]
+            fig.add_trace(go.Scatter(x=t, y=np.maximum(y, LOG_FLOOR), mode="lines", name=labels[i], line=styles[i],
+                                     legendgroup=str(i), showlegend=(k == 0), hovertemplate=_hover(labels[i])), row=row, col=col)
+            fig.add_hline(y=max(tol, LOG_FLOOR), line=dict(color=styles[i]["color"], width=1, dash="dot"), row=row, col=col)
+        fig.update_yaxes(type="log", title_text=_RECOVERY_YTITLE, title_font=dict(size=10, color=T.MUTED), row=row, col=col)
+    rec = runs[0].recovery
+    for xv, lab, anchor in ((rec["t_L"], "last pulse<br>ends", "center"), (rec["censor_limit"], "censoring<br>limit", "right")):
+        fig.add_vline(x=xv, line=dict(color=T.MUTED, width=1, dash="dashdot"))
+        for xr in ("x", "x2"):
+            fig.add_annotation(x=xv, y=1.0, xref=xr, yref="paper", yanchor="bottom", xanchor=anchor, text=lab, showarrow=False,
+                               yshift=22, font=dict(size=10, color=T.MUTED), name="marker")
+    t_end = max(float(r.series["t"][-1]) for r in runs)
+    fig.update_xaxes(range=list(t_range) if t_range is not None else [0.0, t_end])
+    fig.update_xaxes(title_text="model time (h)", title_font=dict(size=11, color=T.MUTED), title_standoff=10, row=rows, col=1)
+    fig.update_xaxes(title_text="model time (h)", title_font=dict(size=11, color=T.MUTED), title_standoff=10, row=rows - 1, col=2)
+    fig.update_layout(template=T.TEMPLATE, height=235 * rows + 230, title=title, margin=dict(l=70, r=20, t=110, b=72 + 24 * len(runs)),
+                      legend=dict(orientation="h", yref="container", yanchor="bottom", y=0.0, xref="container", x=0.0, xanchor="left"))
+    for ann in fig.layout.annotations:
+        if ann.name not in ("pulse", "marker"):
+            ann.font = dict(size=12, color=T.TEXT)
+    return fig, []

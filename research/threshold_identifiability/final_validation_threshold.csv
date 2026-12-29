@@ -1,0 +1,35 @@
+kind,param,bracket,x_star,reported,abs_diff,rel_diff,side,delta_rel,value,S_peak,indicator,fate,fate_time_h,method,rtol,rel_diff_vs_reported
+root_independent,V_G,45.0-70.0,55.26491117153725,55.26491095684469,2.146925623947027e-07,3.884789800210698e-09,,,,,,,,,,
+root_independent,K_G,0.3-1.2,0.7467156662912205,0.7467156802536917,1.3962471179240765e-08,1.8698510756459685e-08,,,,,,,,,,
+approach,V_G,,,,,,recovered side,0.001,55.320176082708784,0.2194129600265443,1,recovered,26.69886207050347,,,
+approach,V_G,,,,,,other side,0.001,55.209646260365716,41.65841397063142,-1,persistent,4000.0,,,
+approach,V_G,,,,,,recovered side,1e-06,55.26496643644842,0.220829021787597,1,recovered,84.08869737095912,,,
+approach,V_G,,,,,,other side,1e-06,55.264855906626074,40.87923151284691,-1,persistent,4000.0,,,
+approach,V_G,,,,,,recovered side,1e-09,55.26491122680216,0.2208304374129611,1,recovered,143.40712990554306,,,
+approach,V_G,,,,,,other side,1e-09,55.26491111627234,39.09261791411841,-1,persistent,4000.0,,,
+approach,V_G,,,,,,recovered side,1e-11,55.264911172089896,0.22083043832444985,1,recovered,199.43121207122152,,,
+approach,V_G,,,,,,other side,1e-11,55.264911170984604,37.90143864842513,-1,persistent,4000.0,,,
+approach,K_G,,,,,,recovered side,0.001,0.7459689506249293,0.21633806845309336,1,recovered,16.321089222060124,,,
+approach,K_G,,,,,,other side,0.001,0.7474623819575117,41.36458023249562,-1,persistent,4000.0,,,
+approach,K_G,,,,,,recovered side,1e-06,0.7467149195755542,0.21663358348434902,1,recovered,74.9476104671759,,,
+approach,K_G,,,,,,other side,1e-06,0.7467164130068867,40.41051935738134,-1,persistent,4000.0,,,
+approach,K_G,,,,,,recovered side,1e-09,0.7467156655445049,0.21663387878834842,1,recovered,134.50014466213156,,,
+approach,K_G,,,,,,other side,1e-09,0.7467156670379362,37.758659859549844,-1,persistent,4000.0,,,
+approach,K_G,,,,,,recovered side,1e-11,0.7467156662837534,37.227971333759506,-1,persistent,4000.0,,,
+approach,K_G,,,,,,other side,1e-11,0.7467156662986877,37.63365977328993,-1,persistent,4000.0,,,
+root_solver_variant,V_G,,55.26492062844895,,,,,,,,,,,Radau,1e-06,1.7500443035414037e-07
+root_solver_variant,V_G,,55.26491095865438,,,,,,,,,,,Radau,1e-08,3.2745832269145806e-11
+root_solver_variant,V_G,,55.26491096301001,,,,,,,,,,,Radau,1e-10,1.1155943921787752e-10
+root_solver_variant,V_G,,55.2649162631657,,,,,,,,,,,BDF,1e-08,9.601609633878006e-08
+root_solver_variant,V_G,,55.264911393750964,,,,,,,,,,,LSODA,1e-08,7.905672314065911e-09
+root_solver_variant,V_G,,55.264910991831044,,,,,,,,,,,LSODA,1e-10,6.330663764208883e-10
+root_solver_variant,V_G,,55.264904632636984,,,,,,,,,,,DOP853,1e-08,1.1443441405776355e-07
+root_solver_variant,V_G,,55.264911005317146,,,,,,,,,,,DOP853,1e-10,8.770928462229973e-10
+root_solver_variant,K_G,,0.7467154803815902,,,,,,,,,,,Radau,1e-06,2.676682796700519e-07
+root_solver_variant,K_G,,0.746715680271973,,,,,,,,,,,Radau,1e-08,2.4482230484532315e-11
+root_solver_variant,K_G,,0.7467156752575649,,,,,,,,,,,Radau,1e-10,6.6908021053897475e-09
+root_solver_variant,K_G,,0.746715425959792,,,,,,,,,,,BDF,1e-08,3.4054983233888045e-07
+root_solver_variant,K_G,,0.7467156868367057,,,,,,,,,,,LSODA,1e-08,8.815957929999335e-09
+root_solver_variant,K_G,,0.7467156737416191,,,,,,,,,,,LSODA,1e-10,8.72095341118395e-09
+root_solver_variant,K_G,,0.7467165928353099,,,,,,,,,,,DOP853,1e-08,1.2221272999812417e-06
+root_solver_variant,K_G,,0.7467156754294595,,,,,,,,,,,DOP853,1e-10,6.460601221434845e-09

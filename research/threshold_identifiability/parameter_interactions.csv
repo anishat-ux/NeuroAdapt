@@ -1,0 +1,608 @@
+analysis,K_G,V_G,label,fate,S_peak,rec_h,V_G_boundary,label_below,label_above,ratio_VG_over_KG_plus_1,model,a,b,implied_g_a_over_b,R2,n_points,max_abs_residual,partner,partner_multiplier,partner_value,partner_alone_fate,coarse_labels,n_boundaries,V_G_boundary_shift_abs,V_G_boundary_shift_rel,parameter_a,parameter_b,link,output,mult_a,mult_b,main_effect_a,main_effect_b,interaction_additive_max,interaction_multiplicative_max,class,any_cell_left_recovered_class
+VG_KG_grid,0.2,20.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.2,24.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.2,28.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.2,32.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.2,36.0,persistent,persistent,56.840924868954545,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.2,40.0,persistent,persistent,51.53380380135602,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.2,44.0,persistent,persistent,47.241207533055416,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.2,48.0,persistent,persistent,43.2313889948943,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.2,52.0,recovered,recovered,0.13908646058946736,235.9572900181202,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.2,56.0,recovered,recovered,0.03176896542483246,157.35179618593256,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.2,60.0,recovered,recovered,0.0,137.4724944728563,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.2,64.0,recovered,recovered,0.0,138.86281750601256,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.2,68.0,recovered,recovered,0.0,139.8997310948316,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.2,72.0,recovered,recovered,0.0,140.68286711618646,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.2,76.0,recovered,recovered,0.0,141.28427856054157,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.2,80.0,recovered,recovered,0.0,141.75436028400668,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.2,84.0,recovered,recovered,0.0,142.12817001860782,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.2,88.0,recovered,recovered,0.0,142.4306023366528,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.2,92.0,recovered,recovered,0.0,142.67908746352632,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.2,96.0,recovered,recovered,0.0,142.88610834673446,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.2,100.0,recovered,recovered,0.0,143.06080301805505,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.3,20.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.3,24.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.3,28.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.3,32.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.3,36.0,persistent,persistent,58.429039587751014,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.3,40.0,persistent,persistent,53.19046367231749,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.3,44.0,persistent,persistent,48.792038249720825,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.3,48.0,persistent,persistent,44.90376869281339,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.3,52.0,recovered,recovered,0.20434768429070715,235.08906314204518,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.3,56.0,recovered,recovered,0.09260734269967365,206.9869855806333,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.3,60.0,recovered,recovered,0.01222933837367108,153.26580693726004,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.3,64.0,recovered,recovered,0.0,136.48128740577533,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.3,68.0,recovered,recovered,0.0,137.7610556448337,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.3,72.0,recovered,recovered,0.0,138.76959908215122,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.3,76.0,recovered,recovered,0.0,139.570621411716,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.3,80.0,recovered,recovered,0.0,140.21357548639634,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.3,84.0,recovered,recovered,0.0,140.7359118512774,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.3,88.0,recovered,recovered,0.0,141.16542998205776,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.3,92.0,recovered,recovered,0.0,141.52299459522305,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.3,96.0,recovered,recovered,0.0,141.8240686829302,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.3,100.0,recovered,recovered,0.0,142.08028024311284,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.4,20.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.4,24.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.4,28.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.4,32.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.4,36.0,persistent,persistent,59.90740828834729,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.4,40.0,persistent,persistent,54.77984448144567,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.4,44.0,persistent,persistent,50.23283939002404,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.4,48.0,persistent,persistent,46.43281306218542,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.4,52.0,persistent,persistent,42.86190668314923,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.4,56.0,recovered,recovered,0.15068404494315732,235.2703399612957,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.4,60.0,recovered,recovered,0.057312228282913456,169.31789873918535,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.4,64.0,recovered,recovered,0.002699848199553541,131.7826861219585,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.4,68.0,recovered,recovered,0.0,135.79776271545956,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.4,72.0,recovered,recovered,0.0,136.97281836173778,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.4,76.0,recovered,recovered,0.0,137.93134940065698,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.4,80.0,recovered,recovered,0.0,138.71857165768532,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.4,84.0,recovered,recovered,0.0,139.3699801788508,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.4,88.0,recovered,recovered,0.0,139.9137474112363,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.4,92.0,recovered,recovered,0.0,140.37174872981194,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.4,96.0,recovered,recovered,0.0,140.7610710422548,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.4,100.0,recovered,recovered,0.0,141.09504599334937,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.5,20.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.5,24.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.5,28.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.5,32.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.5,36.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.5,40.0,persistent,persistent,56.27233363536379,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.5,44.0,persistent,persistent,51.64500881969849,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.5,48.0,persistent,persistent,47.85431122455637,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.5,52.0,persistent,persistent,44.36207817990401,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.5,56.0,recovered,recovered,0.2017880194633175,234.71476238151809,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.5,60.0,recovered,recovered,0.10767941600931974,217.73131894106064,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.5,64.0,recovered,recovered,0.031514591014390615,157.13918255471344,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.5,68.0,recovered,recovered,5.3123996978391505e-05,133.99880031696676,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.5,72.0,recovered,recovered,0.0,135.29222698596772,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.5,76.0,recovered,recovered,0.0,136.3740383943735,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.5,80.0,recovered,recovered,0.0,137.27907496534735,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.5,84.0,recovered,recovered,0.0,138.04023893858044,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.5,88.0,recovered,recovered,0.0,138.68438685156136,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.5,92.0,recovered,recovered,0.0,139.23317186934813,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.5,96.0,recovered,recovered,0.0,139.70397368024732,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.5,100.0,recovered,recovered,0.0,140.11079470608942,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.6,20.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.6,24.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.6,28.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.6,32.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.6,36.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.6,40.0,persistent,persistent,57.674243135705595,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.6,44.0,persistent,persistent,53.106505219709696,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.6,48.0,persistent,persistent,49.18661536522337,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.6,52.0,persistent,persistent,45.77867010216989,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.6,56.0,persistent,persistent,42.56213906380304,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.6,60.0,recovered,recovered,0.1548729862874629,234.95215759775795,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.6,64.0,recovered,recovered,0.07424833935666601,190.81520317874936,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.6,68.0,recovered,recovered,0.014111112015191251,153.8126394556626,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.6,72.0,recovered,recovered,5.404337033460693e-07,133.73136820047557,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.6,76.0,recovered,recovered,0.0,134.90117996702938,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.6,80.0,recovered,recovered,0.0,135.90047599578375,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.6,84.0,recovered,recovered,0.0,136.75470636835777,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.6,88.0,recovered,recovered,0.0,137.48526961149406,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.6,92.0,recovered,recovered,0.0,138.1145246682276,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.6,96.0,recovered,recovered,0.0,138.65922042343882,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.6,100.0,recovered,recovered,0.0,139.13346906656255,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.7,20.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.7,24.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.7,28.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.7,32.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.7,36.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.7,40.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.7,44.0,persistent,persistent,54.502607994297776,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.7,48.0,persistent,persistent,50.43537997773126,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.7,52.0,persistent,persistent,47.08820973949299,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.7,56.0,persistent,persistent,43.932772922986054,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.7,60.0,recovered,recovered,0.19740618107253344,234.51092634021552,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.7,64.0,recovered,recovered,0.11635387345356198,223.13278487022546,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.7,68.0,recovered,recovered,0.04794385241578458,158.62672249619558,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.7,72.0,recovered,recovered,0.004271203300361166,132.97111826595258,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.7,76.0,recovered,recovered,1.7135546910193427e-07,133.51992698709387,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.7,80.0,recovered,recovered,0.0,134.58863282381057,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.7,84.0,recovered,recovered,0.0,135.5160510362553,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.7,88.0,recovered,recovered,0.0,136.32144175081748,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.7,92.0,recovered,recovered,0.0,137.0218664203754,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.7,96.0,recovered,recovered,0.0,137.63249980635237,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.7,100.0,recovered,recovered,0.0,138.16798547241473,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.74,20.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.74,24.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.74,28.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.74,32.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.74,36.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.74,40.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.74,44.0,persistent,persistent,55.040558487554556,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.74,48.0,persistent,persistent,50.94338664967397,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.74,52.0,persistent,persistent,47.59095010835794,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.74,56.0,persistent,persistent,44.465420965064084,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.74,60.0,recovered,recovered,0.21392866812991537,235.41406640401658,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.74,64.0,recovered,recovered,0.13260808640258087,232.24235296810014,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.74,68.0,recovered,recovered,0.06300737177615665,178.49876627998725,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.74,72.0,recovered,recovered,0.011796476439994517,152.9612243451373,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.74,76.0,recovered,recovered,2.5000107688249717e-05,132.99292149294118,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.74,80.0,recovered,recovered,0.0,134.08395158893126,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.74,84.0,recovered,recovered,0.0,135.0359066008749,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.74,88.0,recovered,recovered,0.0,135.86655277216477,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.74,92.0,recovered,recovered,0.0,136.59257315280996,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.74,96.0,recovered,recovered,0.0,137.22798704746185,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.74,100.0,recovered,recovered,0.0,137.78618796205228,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.76,20.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.76,24.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.76,28.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.76,32.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.76,36.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.76,40.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.76,44.0,persistent,persistent,55.305200132420275,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.76,48.0,persistent,persistent,51.20657409979396,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.76,52.0,persistent,persistent,47.837924756755555,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.76,56.0,persistent,persistent,44.7306041541234,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.76,60.0,persistent,persistent,41.757393038405304,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.76,64.0,recovered,recovered,0.14056629608018975,235.22154217815364,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.76,68.0,recovered,recovered,0.07057731890323593,187.30310605712936,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.76,72.0,recovered,recovered,0.016736602406217577,154.48648714710413,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.76,76.0,recovered,recovered,5.472719167170608e-05,132.7337686612271,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.76,80.0,recovered,recovered,0.0,133.83597662833978,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.76,84.0,recovered,recovered,0.0,134.7991272391057,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.76,88.0,recovered,recovered,0.0,135.64162588572742,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.76,92.0,recovered,recovered,0.0,136.3796196205193,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.76,96.0,recovered,recovered,0.0,137.027167384747,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.76,100.0,recovered,recovered,0.0,137.59636700582988,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.8,20.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.8,24.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.8,28.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.8,32.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.8,36.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.8,40.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.8,44.0,persistent,persistent,55.82600256275853,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.8,48.0,persistent,persistent,51.73553780377091,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.8,52.0,persistent,persistent,48.32359861972576,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.8,56.0,persistent,persistent,45.238995763035085,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.8,60.0,persistent,persistent,42.31331358215496,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.8,64.0,recovered,recovered,0.15616107135110502,234.76239906321422,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.8,68.0,recovered,recovered,0.0856377073875441,201.47730274695675,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.8,72.0,recovered,recovered,0.028125471440829386,156.55239582312635,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.8,76.0,recovered,recovered,0.0005052243507106737,132.08053580349613,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.8,80.0,recovered,recovered,4.5970201989074286e-08,133.34885032487946,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.8,84.0,recovered,recovered,0.0,134.33261221697074,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.8,88.0,recovered,recovered,0.0,135.19734367573102,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.8,92.0,recovered,recovered,0.0,135.95776962485087,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.8,96.0,recovered,recovered,0.0,136.62776125729678,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,0.8,100.0,recovered,recovered,0.0,137.21899985082788,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.0,20.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.0,24.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.0,28.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.0,32.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.0,36.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.0,40.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.0,44.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.0,48.0,persistent,persistent,54.27985690105482,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.0,52.0,persistent,persistent,50.6149277673989,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.0,56.0,persistent,persistent,47.60200776599171,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.0,60.0,persistent,persistent,44.785760288918425,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.0,64.0,persistent,persistent,42.10175061019931,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.0,68.0,recovered,recovered,0.15613855116601036,234.63500538228237,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.0,72.0,recovered,recovered,0.09359875911019824,207.91610898029825,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.0,76.0,recovered,recovered,0.04051104325987931,157.84763689627388,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.0,80.0,recovered,recovered,0.005254108834681588,142.30450922840632,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.0,84.0,recovered,recovered,8.867033490134257e-05,132.13762896695363,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.0,88.0,recovered,recovered,5.680633577817576e-11,133.08849467419765,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.0,92.0,recovered,recovered,0.0,133.93722691429855,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.0,96.0,recovered,recovered,0.0,134.69807556422634,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.0,100.0,recovered,recovered,0.0,135.38033263061163,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.2,20.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.2,24.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.2,28.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.2,32.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.2,36.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.2,40.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.2,44.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.2,48.0,persistent,persistent,56.60345044697598,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.2,52.0,persistent,persistent,52.97408614652078,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.2,56.0,persistent,persistent,49.73189251733383,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.2,60.0,persistent,persistent,46.990839355561675,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.2,64.0,persistent,persistent,44.39891611205381,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.2,68.0,persistent,persistent,41.9155034958978,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.2,72.0,recovered,recovered,0.1554964267579407,234.5434921233832,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.2,76.0,recovered,recovered,0.09934053116618285,212.21575026098708,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.2,80.0,recovered,recovered,0.05069436703013295,161.34098982783945,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.2,84.0,recovered,recovered,0.013519502106966714,153.43098176136203,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.2,88.0,recovered,recovered,0.0002825082596862115,131.12393323913378,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.2,92.0,recovered,recovered,5.9268523755052785e-05,132.07689413847126,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.2,96.0,recovered,recovered,0.0,132.8990629425127,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.2,100.0,recovered,recovered,0.0,133.6455003393639,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.5,20.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.5,24.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.5,28.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.5,32.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.5,36.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.5,40.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.5,44.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.5,48.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.5,52.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.5,56.0,persistent,persistent,52.923127323985135,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.5,60.0,persistent,persistent,49.93077570466917,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.5,64.0,persistent,persistent,47.43086358999586,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.5,68.0,persistent,persistent,45.064281811103925,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.5,72.0,persistent,persistent,42.798729349406955,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.5,76.0,recovered,recovered,0.18053384742737025,234.163690058059,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.5,80.0,recovered,recovered,0.1287580296251002,229.79860921352463,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.5,84.0,recovered,recovered,0.08326481407451009,200.0254053276397,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.5,88.0,recovered,recovered,0.04356471509085057,157.9427144377545,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.5,92.0,recovered,recovered,0.012922627651753492,153.1598707691906,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.5,96.0,recovered,recovered,0.00044320669454160524,130.33693890321453,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,1.5,100.0,recovered,recovered,0.00017642019838622872,131.25192669477642,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,2.0,20.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,2.0,24.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,2.0,28.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,2.0,32.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,2.0,36.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,2.0,40.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,2.0,44.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,2.0,48.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,2.0,52.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,2.0,56.0,invalid,invalid,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,2.0,60.0,persistent,persistent,54.72999576759142,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,2.0,64.0,persistent,persistent,51.9478455543894,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,2.0,68.0,persistent,persistent,49.451093224421,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,2.0,72.0,persistent,persistent,47.30714394974946,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,2.0,76.0,persistent,persistent,45.26790463358839,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,2.0,80.0,persistent,persistent,43.31363605570524,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,2.0,84.0,persistent,persistent,41.3863143957078,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,2.0,88.0,recovered,recovered,0.15139234746458474,234.345739864062,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,2.0,92.0,recovered,recovered,0.11152160227424544,220.66910432221698,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,2.0,96.0,recovered,recovered,0.07613873431798929,193.8659004355912,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_grid,2.0,100.0,recovered,recovered,0.044742988194462,157.91414345581236,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_boundary,0.2,,,,,,49.39244341850281,persistent,recovered,41.160369515419006,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_boundary,0.3,,,,,,51.38814663887024,persistent,recovered,39.529343568361725,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_boundary,0.4,,,,,,53.33848547935486,persistent,recovered,38.098918199539185,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_boundary,0.5,,,,,,55.26491093635559,persistent,recovered,36.843273957570396,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_boundary,0.6,,,,,,57.182265520095825,persistent,recovered,35.73891595005989,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_boundary,0.7,,,,,,59.101014375686646,persistent,recovered,34.76530257393332,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_boundary,0.74,,,,,,59.87062430381775,persistent,recovered,34.40840477230905,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_boundary,0.76,,,,,,60.25607180595398,persistent,recovered,34.23640443520112,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_boundary,0.8,,,,,,61.028454065322876,persistent,recovered,33.90469670295715,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_boundary,1.0,,,,,,64.931147813797,persistent,recovered,32.4655739068985,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_boundary,1.2,,,,,,68.92311978340149,persistent,recovered,31.32869081063704,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_boundary,1.5,,,,,,74.9232628941536,persistent,recovered,29.969305157661438,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_boundary,2.0,,,,,,84.91468220949173,persistent,recovered,28.304894069830578,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VG_KG_boundary_fit,,,,,,,,,,,V* = a + b*K_G,45.369265947969936,19.692913263663122,2.3038371895784553,0.9999129150412711,13,0.15958973419554923,,,,,,,,,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,50.53860116004944,persistent,recovered,,,,,,,,,k_Ad,0.5,6.0,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:recovered; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-4.726309796795249,-0.08552098818155944,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,53.55776333808899,persistent,recovered,,,,,,,,,k_Ad,0.8,9.600000000000001,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:recovered; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-1.7071476187556982,-0.03089026272183406,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,57.12709975242615,persistent,recovered,,,,,,,,,k_Ad,1.25,15.0,recovered,38:invalid; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:persistent; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,1.86218879558146,0.03369568073737796,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,58.74213194847107,persistent,recovered,,,,,,,,,k_Ad,1.5,18.0,recovered,38:invalid; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:persistent; 58:persistent; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,3.477220991626382,0.06291914582729857,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,61.404974699020386,persistent,recovered,,,,,,,,,k_Ad,2.0,24.0,persistent,38:invalid; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:persistent; 58:persistent; 60:persistent; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,6.140063742175698,0.11110239093609246,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,56.791115045547485,persistent,recovered,,,,,,,,,k_E,0.5,3.0,recovered,38:invalid; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:persistent; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,1.526204088702798,0.02761615032537701,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.69675087928772,persistent,recovered,,,,,,,,,k_E,0.8,4.800000000000001,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,0.43183992244303226,0.007813998339384783,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,54.88639235496521,persistent,recovered,,,,,,,,,k_E,1.25,7.5,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.3785186018794775,-0.006849166954689486,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,54.61385226249695,persistent,recovered,,,,,,,,,k_E,1.5,9.0,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.6510586943477392,-0.01178068838030226,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,54.244346380233765,persistent,recovered,,,,,,,,,k_E,2.0,12.0,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-1.0205645766109228,-0.018466773200953173,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.5314199924469,persistent,recovered,,,,,,,,,a_N,0.5,1.5,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,0.26650903560221195,0.004822391477484217,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.36993384361267,persistent,recovered,,,,,,,,,a_N,0.8,2.4000000000000004,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,0.10502288676798344,0.0019003538583459187,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.1364963054657,persistent,recovered,,,,,,,,,a_N,1.25,3.75,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.12841465137898922,-0.0023236199815696032,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.01116442680359,persistent,recovered,,,,,,,,,a_N,1.5,4.5,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.2537465300410986,-0.004591458226346269,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,54.76933932304382,persistent,recovered,,,,,,,,,a_N,2.0,6.0,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.4955716338008642,-0.008967202248599416,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.781840085983276,persistent,recovered,,,,,,,,,s_M,0.5,0.5,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,0.5169291291385889,0.009353658952644454,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.44156765937805,persistent,recovered,,,,,,,,,s_M,0.8,0.8,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,0.1766567025333643,0.00319654369245817,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.082767724990845,persistent,recovered,,,,,,,,,s_M,1.25,1.25,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.18214323185384274,-0.00329582059755918,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,54.93230986595154,persistent,recovered,,,,,,,,,s_M,1.5,1.5,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.3326010908931494,-0.0060183050173168865,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.263572454452515,persistent,recovered,,,,,,,,,k_X7,0.5,0.25,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.0013385023921728134,-2.4219751176619543e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.26437544822693,persistent,recovered,,,,,,,,,k_X7,0.8,0.4,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.0005355086177587509,-9.689848558281753e-06,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.26558232307434,persistent,recovered,,,,,,,,,k_X7,1.25,0.625,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,0.0006713662296533585,1.2148146410253253e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.266257524490356,persistent,recovered,,,,,,,,,k_X7,1.5,0.75,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,0.0013465676456689835,2.4365689229473154e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.26761841773987,persistent,recovered,,,,,,,,,k_X7,2.0,1.0,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,0.002707460895180702,4.8990595448437556e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,53.96117329597473,persistent,recovered,,,,,,,,,k_Cy,0.5,0.01,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:recovered; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-1.303737660869956,-0.02359069504134404,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,54.69101691246033,persistent,recovered,,,,,,,,,k_Cy,0.8,0.016,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.5738940443843603,-0.010384419959212514,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,56.060457944869995,persistent,recovered,,,,,,,,,k_Cy,1.25,0.025,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:persistent; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,0.7955469880253077,0.014395155520046618,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,56.9066526889801,persistent,recovered,,,,,,,,,k_Cy,1.5,0.03,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:persistent; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,1.641741732135415,0.029706765173609342,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,58.66081166267395,persistent,recovered,,,,,,,,,k_Cy,2.0,0.04,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:persistent; 58:persistent; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,3.3959007058292627,0.06144768257169647,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,62.27688241004944,persistent,recovered,,,,,,,,,k_off,0.5,0.05,persistent,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:persistent; 58:persistent; 60:persistent; 62:persistent; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,7.011971453204751,0.1268792680889374,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,58.11051154136658,persistent,recovered,,,,,,,,,k_off,0.8,0.08000000000000002,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:persistent; 58:persistent; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,2.8456005845218897,0.051490186725243525,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,53.07629752159119,persistent,recovered,,,,,,,,,k_off,1.25,0.125,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:recovered; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-2.188613435253501,-0.039602224944550214,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,51.61393666267395,persistent,recovered,,,,,,,,,k_off,1.5,0.15000000000000002,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:recovered; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-3.6509742941707373,-0.06606315347222243,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,49.35727047920227,persistent,recovered,,,,,,,,,k_off,2.0,0.2,recovered,38:persistent; 42:persistent; 46:persistent; 50:recovered; 54:recovered; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-5.907640477642417,-0.10689677003651703,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.26338171958923,persistent,recovered,,,,,,,,,eta1,0.5,0.1,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.0015292372554540634,-2.7671034458885052e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.2643506526947,persistent,recovered,,,,,,,,,eta1,0.8,0.16000000000000003,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.0005603041499853134,-1.0138515384976268e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.26552653312683,persistent,recovered,,,,,,,,,eta1,1.25,0.25,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,0.0006155762821435928,1.1138646050190591e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.266058683395386,persistent,recovered,,,,,,,,,eta1,1.5,0.30000000000000004,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,0.0011477265506982803,2.076772640771136e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.2669141292572,persistent,recovered,,,,,,,,,eta1,2.0,0.4,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,0.0020031724125146866,3.624673192867217e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.26684355735779,persistent,recovered,,,,,,,,,eta2,0.5,0.1,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,0.001932600513100624,3.496975711423393e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.265681982040405,persistent,recovered,,,,,,,,,eta2,0.8,0.16000000000000003,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,0.0007710251957178116,1.395144192523698e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.26395058631897,persistent,recovered,,,,,,,,,eta2,1.25,0.25,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.0009603705257177353,-1.7377582069528173e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.262993574142456,persistent,recovered,,,,,,,,,eta2,1.5,0.30000000000000004,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.0019173827022314072,-3.4694395938295364e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.261091470718384,persistent,recovered,,,,,,,,,eta2,2.0,0.4,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.003819486126303673,-6.911231847068815e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.26243329048157,persistent,recovered,,,,,,,,,kappa1,0.5,0.5,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.002477666363120079,-4.483254057995029e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.26394772529602,persistent,recovered,,,,,,,,,kappa1,0.8,0.8,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.000963231548666954,-1.7429351318762156e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.2660653591156,persistent,recovered,,,,,,,,,kappa1,1.25,1.25,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,0.001154402270913124,2.0888521322590654e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.267167806625366,persistent,recovered,,,,,,,,,kappa1,1.5,1.5,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,0.002256849780678749,4.083693869408529e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.26922535896301,persistent,recovered,,,,,,,,,kappa1,2.0,2.0,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,0.0043144021183252335,7.806765710152446e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.26684355735779,persistent,recovered,,,,,,,,,lambda2,0.5,0.25,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,0.001932600513100624,3.496975711423393e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.265681982040405,persistent,recovered,,,,,,,,,lambda2,0.8,0.4,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,0.0007710251957178116,1.395144192523698e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.26395058631897,persistent,recovered,,,,,,,,,lambda2,1.25,0.625,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.0009603705257177353,-1.7377582069528173e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.262993574142456,persistent,recovered,,,,,,,,,lambda2,1.5,0.75,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.0019173827022314072,-3.4694395938295364e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.261091470718384,persistent,recovered,,,,,,,,,lambda2,2.0,1.0,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.003819486126303673,-6.911231847068815e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.26491093635559,persistent,recovered,,,,,,,,,phi_Ca,0.5,0.5,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-2.0489096641540527e-08,-3.707433213371152e-10,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.26491093635559,persistent,recovered,,,,,,,,,phi_Ca,0.8,0.8,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-2.0489096641540527e-08,-3.707433213371152e-10,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.26491093635559,persistent,recovered,,,,,,,,,phi_Ca,1.25,1.25,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-2.0489096641540527e-08,-3.707433213371152e-10,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.26491093635559,persistent,recovered,,,,,,,,,phi_Ca,1.5,1.5,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-2.0489096641540527e-08,-3.707433213371152e-10,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.26491093635559,persistent,recovered,,,,,,,,,phi_Ca,2.0,2.0,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-2.0489096641540527e-08,-3.707433213371152e-10,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.27320456504822,persistent,recovered,,,,,,,,,r7,0.5,150.0,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,0.008293608203530312,0.00015007005457778864,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.26642680168152,persistent,recovered,,,,,,,,,r7,0.8,240.0,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,0.0015158448368310928,2.742870314248379e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.26394724845886,persistent,recovered,,,,,,,,,r7,1.25,375.0,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.0009637083858251572,-1.743797952696782e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.263423681259155,persistent,recovered,,,,,,,,,r7,1.5,450.0,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.0014872755855321884,-2.691175213678664e-05,,,,,,,,,,,,
+VG_partner_boundary,,,,,,,55.2629029750824,persistent,recovered,,,,,,,,,r7,2.0,600.0,recovered,38:persistent; 42:persistent; 46:persistent; 50:persistent; 54:persistent; 56:recovered; 58:recovered; 60:recovered; 62:recovered; 66:recovered; 70:recovered; 80:recovered; 90:recovered; 100:recovered,1,-0.002007981762290001,-3.6333755497371476e-05,,,,,,,,,,,,
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,K_G,both set the uptake term in E2,D_peak_exc,0.96/1.04,0.9/1.1,3.9236350713272663e-13,8.631029552710041e-13,1.4567281380723055e-12,1.4568346529131304e-12,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,K_G,both set the uptake term in E2,N1_peak,0.96/1.04,0.9/1.1,0.01717878458483808,0.013482579596025796,0.0009409963414388888,0.0011407585995848457,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,K_G,both set the uptake term in E2,N2_peak,0.96/1.04,0.9/1.1,0.10513127773102263,0.05473803189594195,0.014173805188240456,0.019412161855858034,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,K_G,both set the uptake term in E2,W1_Dmax,0.96/1.04,0.9/1.1,0.12312125120152116,0.05958862716969398,0.232991674826452,0.24010116366899714,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,K_G,both set the uptake term in E2,W2_Dmax,0.96/1.04,0.9/1.1,0.37648652593908827,0.14953116113862375,0.01171679859627478,0.06089971182065468,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,K_G,both set the uptake term in E2,W1_end_dev,0.96/1.04,0.9/1.1,0.10909584027662955,0.051532901802819886,0.005431546392209441,0.0058517813455383205,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,K_G,both set the uptake term in E2,W2_end_dev,0.96/1.04,0.9/1.1,0.0016127675758204063,0.0006436743952287216,5.722666651664099e-05,5.8155992610942064e-05,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,K_G,both set the uptake term in E2,Ca_peak_exc,0.96/1.04,0.9/1.1,0.036661175307411246,0.022131189277644837,0.046584694583215285,0.04626857441552279,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,K_G,both set the uptake term in E2,G_peak,0.96/1.04,0.9/1.1,0.14839038975530658,0.054461459557757476,0.015585973063485963,0.02270991351392837,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,K_G,both set the uptake term in E2,Mr_peak_exc,0.96/1.04,0.9/1.1,0.39740704577132724,0.19616446327207596,0.02864653177813492,0.10285338675200495,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,K_G,both set the uptake term in E2,Cy_peak_exc,0.96/1.04,0.9/1.1,0.39732307443189785,0.19612598685405444,0.02828092972918053,0.10256421764587298,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,K_G,both set the uptake term in E2,S_peak,0.96/1.04,0.9/1.1,0.512520282495341,0.22938690776969367,0.019115277186263324,0.12114366727966241,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,K_G,both set the uptake term in E2,S_AUC,0.96/1.04,0.9/1.1,0.5680723837026074,0.24813268077861889,0.04183892818687099,0.1169392618369478,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,K_G,both set the uptake term in E2,R_min,0.96/1.04,0.9/1.1,0.060615975872635036,0.029221321091393155,0.0016933221934245443,0.003232593653953675,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,K_G,both set the uptake term in E2,R_end_dev,0.96/1.04,0.9/1.1,0.12452357562953154,0.05736489903118702,0.005537929782861717,0.011917376314021233,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,K_G,both set the uptake term in E2,rec_h,0.96/1.04,0.9/1.1,0.20845582184034617,0.08687352085973941,0.08698096586710981,0.09382877055853411,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Ad,Ad acts on release via A1 (E2 source term),D_peak_exc,0.96/1.04,0.8/1.25,3.9236350713272663e-13,4.654176249835796e-13,9.168049889229556e-13,9.169331960379168e-13,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Ad,Ad acts on release via A1 (E2 source term),N1_peak,0.96/1.04,0.8/1.25,0.01717878458483808,0.03995924951688434,0.002844547125563174,0.003530998465185453,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Ad,Ad acts on release via A1 (E2 source term),N2_peak,0.96/1.04,0.8/1.25,0.10513127773102263,0.10312729683411435,0.021042753274767845,0.030303941992721795,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Ad,Ad acts on release via A1 (E2 source term),W1_Dmax,0.96/1.04,0.8/1.25,0.12312125120152116,0.09648934189100526,0.3146944244410181,0.30281453593978624,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Ad,Ad acts on release via A1 (E2 source term),W2_Dmax,0.96/1.04,0.8/1.25,0.37648652593908827,0.2718865713951146,0.04505270575743259,0.0827260925060831,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Ad,Ad acts on release via A1 (E2 source term),W1_end_dev,0.96/1.04,0.8/1.25,0.10909584027662955,0.09652694318451616,0.013511118298614733,0.02235901689792308,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Ad,Ad acts on release via A1 (E2 source term),W2_end_dev,0.96/1.04,0.8/1.25,0.0016127675758204063,0.0011678852460672573,0.00020151368662624236,0.00020288772021537227,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Ad,Ad acts on release via A1 (E2 source term),Ca_peak_exc,0.96/1.04,0.8/1.25,0.036661175307411246,0.024935127990630485,0.03424591890879773,0.033763390389701775,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Ad,Ad acts on release via A1 (E2 source term),G_peak,0.96/1.04,0.8/1.25,0.14839038975530658,0.11277407061152601,0.012979867625440358,0.027731506121990268,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Ad,Ad acts on release via A1 (E2 source term),Mr_peak_exc,0.96/1.04,0.8/1.25,0.39740704577132724,0.2991926781281211,0.02222046596829369,0.13540175938280674,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Ad,Ad acts on release via A1 (E2 source term),Cy_peak_exc,0.96/1.04,0.8/1.25,0.39732307443189785,0.29946439277657694,0.02165727570660292,0.13508028540686046,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Ad,Ad acts on release via A1 (E2 source term),S_peak,0.96/1.04,0.8/1.25,0.512520282495341,0.4004784068175949,0.06065255974493994,0.174927388506827,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Ad,Ad acts on release via A1 (E2 source term),S_AUC,0.96/1.04,0.8/1.25,0.5680723837026074,0.43098240328293114,0.08231230020709307,0.16404953509979903,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Ad,Ad acts on release via A1 (E2 source term),R_min,0.96/1.04,0.8/1.25,0.060615975872635036,0.04705784860335497,0.005937972731596228,0.008305714430432598,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Ad,Ad acts on release via A1 (E2 source term),R_end_dev,0.96/1.04,0.8/1.25,0.12452357562953154,0.09630326848752979,0.014822805959324725,0.02384853885523075,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Ad,Ad acts on release via A1 (E2 source term),rec_h,0.96/1.04,0.8/1.25,0.20845582184034617,0.15915181000615267,0.11990276695485429,0.13540743425264878,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_E,nucleotide-to-adenosine conversion feeds the same A1 route,D_peak_exc,0.96/1.04,0.8/1.25,3.9236350713272663e-13,1.0341269993787955e-12,1.254015056088813e-12,1.2539969063141143e-12,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_E,nucleotide-to-adenosine conversion feeds the same A1 route,N1_peak,0.96/1.04,0.8/1.25,0.01717878458483808,0.008381620834836666,0.0006246171107482257,0.0007686031695416373,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_E,nucleotide-to-adenosine conversion feeds the same A1 route,N2_peak,0.96/1.04,0.8/1.25,0.10513127773102263,0.023977625066433642,0.004110692297147948,0.00640531904549646,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_E,nucleotide-to-adenosine conversion feeds the same A1 route,W1_Dmax,0.96/1.04,0.8/1.25,0.12312125120152116,0.027926443234511246,0.12505983961921258,0.12849817825185395,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_E,nucleotide-to-adenosine conversion feeds the same A1 route,W2_Dmax,0.96/1.04,0.8/1.25,0.37648652593908827,0.061850375076267394,0.009104169366882131,0.017107134557647008,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_E,nucleotide-to-adenosine conversion feeds the same A1 route,W1_end_dev,0.96/1.04,0.8/1.25,0.10909584027662955,0.02198534250286155,0.0020534377797032377,0.0041958266107540165,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_E,nucleotide-to-adenosine conversion feeds the same A1 route,W2_end_dev,0.96/1.04,0.8/1.25,0.0016127675758204063,0.0002672220591470875,4.1496615699188055e-05,4.188242634262096e-05,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_E,nucleotide-to-adenosine conversion feeds the same A1 route,Ca_peak_exc,0.96/1.04,0.8/1.25,0.036661175307411246,0.005091768326158508,0.007045305356869624,0.006946772739313989,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_E,nucleotide-to-adenosine conversion feeds the same A1 route,G_peak,0.96/1.04,0.8/1.25,0.14839038975530658,0.027103369904667916,0.0027867290435097704,0.006332039704940007,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_E,nucleotide-to-adenosine conversion feeds the same A1 route,Mr_peak_exc,0.96/1.04,0.8/1.25,0.39740704577132724,0.0703723195930742,0.004719623185706609,0.031340696274643864,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_E,nucleotide-to-adenosine conversion feeds the same A1 route,Cy_peak_exc,0.96/1.04,0.8/1.25,0.39732307443189785,0.07038073603076676,0.004574613200047026,0.031231521660895822,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_E,nucleotide-to-adenosine conversion feeds the same A1 route,S_peak,0.96/1.04,0.8/1.25,0.512520282495341,0.08951633234427085,0.012364787397664376,0.03773864975991659,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_E,nucleotide-to-adenosine conversion feeds the same A1 route,S_AUC,0.96/1.04,0.8/1.25,0.5680723837026074,0.09389812873594444,0.019011781873217004,0.0347351188866345,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_E,nucleotide-to-adenosine conversion feeds the same A1 route,R_min,0.96/1.04,0.8/1.25,0.060615975872635036,0.0107379984242697,0.0009746528601380401,0.0015420906197862738,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_E,nucleotide-to-adenosine conversion feeds the same A1 route,R_end_dev,0.96/1.04,0.8/1.25,0.12452357562953154,0.021580673363330583,0.0028577509280092173,0.005257698529293142,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_E,nucleotide-to-adenosine conversion feeds the same A1 route,rec_h,0.96/1.04,0.8/1.25,0.20845582184034617,0.03201640297629633,0.03399394490779078,0.036517637654831514,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,s_M,microglia -> cytokine -> uptake capacity and stress,D_peak_exc,0.96/1.04,0.8/1.25,3.9236350713272663e-13,3.3406535348353605e-13,6.983683385278555e-13,6.983302824892235e-13,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,s_M,microglia -> cytokine -> uptake capacity and stress,N1_peak,0.96/1.04,0.8/1.25,0.01717878458483808,0.0034661406017957386,0.00026460991726399725,0.00032415400000307404,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,s_M,microglia -> cytokine -> uptake capacity and stress,N2_peak,0.96/1.04,0.8/1.25,0.10513127773102263,0.010308321014304896,0.0016992994314735544,0.002657731634924332,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,s_M,microglia -> cytokine -> uptake capacity and stress,W1_Dmax,0.96/1.04,0.8/1.25,0.12312125120152116,0.011081902118710853,0.0515869240356836,0.05295134169023208,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,s_M,microglia -> cytokine -> uptake capacity and stress,W2_Dmax,0.96/1.04,0.8/1.25,0.37648652593908827,0.02593810947644189,0.004197104019464732,0.007142928236444579,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,s_M,microglia -> cytokine -> uptake capacity and stress,W1_end_dev,0.96/1.04,0.8/1.25,0.10909584027662955,0.009218574393954349,0.0009044398440183343,0.0018692433475711034,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,s_M,microglia -> cytokine -> uptake capacity and stress,W2_end_dev,0.96/1.04,0.8/1.25,0.0016127675758204063,0.00011179476100409147,1.8644037091952725e-05,1.8805444457870024e-05,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,s_M,microglia -> cytokine -> uptake capacity and stress,Ca_peak_exc,0.96/1.04,0.8/1.25,0.036661175307411246,0.0024431537646871834,0.0033833853677577245,0.003336107031410629,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,s_M,microglia -> cytokine -> uptake capacity and stress,G_peak,0.96/1.04,0.8/1.25,0.14839038975530658,0.01166990525849369,0.0011995874995072535,0.00272609286309633,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,s_M,microglia -> cytokine -> uptake capacity and stress,Mr_peak_exc,0.96/1.04,0.8/1.25,0.39740704577132724,0.03014493595942485,0.0020099811921811227,0.01341027663420169,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,s_M,microglia -> cytokine -> uptake capacity and stress,Cy_peak_exc,0.96/1.04,0.8/1.25,0.39732307443189785,0.030143478454348897,0.0019503996028490123,0.013363532005199685,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,s_M,microglia -> cytokine -> uptake capacity and stress,S_peak,0.96/1.04,0.8/1.25,0.512520282495341,0.03670537470066004,0.005120969576441203,0.015364859829178235,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,s_M,microglia -> cytokine -> uptake capacity and stress,S_AUC,0.96/1.04,0.8/1.25,0.5680723837026074,0.03901828642326466,0.008182926301108395,0.014360588563123278,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,s_M,microglia -> cytokine -> uptake capacity and stress,R_min,0.96/1.04,0.8/1.25,0.060615975872635036,0.004543167319525521,0.0004430898266245646,0.0007029800676257025,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,s_M,microglia -> cytokine -> uptake capacity and stress,R_end_dev,0.96/1.04,0.8/1.25,0.12452357562953154,0.009059306280034818,0.0012835153404555655,0.0022909843850966727,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,s_M,microglia -> cytokine -> uptake capacity and stress,rec_h,0.96/1.04,0.8/1.25,0.20845582184034617,0.01413330907865886,0.01501221824040417,0.016126276232487413,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_off,reactivity decay shapes cytokine,D_peak_exc,0.96/1.04,0.8/1.25,3.9236350713272663e-13,2.723805850995377e-13,1.293686828696561e-12,1.2938539128981574e-12,neither acts (<1%),True
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_off,reactivity decay shapes cytokine,N1_peak,0.96/1.04,0.8/1.25,0.01717878458483808,0.00012882658638969566,3.380039816418609e-05,3.174323509458343e-05,independent (only one parameter acts),True
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_off,reactivity decay shapes cytokine,N2_peak,0.96/1.04,0.8/1.25,0.10513127773102263,0.05930386217434015,0.017520751668608767,0.011896826005461048,interacting,True
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_off,reactivity decay shapes cytokine,W1_Dmax,0.96/1.04,0.8/1.25,0.12312125120152116,0.06557355903300012,1.9988197157409726,1.9907462171070929,interacting,True
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_off,reactivity decay shapes cytokine,W2_Dmax,0.96/1.04,0.8/1.25,0.37648652593908827,0.1643215375985519,0.06391195011266321,0.010076382690958341,multiplicative,True
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_off,reactivity decay shapes cytokine,W1_end_dev,0.96/1.04,0.8/1.25,0.10909584027662955,0.15290822346480937,126.56136406391639,126.57804571504047,interacting,True
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_off,reactivity decay shapes cytokine,W2_end_dev,0.96/1.04,0.8/1.25,0.0016127675758204063,0.0007101243626461695,0.0002704617841908785,0.00027148704961277303,neither acts (<1%),True
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_off,reactivity decay shapes cytokine,Ca_peak_exc,0.96/1.04,0.8/1.25,0.036661175307411246,0.013407095702025864,0.0018111956425647755,0.001554536642349169,additive,True
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_off,reactivity decay shapes cytokine,G_peak,0.96/1.04,0.8/1.25,0.14839038975530658,0.07731590417510757,0.019407118205229237,0.008861828224291268,multiplicative,True
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_off,reactivity decay shapes cytokine,Mr_peak_exc,0.96/1.04,0.8/1.25,0.39740704577132724,0.3633614754957027,3.449967771381903,3.312512128981461,interacting,True
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_off,reactivity decay shapes cytokine,Cy_peak_exc,0.96/1.04,0.8/1.25,0.39732307443189785,0.3680366540177701,3.5207506200043888,3.3813556669294442,interacting,True
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_off,reactivity decay shapes cytokine,S_peak,0.96/1.04,0.8/1.25,0.512520282495341,0.21751775154593644,395.07056486355583,394.9590826040858,interacting,True
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_off,reactivity decay shapes cytokine,S_AUC,0.96/1.04,0.8/1.25,0.5680723837026074,0.1566954821801774,3943.956417280381,3943.8674029043036,interacting,True
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_off,reactivity decay shapes cytokine,R_min,0.96/1.04,0.8/1.25,0.060615975872635036,0.019918838483208287,0.726986913370527,0.7281943132034361,interacting,True
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_off,reactivity decay shapes cytokine,R_end_dev,0.96/1.04,0.8/1.25,0.12452357562953154,0.04291030092251624,829.674506176956,829.6798495210581,interacting,True
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_off,reactivity decay shapes cytokine,rec_h,0.96/1.04,0.8/1.25,0.20845582184034617,0.15435954335009647,0.08265033461515282,0.09638219308129026,interacting,True
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Cy,cytokine feedback on reactivity,D_peak_exc,0.96/1.04,0.8/1.25,3.9236350713272663e-13,3.7494663135371535e-14,3.355167597984537e-13,3.355093980417223e-13,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Cy,cytokine feedback on reactivity,N1_peak,0.96/1.04,0.8/1.25,0.01717878458483808,4.4029198388869726e-05,1.4495007063836321e-05,1.3738638949267745e-05,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Cy,cytokine feedback on reactivity,N2_peak,0.96/1.04,0.8/1.25,0.10513127773102263,0.02070826510508561,0.004450153960253611,0.0023111261816036732,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Cy,cytokine feedback on reactivity,W1_Dmax,0.96/1.04,0.8/1.25,0.12312125120152116,0.012579341634523556,0.1431659608563739,0.14471474513770777,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Cy,cytokine feedback on reactivity,W2_Dmax,0.96/1.04,0.8/1.25,0.37648652593908827,0.055805901557254296,0.01859915622765463,0.004732620568262291,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Cy,cytokine feedback on reactivity,W1_end_dev,0.96/1.04,0.8/1.25,0.10909584027662955,0.04731606596475313,0.013371786088400839,0.018323821432072673,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Cy,cytokine feedback on reactivity,W2_end_dev,0.96/1.04,0.8/1.25,0.0016127675758204063,0.00024356112082735137,8.334763967887682e-05,8.369928906382107e-05,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Cy,cytokine feedback on reactivity,Ca_peak_exc,0.96/1.04,0.8/1.25,0.036661175307411246,0.004801345659693274,0.0009088786914085625,0.0008159661460345191,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Cy,cytokine feedback on reactivity,G_peak,0.96/1.04,0.8/1.25,0.14839038975530658,0.027129536002134164,0.004272882787014681,0.003810068772440056,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Cy,cytokine feedback on reactivity,Mr_peak_exc,0.96/1.04,0.8/1.25,0.39740704577132724,0.1111674507057243,0.021785702824482597,0.03641078203203807,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Cy,cytokine feedback on reactivity,Cy_peak_exc,0.96/1.04,0.8/1.25,0.39732307443189785,0.1124807758069501,0.022092978762464244,0.0367920038520444,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Cy,cytokine feedback on reactivity,S_peak,0.96/1.04,0.8/1.25,0.512520282495341,0.07445157304443425,0.02334646604151272,0.02425861178955846,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Cy,cytokine feedback on reactivity,S_AUC,0.96/1.04,0.8/1.25,0.5680723837026074,0.05410530247024877,0.02067666872413939,0.012256495831381553,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Cy,cytokine feedback on reactivity,R_min,0.96/1.04,0.8/1.25,0.060615975872635036,0.0069781118937639105,0.001968926167564033,0.002368106531009939,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Cy,cytokine feedback on reactivity,R_end_dev,0.96/1.04,0.8/1.25,0.12452357562953154,0.01488090339063497,0.00472266076878558,0.006377539084954087,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,k_Cy,cytokine feedback on reactivity,rec_h,0.96/1.04,0.8/1.25,0.20845582184034617,0.054678992925181386,0.04002524215525577,0.04433531340101493,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,kappa1,W1 -> D1 activity -> stress,D_peak_exc,0.96/1.04,0.8/1.25,3.9236350713272663e-13,2.0513209250835523e-13,3.193093892818737e-13,3.1941116418465754e-13,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,kappa1,W1 -> D1 activity -> stress,N1_peak,0.96/1.04,0.8/1.25,0.01717878458483808,8.27756193648603e-05,3.757390247664771e-05,3.6358391782398414e-05,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,kappa1,W1 -> D1 activity -> stress,N2_peak,0.96/1.04,0.8/1.25,0.10513127773102263,4.175096914811172e-05,1.713619254662279e-05,1.3140680467538246e-05,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,kappa1,W1 -> D1 activity -> stress,W1_Dmax,0.96/1.04,0.8/1.25,0.12312125120152116,0.2975611577914138,0.28109034428391383,0.3106589582856658,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,kappa1,W1 -> D1 activity -> stress,W2_Dmax,0.96/1.04,0.8/1.25,0.37648652593908827,1.1542989832514885e-05,6.31127110759978e-05,6.745849121658765e-05,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,kappa1,W1 -> D1 activity -> stress,W1_end_dev,0.96/1.04,0.8/1.25,0.10909584027662955,0.00486712855485294,0.0007896328453327328,0.00028024576645391264,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,kappa1,W1 -> D1 activity -> stress,W2_end_dev,0.96/1.04,0.8/1.25,0.0016127675758204063,7.5396355825319e-09,2.2828150481046805e-07,2.282756818017262e-07,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,kappa1,W1 -> D1 activity -> stress,Ca_peak_exc,0.96/1.04,0.8/1.25,0.036661175307411246,7.588216204343257e-06,6.282970154604483e-06,6.561163079177312e-06,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,kappa1,W1 -> D1 activity -> stress,G_peak,0.96/1.04,0.8/1.25,0.14839038975530658,5.188009911878608e-05,2.4845943217013253e-05,3.163222363777862e-05,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,kappa1,W1 -> D1 activity -> stress,Mr_peak_exc,0.96/1.04,0.8/1.25,0.39740704577132724,0.00034223619761003824,8.781760080395521e-05,0.00021728178335367332,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,kappa1,W1 -> D1 activity -> stress,Cy_peak_exc,0.96/1.04,0.8/1.25,0.39732307443189785,0.00034217567049503017,8.724339831815253e-05,0.00021684342867223094,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,kappa1,W1 -> D1 activity -> stress,S_peak,0.96/1.04,0.8/1.25,0.512520282495341,0.00042826711892423214,5.0757837842520584e-05,0.000270253422616884,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,kappa1,W1 -> D1 activity -> stress,S_AUC,0.96/1.04,0.8/1.25,0.5680723837026074,0.0004081148045086237,2.8172138579956132e-05,0.00024355603913428503,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,kappa1,W1 -> D1 activity -> stress,R_min,0.96/1.04,0.8/1.25,0.060615975872635036,4.97193033728119e-05,8.686633458635811e-06,5.672849365034871e-06,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,kappa1,W1 -> D1 activity -> stress,R_end_dev,0.96/1.04,0.8/1.25,0.12452357562953154,0.00010028048269550283,1.2228344670184299e-05,7.4321008705080516e-06,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,V_G,kappa1,W1 -> D1 activity -> stress,rec_h,0.96/1.04,0.8/1.25,0.20845582184034617,0.0679545335051057,0.07346441367064448,0.0788209293124027,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_E,k_Ad,"the Nu -> Ad chain (E4, adenosine)",D_peak_exc,0.8/1.25,0.8/1.25,1.0341269993787955e-12,4.654176249835796e-13,1.0534790835776969e-12,1.053490628066811e-12,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_E,k_Ad,"the Nu -> Ad chain (E4, adenosine)",N1_peak,0.8/1.25,0.8/1.25,0.008381620834836666,0.03995924951688434,0.0016376538850525965,0.001972577163347866,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_E,k_Ad,"the Nu -> Ad chain (E4, adenosine)",N2_peak,0.8/1.25,0.8/1.25,0.023977625066433642,0.10312729683411435,0.0035465501497348034,0.005866972351176614,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_E,k_Ad,"the Nu -> Ad chain (E4, adenosine)",W1_Dmax,0.8/1.25,0.8/1.25,0.027926443234511246,0.09648934189100526,0.1332364440779068,0.1359310482069611,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_E,k_Ad,"the Nu -> Ad chain (E4, adenosine)",W2_Dmax,0.8/1.25,0.8/1.25,0.061850375076267394,0.2718865713951146,0.013191164407930167,0.0052448893090544235,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_E,k_Ad,"the Nu -> Ad chain (E4, adenosine)",W1_end_dev,0.8/1.25,0.8/1.25,0.02198534250286155,0.09652694318451616,0.0033854846768210933,0.0052441374561362775,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_E,k_Ad,"the Nu -> Ad chain (E4, adenosine)",W2_end_dev,0.8/1.25,0.8/1.25,0.0002672220591470875,0.0011678852460672573,5.913995559936325e-05,5.939426812884285e-05,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_E,k_Ad,"the Nu -> Ad chain (E4, adenosine)",Ca_peak_exc,0.8/1.25,0.8/1.25,0.005091768326158508,0.024935127990630485,0.0067135762200979335,0.006697949841566575,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_E,k_Ad,"the Nu -> Ad chain (E4, adenosine)",G_peak,0.8/1.25,0.8/1.25,0.027103369904667916,0.11277407061152601,0.0017186086010534812,0.002859472879380043,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_E,k_Ad,"the Nu -> Ad chain (E4, adenosine)",Mr_peak_exc,0.8/1.25,0.8/1.25,0.0703723195930742,0.2991926781281211,0.005680765880232752,0.019710296556674223,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_E,k_Ad,"the Nu -> Ad chain (E4, adenosine)",Cy_peak_exc,0.8/1.25,0.8/1.25,0.07038073603076676,0.29946439277657694,0.005687926503837537,0.01960580027297043,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_E,k_Ad,"the Nu -> Ad chain (E4, adenosine)",S_peak,0.8/1.25,0.8/1.25,0.08951633234427085,0.4004784068175949,0.01633190772055687,0.02082990873305901,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_E,k_Ad,"the Nu -> Ad chain (E4, adenosine)",S_AUC,0.8/1.25,0.8/1.25,0.09389812873594444,0.43098240328293114,0.022400138732178998,0.01806830245420854,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_E,k_Ad,"the Nu -> Ad chain (E4, adenosine)",R_min,0.8/1.25,0.8/1.25,0.0107379984242697,0.04705784860335497,0.0015594336942415798,0.0020038872841379174,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_E,k_Ad,"the Nu -> Ad chain (E4, adenosine)",R_end_dev,0.8/1.25,0.8/1.25,0.021580673363330583,0.09630326848752979,0.0038404853937024086,0.005591987646476504,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_E,k_Ad,"the Nu -> Ad chain (E4, adenosine)",rec_h,0.8/1.25,0.8/1.25,0.03201640297629633,0.15915181000615267,0.03427304736654196,0.03665438491728601,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_E,release and conversion in E4,D_peak_exc,0.8/1.25,0.8/1.25,2.360954272265975e-13,1.0341269993787955e-12,1.3800455044341586e-12,1.380118241911532e-12,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_E,release and conversion in E4,N1_peak,0.8/1.25,0.8/1.25,0.0010667751999304165,0.008381620834836666,6.92224774606065e-05,7.816378270242286e-05,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_E,release and conversion in E4,N2_peak,0.8/1.25,0.8/1.25,0.005922963337754953,0.023977625066433642,2.5185516188977464e-05,0.0001672041103839561,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_E,release and conversion in E4,W1_Dmax,0.8/1.25,0.8/1.25,0.004851764227563051,0.027926443234511246,0.0005137053098264351,0.0006491978281147892,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_E,release and conversion in E4,W2_Dmax,0.8/1.25,0.8/1.25,0.019904282593797132,0.061850375076267394,0.0006641287062619031,0.0005669586377885505,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_E,release and conversion in E4,W1_end_dev,0.8/1.25,0.8/1.25,0.00594804477560551,0.02198534250286155,0.00018675980151261484,0.0003175296031266983,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_E,release and conversion in E4,W2_end_dev,0.8/1.25,0.8/1.25,8.584702193559224e-05,0.0002672220591470875,3.2045466280550272e-06,3.227486846002492e-06,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_E,release and conversion in E4,Ca_peak_exc,0.8/1.25,0.8/1.25,0.001574052288161484,0.005091768326158508,0.0007384523416176232,0.0007419767547025558,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_E,release and conversion in E4,G_peak,0.8/1.25,0.8/1.25,0.008607355774149611,0.027103369904667916,6.528506261479702e-05,0.0002985734100628967,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_E,release and conversion in E4,Mr_peak_exc,0.8/1.25,0.8/1.25,0.018767695511235902,0.0703723195930742,7.145223759161268e-05,0.0013921785041339785,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_E,release and conversion in E4,Cy_peak_exc,0.8/1.25,0.8/1.25,0.018767715908816873,0.07038073603076676,6.698383780552597e-05,0.0013878694970843597,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_E,release and conversion in E4,S_peak,0.8/1.25,0.8/1.25,0.022928767916306225,0.08951633234427085,0.0013107161850342275,0.0011813811102243665,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_E,release and conversion in E4,S_AUC,0.8/1.25,0.8/1.25,0.024041133165608436,0.09389812873594444,0.0009386177714993532,0.001318799645442903,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_E,release and conversion in E4,R_min,0.8/1.25,0.8/1.25,0.0028078650711526507,0.0107379984242697,3.918704255429992e-05,6.687694337392802e-05,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_E,release and conversion in E4,R_end_dev,0.8/1.25,0.8/1.25,0.005623606891158595,0.021580673363330583,0.0001380415706186966,0.0002594027940605592,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_E,release and conversion in E4,rec_h,0.8/1.25,0.8/1.25,0.008530231477551626,0.03201640297629633,0.0004857957244997352,0.0007411203942907507,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_Ad,"release feeds adenosine, which is cleared by k_Ad",D_peak_exc,0.8/1.25,0.8/1.25,2.360954272265975e-13,4.654176249835796e-13,3.147132692846347e-13,3.148592497836944e-13,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_Ad,"release feeds adenosine, which is cleared by k_Ad",N1_peak,0.8/1.25,0.8/1.25,0.0010667751999304165,0.03995924951688434,0.00040057735483002566,0.00044320489122240403,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_Ad,"release feeds adenosine, which is cleared by k_Ad",N2_peak,0.8/1.25,0.8/1.25,0.005922963337754953,0.10312729683411435,0.0010106880561540077,0.0003998688578839005,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_Ad,"release feeds adenosine, which is cleared by k_Ad",W1_Dmax,0.8/1.25,0.8/1.25,0.004851764227563051,0.09648934189100526,0.03837990278486673,0.03884804632219474,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_Ad,"release feeds adenosine, which is cleared by k_Ad",W2_Dmax,0.8/1.25,0.8/1.25,0.019904282593797132,0.2718865713951146,0.00760334540830121,0.002191638257794226,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_Ad,"release feeds adenosine, which is cleared by k_Ad",W1_end_dev,0.8/1.25,0.8/1.25,0.00594804477560551,0.09652694318451616,0.0016681108756522178,0.0022422574557660058,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_Ad,"release feeds adenosine, which is cleared by k_Ad",W2_end_dev,0.8/1.25,0.8/1.25,8.584702193559224e-05,0.0011678852460672573,3.1233970854138704e-05,3.13342303245312e-05,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_Ad,"release feeds adenosine, which is cleared by k_Ad",Ca_peak_exc,0.8/1.25,0.8/1.25,0.001574052288161484,0.024935127990630485,0.0010835842612623172,0.0010787535746897836,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_Ad,"release feeds adenosine, which is cleared by k_Ad",G_peak,0.8/1.25,0.8/1.25,0.008607355774149611,0.11277407061152601,0.0013956439965247258,0.00045783724429804273,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_Ad,"release feeds adenosine, which is cleared by k_Ad",Mr_peak_exc,0.8/1.25,0.8/1.25,0.018767695511235902,0.2991926781281211,0.003388504161470407,0.0028751526697166074,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_Ad,"release feeds adenosine, which is cleared by k_Ad",Cy_peak_exc,0.8/1.25,0.8/1.25,0.018767715908816873,0.29946439277657694,0.0033923016912706383,0.0028484980038105956,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_Ad,"release feeds adenosine, which is cleared by k_Ad",S_peak,0.8/1.25,0.8/1.25,0.022928767916306225,0.4004784068175949,0.00801657481192436,0.0017360262949309702,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_Ad,"release feeds adenosine, which is cleared by k_Ad",S_AUC,0.8/1.25,0.8/1.25,0.024041133165608436,0.43098240328293114,0.009168994630124883,0.0011923107192337579,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_Ad,"release feeds adenosine, which is cleared by k_Ad",R_min,0.8/1.25,0.8/1.25,0.0028078650711526507,0.04705784860335497,0.0006701251659004398,0.0007863447499898424,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_Ad,"release feeds adenosine, which is cleared by k_Ad",R_end_dev,0.8/1.25,0.8/1.25,0.005623606891158595,0.09630326848752979,0.0016562466043090751,0.002197818328616652,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,a_N,k_Ad,"release feeds adenosine, which is cleared by k_Ad",rec_h,0.8/1.25,0.8/1.25,0.008530231477551626,0.15915181000615267,0.009411076910355809,0.010045544203545198,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,s_M,k_E,sensing boosts conversion (eps_M),D_peak_exc,0.8/1.25,0.8/1.25,3.3406535348353605e-13,1.0341269993787955e-12,1.2390171908346644e-12,1.2390088954816747e-12,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,s_M,k_E,sensing boosts conversion (eps_M),N1_peak,0.8/1.25,0.8/1.25,0.0034661406017957386,0.008381620834836666,0.0007280446762493887,0.0007570965525337536,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,s_M,k_E,sensing boosts conversion (eps_M),N2_peak,0.8/1.25,0.8/1.25,0.010308321014304896,0.023977625066433642,0.001466134621112558,0.0012427523609516156,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,s_M,k_E,sensing boosts conversion (eps_M),W1_Dmax,0.8/1.25,0.8/1.25,0.011081902118710853,0.027926443234511246,0.002758435253097838,0.003067913363546282,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,s_M,k_E,sensing boosts conversion (eps_M),W2_Dmax,0.8/1.25,0.8/1.25,0.02593810947644189,0.061850375076267394,0.005364388930463537,0.0037601071305763956,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,s_M,k_E,sensing boosts conversion (eps_M),W1_end_dev,0.8/1.25,0.8/1.25,0.009218574393954349,0.02198534250286155,0.0017592606467164984,0.001961934162155732,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,s_M,k_E,sensing boosts conversion (eps_M),W2_end_dev,0.8/1.25,0.8/1.25,0.00011179476100409147,0.0002672220591470875,2.3516479874530205e-05,2.3546353900782968e-05,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,s_M,k_E,sensing boosts conversion (eps_M),Ca_peak_exc,0.8/1.25,0.8/1.25,0.0024431537646871834,0.005091768326158508,0.0019104210302243294,0.0019158914222574541,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,s_M,k_E,sensing boosts conversion (eps_M),G_peak,0.8/1.25,0.8/1.25,0.01166990525849369,0.027103369904667916,0.0019124360059662032,0.0015961422469927822,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,s_M,k_E,sensing boosts conversion (eps_M),Mr_peak_exc,0.8/1.25,0.8/1.25,0.03014493595942485,0.0703723195930742,0.0050345462834754245,0.0029131772160260194,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,s_M,k_E,sensing boosts conversion (eps_M),Cy_peak_exc,0.8/1.25,0.8/1.25,0.030143478454348897,0.07038073603076676,0.005042344786434144,0.0029208245862892834,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,s_M,k_E,sensing boosts conversion (eps_M),S_peak,0.8/1.25,0.8/1.25,0.03670537470066004,0.08951633234427085,0.008599619718777873,0.005334339972393964,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,s_M,k_E,sensing boosts conversion (eps_M),S_AUC,0.8/1.25,0.8/1.25,0.03901828642326466,0.09389812873594444,0.00851366823067723,0.0048499241490496114,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,s_M,k_E,sensing boosts conversion (eps_M),R_min,0.8/1.25,0.8/1.25,0.004543167319525521,0.0107379984242697,0.0008540401869296024,0.0009028247104478915,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,s_M,k_E,sensing boosts conversion (eps_M),R_end_dev,0.8/1.25,0.8/1.25,0.009059306280034818,0.021580673363330583,0.0018130877765809572,0.002008593706308792,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,s_M,k_E,sensing boosts conversion (eps_M),rec_h,0.8/1.25,0.8/1.25,0.01413330907865886,0.03201640297629633,0.0014979972589668489,0.0010657398914567517,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_Cy,k_off,gain and decay of reactivity in E6,D_peak_exc,0.8/1.25,0.8/1.25,3.7494663135371535e-14,2.723805850995377e-13,4.4969405657197207e-13,4.497513472756509e-13,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_Cy,k_off,gain and decay of reactivity in E6,N1_peak,0.8/1.25,0.8/1.25,4.4029198388869726e-05,0.00012882658638969566,5.324710149399374e-06,5.319038018147815e-06,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_Cy,k_off,gain and decay of reactivity in E6,N2_peak,0.8/1.25,0.8/1.25,0.02070826510508561,0.05930386217434015,0.005557268344904519,0.00444949389302618,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_Cy,k_off,gain and decay of reactivity in E6,W1_Dmax,0.8/1.25,0.8/1.25,0.012579341634523556,0.06557355903300012,0.17721363056217165,0.17803850276343924,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_Cy,k_off,gain and decay of reactivity in E6,W2_Dmax,0.8/1.25,0.8/1.25,0.055805901557254296,0.1643215375985519,0.021739361854423378,0.01256925030346201,multiplicative,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_Cy,k_off,gain and decay of reactivity in E6,W1_end_dev,0.8/1.25,0.8/1.25,0.04731606596475313,0.15290822346480937,0.06785002447451394,0.07508504006252803,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_Cy,k_off,gain and decay of reactivity in E6,W2_end_dev,0.8/1.25,0.8/1.25,0.00024356112082735137,0.0007101243626461695,8.675421692139196e-05,8.692717560709884e-05,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_Cy,k_off,gain and decay of reactivity in E6,Ca_peak_exc,0.8/1.25,0.8/1.25,0.004801345659693274,0.013407095702025864,0.0008423260235780588,0.000777953922820096,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_Cy,k_off,gain and decay of reactivity in E6,G_peak,0.8/1.25,0.8/1.25,0.027129536002134164,0.07731590417510757,0.006828348426886746,0.004900401309404612,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_Cy,k_off,gain and decay of reactivity in E6,Mr_peak_exc,0.8/1.25,0.8/1.25,0.1111674507057243,0.3633614754957027,0.0406415477718261,0.00601576722964714,multiplicative,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_Cy,k_off,gain and decay of reactivity in E6,Cy_peak_exc,0.8/1.25,0.8/1.25,0.1124807758069501,0.3680366540177701,0.041217289891888165,0.005727456219655758,multiplicative,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_Cy,k_off,gain and decay of reactivity in E6,S_peak,0.8/1.25,0.8/1.25,0.07445157304443425,0.21751775154593644,0.02443687444021095,0.009807432443309949,multiplicative,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_Cy,k_off,gain and decay of reactivity in E6,S_AUC,0.8/1.25,0.8/1.25,0.05410530247024877,0.1566954821801774,0.018716450963285725,0.010238394504205717,multiplicative,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_Cy,k_off,gain and decay of reactivity in E6,R_min,0.8/1.25,0.8/1.25,0.0069781118937639105,0.019918838483208287,0.0019437936910237964,0.002082024645910563,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_Cy,k_off,gain and decay of reactivity in E6,R_end_dev,0.8/1.25,0.8/1.25,0.01488090339063497,0.04291030092251624,0.004595108015981175,0.00523365205847226,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_Cy,k_off,gain and decay of reactivity in E6,rec_h,0.8/1.25,0.8/1.25,0.054678992925181386,0.15435954335009647,0.020683895816939427,0.02738654556923592,interacting,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_X7,k_Cy,two drives of reactivity in E6,D_peak_exc,0.8/1.25,0.8/1.25,1.1490299993097728e-13,3.7494663135371535e-14,1.9424654514647316e-13,1.942890293094024e-13,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_X7,k_Cy,two drives of reactivity in E6,N1_peak,0.8/1.25,0.8/1.25,3.135292179768061e-08,4.4029198388869726e-05,8.573581696995965e-08,8.573443666115566e-08,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_X7,k_Cy,two drives of reactivity in E6,N2_peak,0.8/1.25,0.8/1.25,3.924538029918534e-05,0.02070826510508561,4.288840133044591e-06,3.4761363936208767e-06,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_X7,k_Cy,two drives of reactivity in E6,W1_Dmax,0.8/1.25,0.8/1.25,4.801382469132937e-05,0.012579341634523556,8.680074638030624e-06,9.284056942004959e-06,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_X7,k_Cy,two drives of reactivity in E6,W2_Dmax,0.8/1.25,0.8/1.25,0.00012218980388026043,0.055805901557254296,1.806063522971635e-05,1.1241723062882514e-05,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_X7,k_Cy,two drives of reactivity in E6,W1_end_dev,0.8/1.25,0.8/1.25,7.909152521801133e-05,0.04731606596475313,2.613835081710647e-05,2.98806506415783e-05,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_X7,k_Cy,two drives of reactivity in E6,W2_end_dev,0.8/1.25,0.8/1.25,5.292974947224138e-07,0.00024356112082735137,8.099321213705934e-08,8.112212845912126e-08,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_X7,k_Cy,two drives of reactivity in E6,Ca_peak_exc,0.8/1.25,0.8/1.25,9.355229005096952e-06,0.004801345659693274,6.41409111413159e-07,5.964914231437746e-07,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_X7,k_Cy,two drives of reactivity in E6,G_peak,0.8/1.25,0.8/1.25,5.181693602224448e-05,0.027129536002134164,5.346245053671622e-06,3.940475622465911e-06,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_X7,k_Cy,two drives of reactivity in E6,Mr_peak_exc,0.8/1.25,0.8/1.25,8.760424258626543e-05,0.1111674507057243,3.4252673439677528e-06,6.590953035789937e-06,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_X7,k_Cy,two drives of reactivity in E6,Cy_peak_exc,0.8/1.25,0.8/1.25,8.718209275772178e-05,0.1124807758069501,3.287825821360335e-06,6.64479995826639e-06,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_X7,k_Cy,two drives of reactivity in E6,S_peak,0.8/1.25,0.8/1.25,0.0001443560950721906,0.07445157304443425,2.0506567281225463e-05,9.759028924749558e-06,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_X7,k_Cy,two drives of reactivity in E6,S_AUC,0.8/1.25,0.8/1.25,0.00013017687148504471,0.05410530247024877,2.1942969476086704e-05,1.4899710470084315e-05,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_X7,k_Cy,two drives of reactivity in E6,R_min,0.8/1.25,0.8/1.25,1.615596938282974e-05,0.0069781118937639105,2.333997757658808e-06,2.446735919758858e-06,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_X7,k_Cy,two drives of reactivity in E6,R_end_dev,0.8/1.25,0.8/1.25,3.286390559686936e-05,0.01488090339063497,4.910629347598672e-06,5.39967395185581e-06,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,k_X7,k_Cy,two drives of reactivity in E6,rec_h,0.8/1.25,0.8/1.25,0.00010807681272231334,0.054678992925181386,8.167100345811418e-06,2.257569067465326e-06,independent (only one parameter acts),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta1,kappa1,rate and potentiation gain in E9,D_peak_exc,0.8/1.25,0.8/1.25,2.0416448829841016e-13,2.0513209250835523e-13,5.808044270195294e-13,5.810907310888069e-13,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta1,kappa1,rate and potentiation gain in E9,N1_peak,0.8/1.25,0.8/1.25,3.859699346443045e-05,8.27756193648603e-05,1.0249998850508628e-05,1.0247166939980623e-05,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta1,kappa1,rate and potentiation gain in E9,N2_peak,0.8/1.25,0.8/1.25,3.4958581533964565e-05,4.175096914811172e-05,4.059733159277425e-06,4.0587403281611145e-06,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta1,kappa1,rate and potentiation gain in E9,W1_Dmax,0.8/1.25,0.8/1.25,0.21093110207309534,0.2975611577914138,0.060548569877481306,0.0022163330696076677,multiplicative,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta1,kappa1,rate and potentiation gain in E9,W2_Dmax,0.8/1.25,0.8/1.25,7.077065866211633e-05,1.1542989832514885e-05,6.505893249607559e-06,6.505159223069157e-06,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta1,kappa1,rate and potentiation gain in E9,W1_end_dev,0.8/1.25,0.8/1.25,0.02682033452283683,0.00486712855485294,0.00022276396716147673,9.846320594886215e-05,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta1,kappa1,rate and potentiation gain in E9,W2_end_dev,0.8/1.25,0.8/1.25,2.774072083155943e-07,7.5396355825319e-09,2.0235813025237803e-08,2.023581513466155e-08,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta1,kappa1,rate and potentiation gain in E9,Ca_peak_exc,0.8/1.25,0.8/1.25,8.847477827068643e-06,7.588216204343257e-06,1.6169779037036624e-06,1.6169107672769911e-06,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta1,kappa1,rate and potentiation gain in E9,G_peak,0.8/1.25,0.8/1.25,4.937663977190378e-05,5.188009911878608e-05,1.0230885039343951e-05,1.0228323374494863e-05,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta1,kappa1,rate and potentiation gain in E9,Mr_peak_exc,0.8/1.25,0.8/1.25,0.00015546851786597056,0.00034223619761003824,5.33428815572616e-05,5.328967460282996e-05,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta1,kappa1,rate and potentiation gain in E9,Cy_peak_exc,0.8/1.25,0.8/1.25,0.00015541604558385653,0.00034217567049503017,5.3334324313548986e-05,5.328114472380463e-05,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta1,kappa1,rate and potentiation gain in E9,S_peak,0.8/1.25,0.8/1.25,0.0001790986749168381,0.00042826711892423214,6.591576665877227e-05,6.583906458534905e-05,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta1,kappa1,rate and potentiation gain in E9,S_AUC,0.8/1.25,0.8/1.25,0.00021517046120936797,0.0004081148045086237,6.673912549530773e-05,6.665131124461432e-05,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta1,kappa1,rate and potentiation gain in E9,R_min,0.8/1.25,0.8/1.25,2.4906396819365018e-05,4.97193033728119e-05,7.964916839166836e-06,7.96615516773791e-06,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta1,kappa1,rate and potentiation gain in E9,R_end_dev,0.8/1.25,0.8/1.25,4.833229616529877e-05,0.00010028048269550283,1.5922549501112826e-05,1.5927396287085394e-05,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta1,kappa1,rate and potentiation gain in E9,rec_h,0.8/1.25,0.8/1.25,0.01318905983863989,0.0679545335051057,0.001336344856124605,0.00048441980530344875,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta2,lambda2,rate and depression gain in E10 (P2 = 0 while psi2 = 0),D_peak_exc,0.8/1.25,0.8/1.25,7.535217784947247e-13,7.535217784947247e-13,1.3183607360501605e-12,1.318500864044836e-12,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta2,lambda2,rate and depression gain in E10 (P2 = 0 while psi2 = 0),N1_peak,0.8/1.25,0.8/1.25,1.753573112683103e-08,1.753573112683103e-08,4.36841448695935e-09,4.368414852073954e-09,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta2,lambda2,rate and depression gain in E10 (P2 = 0 while psi2 = 0),N2_peak,0.8/1.25,0.8/1.25,0.0008915375699226131,0.0008915375699226131,0.00021940702224949643,0.0002202018614879675,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta2,lambda2,rate and depression gain in E10 (P2 = 0 while psi2 = 0),W1_Dmax,0.8/1.25,0.8/1.25,6.87736555247384e-08,6.87736555247384e-08,3.247452576262842e-08,3.247452129429007e-08,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta2,lambda2,rate and depression gain in E10 (P2 = 0 while psi2 = 0),W2_Dmax,0.8/1.25,0.8/1.25,0.24733111873346472,0.24733111873346472,0.06035243597761483,0.0008202463163327067,multiplicative,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta2,lambda2,rate and depression gain in E10 (P2 = 0 while psi2 = 0),W1_end_dev,0.8/1.25,0.8/1.25,2.02689142136947e-05,2.02689142136947e-05,5.000130975929551e-06,4.999720147003117e-06,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta2,lambda2,rate and depression gain in E10 (P2 = 0 while psi2 = 0),W2_end_dev,0.8/1.25,0.8/1.25,0.0010489517688894168,0.0010489517688894168,0.000255659202141878,0.00025675950195536146,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta2,lambda2,rate and depression gain in E10 (P2 = 0 while psi2 = 0),Ca_peak_exc,0.8/1.25,0.8/1.25,3.5458402955097607e-06,3.5458402955097607e-06,8.76259947613556e-07,8.762725205446742e-07,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta2,lambda2,rate and depression gain in E10 (P2 = 0 while psi2 = 0),G_peak,0.8/1.25,0.8/1.25,1.945671705105636e-05,1.945671705105636e-05,4.808233052331596e-06,4.808611616224923e-06,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta2,lambda2,rate and depression gain in E10 (P2 = 0 while psi2 = 0),Mr_peak_exc,0.8/1.25,0.8/1.25,0.0001310131222892261,0.0001310131222892261,3.217033385146935e-05,3.218749828959311e-05,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta2,lambda2,rate and depression gain in E10 (P2 = 0 while psi2 = 0),Cy_peak_exc,0.8/1.25,0.8/1.25,0.00013102623504253545,0.00013102623504253545,3.2172004477898754e-05,3.218917235203733e-05,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta2,lambda2,rate and depression gain in E10 (P2 = 0 while psi2 = 0),S_peak,0.8/1.25,0.8/1.25,0.00017413360207940308,0.00017413360207940308,4.271191589381155e-05,4.2742238405169e-05,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta2,lambda2,rate and depression gain in E10 (P2 = 0 while psi2 = 0),S_AUC,0.8/1.25,0.8/1.25,0.00014550966452223007,0.00014550966452223007,3.576791594186475e-05,3.5789089004367725e-05,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta2,lambda2,rate and depression gain in E10 (P2 = 0 while psi2 = 0),R_min,0.8/1.25,0.8/1.25,1.80561367773228e-05,1.80561367773228e-05,4.436830939458736e-06,4.436504915439343e-06,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta2,lambda2,rate and depression gain in E10 (P2 = 0 while psi2 = 0),R_end_dev,0.8/1.25,0.8/1.25,3.741516585442639e-05,3.741516585442639e-05,9.190213701160133e-06,9.188813806515483e-06,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,eta2,lambda2,rate and depression gain in E10 (P2 = 0 while psi2 = 0),rec_h,0.8/1.25,0.8/1.25,2.489501616755691e-05,2.489501616755691e-05,6.145730372216709e-06,6.146350134073053e-06,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,phi_Ca,tau_Ca,gain and time constant in E3,D_peak_exc,0.8/1.25,0.8/1.25,4.151022060664358e-13,4.942038502294454e-13,4.5283877025429364e-13,4.5274894944213884e-13,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,phi_Ca,tau_Ca,gain and time constant in E3,N1_peak,0.8/1.25,0.8/1.25,1.0378773763224664e-12,3.2322546235310217e-12,2.188348890927453e-11,2.1883383993781536e-11,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,phi_Ca,tau_Ca,gain and time constant in E3,N2_peak,0.8/1.25,0.8/1.25,5.556963028766506e-10,4.246722572941832e-09,1.1434906546039888e-08,1.1434906355134444e-08,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,phi_Ca,tau_Ca,gain and time constant in E3,W1_Dmax,0.8/1.25,0.8/1.25,1.9898410477376999e-10,1.5190286515204298e-09,2.1281747884603676e-08,2.1281747808465923e-08,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,phi_Ca,tau_Ca,gain and time constant in E3,W2_Dmax,0.8/1.25,0.8/1.25,1.1712537120056658e-07,9.44124362219922e-07,1.0481940219168828e-07,1.0481938639284039e-07,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,phi_Ca,tau_Ca,gain and time constant in E3,W1_end_dev,0.8/1.25,0.8/1.25,1.3501422202466529e-09,3.110067758882451e-09,1.0344280987339971e-08,1.0344280987339971e-08,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,phi_Ca,tau_Ca,gain and time constant in E3,W2_end_dev,0.8/1.25,0.8/1.25,4.707345624410664e-10,4.0172309923036664e-09,4.2099657093785936e-10,4.2099657093785936e-10,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,phi_Ca,tau_Ca,gain and time constant in E3,Ca_peak_exc,0.8/1.25,0.8/1.25,0.25000000010025625,0.019739630339378436,0.004934903906704938,3.6801186542589903e-09,additive,False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,phi_Ca,tau_Ca,gain and time constant in E3,G_peak,0.8/1.25,0.8/1.25,5.58613292355345e-10,1.9574827474807604e-09,1.5688487194701916e-08,1.5688487176035437e-08,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,phi_Ca,tau_Ca,gain and time constant in E3,Mr_peak_exc,0.8/1.25,0.8/1.25,1.6866477403360386e-09,1.609467613142788e-08,4.2109240321589115e-08,4.21092405389345e-08,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,phi_Ca,tau_Ca,gain and time constant in E3,Cy_peak_exc,0.8/1.25,0.8/1.25,1.9256447854361213e-10,1.505754030079956e-08,4.2325437126119573e-08,4.2325436933055016e-08,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,phi_Ca,tau_Ca,gain and time constant in E3,S_peak,0.8/1.25,0.8/1.25,1.8523518978324213e-10,2.1611693293990955e-08,5.158850853084111e-08,5.1588508576116965e-08,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,phi_Ca,tau_Ca,gain and time constant in E3,S_AUC,0.8/1.25,0.8/1.25,1.4064997544569736e-09,1.5393088849762537e-08,6.794161867036872e-08,6.794161877543559e-08,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,phi_Ca,tau_Ca,gain and time constant in E3,R_min,0.8/1.25,0.8/1.25,1.6577154803094692e-10,1.9377707210996422e-09,6.9225659809895226e-09,6.922566075928671e-09,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,phi_Ca,tau_Ca,gain and time constant in E3,R_end_dev,0.8/1.25,0.8/1.25,1.6855405959859127e-09,4.09505762632989e-09,1.3588796754504529e-08,1.3588796754504529e-08,neither acts (<1%),False
+factorial,,,,,,,,,,,,,,,,,,,,,,,,,,phi_Ca,tau_Ca,gain and time constant in E3,rec_h,0.8/1.25,0.8/1.25,1.5595000488057297e-09,3.7143569631608495e-09,1.6273545925669522e-08,1.6273545844214254e-08,neither acts (<1%),False

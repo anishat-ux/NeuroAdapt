@@ -28,6 +28,7 @@ pages = [
     st.Page(VIEWS / "architecture.py", title="Model Architecture"),
     st.Page(VIEWS / "experiment.py", title="Experiments"),
     st.Page(VIEWS / "visualize.py", title="Results & Visualizations"),
+    st.Page(VIEWS / "saved_experiments.py", title="Saved Experiments & Comparison"),
     st.Page(VIEWS / "model_notes.py", title="About the Model"),
 ]
 nav = st.navigation(pages)
