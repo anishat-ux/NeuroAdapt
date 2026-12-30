@@ -256,8 +256,12 @@ def test_page_runs_one_profile_and_all_five_and_lists_them(page, store):
     assert not page.exception and len(ES.list_experiments(store)[0]) == 1
     [b for b in page.button if b.label.startswith("Run all five primary profiles")][0].click().run()
     rows, _ = ES.list_experiments(store)
+    # Run-all saves five independent primary records (one + five = six primary) and, after the redesign,
+    # navigates to the Compare Experiments page where the "Saved 5 primary experiments" confirmation is shown.
     assert not page.exception and len(rows) == 6 and sum(r["group"] == "primary" for r in rows) == 6
-    assert any("Saved 5 primary experiments" in s.value for s in page.success)
+    confirmation = any("Saved 5 primary experiments" in s.value for s in page.success) or \
+        page.session_state.get("se_run_msg", (None, ""))[1].startswith("Saved 5 primary experiments")
+    assert confirmation
     assert not (ROOT / "results" / "experiments").exists() or all(
         r["id"] not in os.listdir(ROOT / "results" / "experiments") for r in rows)
 

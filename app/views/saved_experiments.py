@@ -17,6 +17,19 @@ from app.ui import results_views as RV
 from app.ui import theme as T
 
 SS = st.session_state
+COMPARE_PAGE = "views/compare_experiments.py"   # EXPERIMENT nav page that hosts the five-condition comparison
+
+
+def _goto_compare() -> None:
+    """Route to the Compare Experiments page. Falls back to the in-page view jump if direct
+    navigation is unavailable (e.g. the file is run as a single page outside the grouped nav)."""
+    try:
+        st.switch_page(COMPARE_PAGE)
+    except Exception:
+        SS["se_view_pending"] = "compare"
+        st.rerun()
+
+
 NOT_PARAMETERIZED = ("The four disorder-inspired profiles have **not yet been parameterized**: every value equals the Reference "
                      "under the NAB-1 scientific baseline. Evidence-informed candidate directions are recorded with each profile but "
                      "are not applied: 0 of 68 parameter/profile evidence cells qualify for A or B (A=0 | B=0 | C=1 | D=6 | E=61). "
@@ -125,12 +138,15 @@ def _settings_table(p: PR.Profile) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------------------ page
-st.title("Saved Experiments & Comparison")
-T.caption(f"{W.MODEL_STATUS} {W.REFERENCE}")
-T.warning(NOT_PARAMETERIZED)
-
 VIEWS = {"runs": "Profiles & runs", "compare": "Compare all five experiments", "results": "Single experiment results",
          "explore": "Compare selected experiments"}
+
+
+def _header(title: str, subtitle: str | None = None, show_not_parameterized: bool = True) -> None:
+    st.title(title)
+    T.caption(subtitle if subtitle is not None else f"{W.MODEL_STATUS} {W.REFERENCE}")
+    if show_not_parameterized:
+        T.warning(NOT_PARAMETERIZED)
 
 
 def profiles_and_runs() -> None:
@@ -288,8 +304,7 @@ def profiles_and_runs() -> None:
             batch = ES.run_all_primary()
         SS["se_run_msg"] = ("success", f"Saved {len(batch)} primary experiments (batch `{batch[0].meta['batch_id']}`). "
                             "Opening the five-condition comparison.")
-        SS["se_view_pending"] = "compare"   # consumed before the View radio is created, so the jump actually takes effect
-        st.rerun()
+        _goto_compare()
     # the run-confirmation message is shown by the top-level dispatch (below) so it stays visible even when a Run-all
     # jumps to the comparison view.
     # ------------------------------------------------------------------------------ 6 · saved experiments
@@ -307,10 +322,9 @@ def profiles_and_runs() -> None:
                                "End state": r["end_state"], "Overall recovery": r["recovery"],
                                "Values changed vs Reference": r["changed_vs_reference"]} for r in rows]), max_height="26rem")
         if st.button("Compare all five experiments", type="primary", width="stretch", key="se_goto_compare"):
-            SS["se_view_pending"] = "compare"
-            st.rerun()
-        T.caption("Opens the five-condition comparison (Reference and the four disorder-inspired profiles). You can also use the "
-                  "**Compare all five experiments** tab above.")
+            _goto_compare()
+        T.caption("Opens the five-condition comparison (Reference and the four disorder-inspired profiles) on the "
+                  "**Compare Experiments** page.")
         with st.container(border=True):
             T.md("**Export**")
             ids = [r["id"] for r in rows]
@@ -324,16 +338,47 @@ def profiles_and_runs() -> None:
                           "all time series) and a summary CSV.")
 
 
-if "se_view_pending" in SS:                         # a button asked to switch the active view; apply before the widget is built
-    SS["se_view"] = SS.pop("se_view_pending")
-view = st.radio("View", list(VIEWS), format_func=VIEWS.get, horizontal=True, key="se_view", label_visibility="collapsed")
-_run_msg = SS.pop("se_run_msg", None)               # shown on whichever view is active (survives a Run-all view jump)
-if _run_msg:
-    getattr(T, _run_msg[0])(_run_msg[1])
-if view == "runs":
-    profiles_and_runs()
-else:
-    _rows, _problems = ES.list_experiments()
-    for _p in _problems:
-        T.error("A saved experiment could not be read and is not listed: " + _p)
-    {"results": RV.individual_view, "compare": RV.primary_comparison_view, "explore": RV.exploratory_comparison_view}[view](_rows)
+def render_workspace() -> None:
+    """Full workspace with the four-sub-view switcher, for the hidden standalone page. The visible
+    EXPERIMENT pages call `render(view, ...)` instead to present one sub-view each."""
+    _header("Saved Experiments & Comparison")
+    if "se_view_pending" in SS:
+        SS["se_view"] = SS.pop("se_view_pending")
+    if SS.get("se_view") not in VIEWS:
+        SS["se_view"] = "runs"
+    view = st.radio("View", list(VIEWS), format_func=VIEWS.get, horizontal=True, key="se_view",
+                    label_visibility="collapsed")
+    _dispatch(view)
+
+
+def _dispatch(view: str) -> None:
+    _run_msg = SS.pop("se_run_msg", None)           # shown on whichever view is active (survives a Run-all view jump)
+    if _run_msg:
+        getattr(T, _run_msg[0])(_run_msg[1])
+    if view == "runs":
+        profiles_and_runs()
+    else:
+        _rows, _problems = ES.list_experiments()
+        for _p in _problems:
+            T.error("A saved experiment could not be read and is not listed: " + _p)
+        {"results": RV.individual_view, "compare": RV.primary_comparison_view,
+         "explore": RV.exploratory_comparison_view}[view](_rows)
+
+
+def render(view: str, *, title: str, subtitle: str | None = None,
+           show_not_parameterized: bool = True) -> None:
+    """Render one sub-view of the saved-experiment workspace as its own navigation page.
+
+    `view` is one of VIEWS ('runs', 'compare', 'results', 'explore'). Each EXPERIMENT nav page
+    calls this with a fixed view, so the four sub-views become distinct, directly-linkable pages
+    while sharing the one experiment store and engine. The in-page 'Run all five' jump still works
+    via `se_view_pending`.
+    """
+    _header(title, subtitle, show_not_parameterized)
+    if "se_view_pending" in SS:                     # Run-all asked to jump to the comparison: honour it on this render
+        view = SS.pop("se_view_pending")
+    _dispatch(view)
+
+
+if __name__ == "__main__":   # hidden standalone page: show the full workspace
+    render_workspace()

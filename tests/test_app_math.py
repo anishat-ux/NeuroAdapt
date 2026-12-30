@@ -196,8 +196,9 @@ def _app(page=None):
     return at
 
 
-PAGES = ["views/home.py", "views/tutorial.py", "views/explore.py", "views/modules.py", "views/experiment.py",
-         "views/visualize.py", "views/model_notes.py", "views/architecture.py"]
+PAGES = ["views/home.py", "views/tutorial.py", "views/user_guide.py", "views/explore.py", "views/concepts.py",
+         "views/modules.py", "views/experiment.py", "views/visualize.py", "views/model_notes.py",
+         "views/architecture.py", "views/five_brain_profiles.py"]
 
 
 @pytest.mark.parametrize("page", PAGES)
@@ -211,11 +212,10 @@ def test_no_page_shows_unformatted_mathematics(page):
 
 
 def test_tutorial_sections_explore_run_and_module_pages_are_clean():
+    # The redesigned Tutorial is a single step-by-step walkthrough (no section radio).
     at = _app("views/tutorial.py")
-    for sec in at.radio[0].options:
-        at.radio[0].set_value(sec).run()
-        assert not at.exception, sec
-        assert raw_math(page_texts(at)) == set(), sec
+    assert not at.exception
+    assert raw_math(page_texts(at)) == set()
     at = _app("views/explore.py")
     at.sidebar.radio[0].set_value("Hypothetical altered condition").run()
     [b for b in at.button if b.label == "G2"][0].click().run()

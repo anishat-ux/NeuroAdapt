@@ -212,4 +212,11 @@ def main() -> None:
     FS.render_section()
 
 
-main()
+def render(as_page: bool = True) -> None:
+    """Render the architecture/mechanisms content. `as_page` is accepted for API symmetry with the
+    other concept sections; the internal title is always shown since it labels this large section."""
+    main()
+
+
+if __name__ == "__main__":   # run directly as a (hidden) st.Page; concepts.py imports render() instead
+    render(as_page=True)

@@ -121,15 +121,108 @@ _restore()  # before _init(): a returning user keeps their inputs; only a first 
 _init()
 _apply_handoff()
 
+def _intro() -> None:
+    """Plain-language introduction to NeuroAdapt with progressive disclosure (expanders for depth).
+    Variable and parameter facts come from the verified `variables` and `param_guide` sources."""
+    from app.core import variables as V
+    T.md("**NeuroAdapt in one minute.** It is an interactive mathematical model of a tiny reward-related brain circuit. "
+         "You give the circuit a repeated, dopamine-raising nudge and watch what happens: does it settle back to normal, "
+         "or get stuck in a high-stress state? Everything is computed from a fixed set of equations — it is a learning "
+         "tool, not a validated model of a real brain.")
+    T.md("Below is a short guided tour. When you are ready to actually run and compare the five profiles, use the "
+         "**EXPERIMENT** menu (start with **Five Brain Profiles**). The sandbox further down this page is for quick "
+         "single-setting *what-ifs* against the Reference.")
+
+    with st.expander("A · What NeuroAdapt is"):
+        T.md("A set of 12 linked equations describing how three kinds of brain cells talk to each other over time. "
+             "You change inputs and settings; the model computes how the signals rise, fall and recover. It uses "
+             "exploratory placeholder numbers, not calibrated biological measurements.")
+    with st.expander("B · What the simulation represents"):
+        T.md("A small **reward-circuit module**: dopamine arrives, neurons respond, astrocytes clean up the chemical "
+             "messenger glutamate, and microglia (immune cells) react to stress. The model follows the *directions* and "
+             "*relationships* reported in the literature, assembled into one closed loop — not a specific drug, dose or "
+             "patient.")
+    with st.expander("C · Why neuron–glia communication matters"):
+        T.md("Neurons do not work alone. **Astrocytes** keep glutamate from building up to harmful levels, and "
+             "**microglia** sense trouble and can turn inflammatory. How well these support cells cooperate with neurons "
+             "affects whether a circuit recovers from repeated stress — which is exactly what this model explores.")
+    with st.expander("D · Why a reward / striatal-type circuit is modeled"):
+        T.md("The modeled neurons are two populations of the kind found in reward-related striatal circuits (a "
+             "dopamine-sensitive **D1-type** and **D2-type**). Reward circuits are dopamine-driven and are a natural "
+             "place to ask how repeated dopamine-raising input is handled. The model is a simplified stand-in, not an "
+             "anatomical map of any one brain region.")
+    with st.expander("E · How neurons and astrocytes interact here"):
+        T.md("Cortical input and dopamine drive neuronal activity. Activity releases **glutamate**; astrocytes remove it "
+             "using an uptake capacity. If removal cannot keep up, glutamate — and then accumulated **stress** — rises. "
+             "A **repair reserve** works to bring stress back down. Microglia add an immune layer on top.")
+    with st.expander("F · The 12 things the model tracks (state variables)"):
+        T.caption("Each is a normalized/dimensionless quantity over time — a fraction, a multiple of its resting level, "
+                  "or an abstract index. Plain-language meanings from the model's own variable definitions:")
+        order = ["D", "N1", "N2", "W1", "W2", "G", "U", "Ca", "Nu", "Ad", "Mr", "Cy", "S", "R"]
+        seen = []
+        for nm in order:
+            v = V.BY_NAME.get(nm)
+            if v is None or nm in seen:
+                continue
+            seen.append(nm)
+            T.md(f"- **{v.math_label}** — {v.meaning}")
+        T.caption("Astrocytic calcium (Ca) is *observational*: in the frozen configuration nothing downstream reads it.")
+    with st.expander("G · The 17 settings you can change (parameters)"):
+        T.caption("Grouped by the process they affect. Open any parameter for its plain name, symbol, unit, range, what "
+                  "raising or lowering it does, and where it enters the equations — all from the verified parameter "
+                  "guide. No physical concentration units are implied.")
+        for cat, guides in PG.by_category().items():
+            model_gs = [g for g in guides if g.kind == "model"]
+            if not model_gs:
+                continue
+            T.subsection(cat)
+            for g in model_gs:
+                with st.expander(f"{g.name}  ·  {g.sym}"):
+                    PU.explanation(g.param)
+        if "M" in PG.GUIDE:
+            T.subsection("Other")
+            with st.expander(f"{PG.GUIDE['M'].name}  ·  {PG.GUIDE['M'].sym}"):
+                PU.explanation("M")
+                T.caption("M_bias is an abstract circuit-bias knob, not a directly measured biological feature. It is "
+                          "adjustable only in Custom Brain and on Configure & Run Experiments.")
+    with st.expander("H · How to read the graphs"):
+        T.md("- **X-axis:** model time in hours (not real time).\n"
+             "- **Y-axis:** a normalized value or dimensionless index — not a concentration.\n"
+             "- **Grey dashed line:** the Reference. **Solid line:** your altered condition.\n"
+             "- A trace that rises and stays high did not recover; returning to its resting line means it recovered.\n"
+             "- Compare conditions by where the solid line separates from the grey dashed line.")
+    with st.expander("I · The Reference and the four disorder-inspired profiles"):
+        T.md("The **Reference** is the model's fixed mathematical baseline — not a validated healthy human brain. The "
+             "four **disorder-inspired** profiles (BD, MDD, Schizophrenia, ADHD) are hypothetical. They currently hold "
+             "**exactly the Reference values**, because no disorder-specific number is scientifically justified yet "
+             "(0 of 68 parameter/profile evidence cells reach the A/B bar; A=0 | B=0 | C=1 | D=6 | E=61). Identical "
+             "outputs are expected and do **not** mean the disorders are biologically equivalent. Run and compare them "
+             "from **EXPERIMENT → Five Brain Profiles**.")
+    with st.expander("J · Scientific limitations"):
+        T.md("- Exploratory model with placeholder values; not biologically or clinically validated, and not a "
+             "diagnostic tool.\n"
+             "- A **'persistent'** end state is a *mathematical* second stable state, not a clinical episode.\n"
+             "- Variables are normalized/dimensionless; time is model hours; calcium is observational.\n"
+             "- A signal rising or falling is a statement about this model's equations, not a demonstrated biological "
+             "fact. Full detail: **Neuroscience & Model Concepts**.")
+
+
 # ------------------------------------------------------------------------------ header
 st.title("Explore the Model")
 T.caption(f"{W.MODEL_STATUS} {W.REFERENCE}")
-T.md("Set the stimulation and, optionally, a hypothetical altered condition in the sidebar, press **Run "
-            "simulation**, then read the summary and graphs below. To see what each group of parameters does to the "
-            "model, open **Model Modules**.")
+T.md("A plain-language introduction to NeuroAdapt, followed by a hands-on sandbox for single-setting *what-if* "
+     "experiments against the Reference.")
+T.info("Ready to run the five named profiles — Reference, BD-, MDD-, Schizophrenia- and ADHD-inspired? Open "
+       "**EXPERIMENT → Five Brain Profiles** to select each profile, run and save it, and compare all five. This page "
+       "is for learning and quick single-parameter what-ifs.")
+_intro()
+T.section("Hands-on sandbox")
+T.md("Set the stimulation and, optionally, a hypothetical altered condition in the sidebar, press **Run simulation**, "
+     "then read the summary and graphs below. To see what each group of parameters does inside the equations, open "
+     "**Neuroscience & Model Concepts**.")
 _note = SS.pop("ex_handoff_note", None)
 if _note:
-    T.info(f"Opened from **Model Architecture \u00b7 Explore a mechanism**: {PG.display(_note['param'])} is set to "
+    T.info(f"Opened from **Neuroscience & Model Concepts \u00b7 Model architecture**: {PG.display(_note['param'])} is set to "
            f"${_note['value']:g}$" + (" in a hypothetical altered condition" if _note["altered"] else "") +
            ". Nothing has been simulated yet: press **Run simulation** in the sidebar. The Reference is unchanged and is shown "
            "alongside for comparison.")

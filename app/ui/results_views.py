@@ -157,7 +157,7 @@ def _row_label(r: dict) -> str:
 def individual_view(rows: List[dict]) -> None:
     T.section("Experiment results")
     if not rows:
-        T.caption("No saved experiments yet. Run one in **Profiles & runs**.")
+        T.caption("No saved experiments yet. Run one on **Five Brain Profiles** (EXPERIMENT menu).")
         return
     labels = {r["id"]: _row_label(r) for r in rows}
     if SS.get("se_result_id") not in labels:
@@ -270,8 +270,8 @@ def primary_comparison_view(rows: List[dict]) -> None:
     src = st.selectbox("Experiments to compare", list(opts), format_func=opts.get, key="se_cmp_src")
     if src == "latest":
         if missing:
-            T.error("No completed primary experiment yet for: " + ", ".join(PR.load_primary(k).name for k in missing)
-                    + ". Use **Run all five primary profiles** in Profiles & runs.")
+            T.info("No completed primary experiment yet for: " + ", ".join(PR.load_primary(k).name for k in missing)
+                   + ". Run them on **Five Brain Profiles** (EXPERIMENT menu), or use **Run all five primary profiles** there.")
             if not latest:
                 return
         ids = latest

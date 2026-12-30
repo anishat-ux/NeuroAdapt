@@ -203,10 +203,10 @@ def test_circuit_payload_keeps_identifiers_and_names_travel_separately():
 
 def test_tutorial_dictionary_renders_the_reference_and_the_reworded_k_g_definition():
     from streamlit.testing.v1 import AppTest
+    # After the redesign the parameter dictionary lives on Explore the Model (section G, rendered via
+    # PU.explanation), not on a Tutorial radio section.
     at = AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=180).run()
-    at.switch_page("views/tutorial.py").run()
-    [r for r in at.radio if "D · Parameter dictionary" in list(r.options)][0].set_value("D · Parameter dictionary").run()
+    at.switch_page("views/explore.py").run()
     assert not at.exception, at.exception
     md = "\n".join(m.value for m in at.markdown)
-    assert "Display names and equation symbols" in "\n".join(s.value for s in at.subheader)
     assert "baseline exG" in md and "baseline G)" not in md and "registry, with display names" in md
