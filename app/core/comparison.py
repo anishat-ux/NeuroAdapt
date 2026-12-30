@@ -41,9 +41,12 @@ PANELS: Tuple[Tuple[str, str, Tuple[str, ...]], ...] = (
 PANEL_BY_KEY = {k: (title, names) for k, title, names in PANELS}
 
 NOT_PARAMETERIZED_NOTE = (
-    "The four disorder-inspired profiles are not yet parameterized: every parameter value equals the Reference, so identical "
-    "graphs and numbers are expected. Identical results do not demonstrate biological equivalence between psychiatric "
-    "conditions. NeuroAdapt is an exploratory mathematical model; it does not reproduce the brains of real patients.")
+    "These profiles currently share the Reference parameter configuration under the NAB-1 scientific baseline, so they are "
+    "not yet parameterized: every parameter value equals the Reference, and identical trajectories are therefore expected. "
+    "Disorder-specific numerical differences have not yet been established by the available evidence (0 of 68 "
+    "parameter/profile evidence cells qualify for A or B; A=0 | B=0 | C=1 | D=6 | E=61). Identical results do not demonstrate "
+    "biological equivalence between psychiatric conditions, and NeuroAdapt is an exploratory mathematical model; it does not "
+    "reproduce the brains of real patients.")
 
 
 # ------------------------------------------------------------------------------------------------ metrics

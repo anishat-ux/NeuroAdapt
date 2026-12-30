@@ -63,10 +63,11 @@ def test_every_graph_shows_all_five_conditions_with_the_reference_distinguished(
         traces = [t for t in fig.data if isinstance(t.name, str)]
         assert len(traces) == 5 * n_panels, key
         assert sorted(t.name for t in traces if t.showlegend) == sorted(labels)
-        ref = [t for t in traces if t.name == "Reference"]
-        assert all(t.line.dash == "dash" for t in ref) and all(t.line.dash is None for t in traces if t.name != "Reference")
-        assert traces[-1].name == "Reference" or key == "recovery" or n_panels > 1         # Reference drawn on top
-        assert len({t.line.color for t in traces if t.name != "Reference"}) == 4
+        ref_name = PR.load_primary("reference").name
+        ref = [t for t in traces if t.name == ref_name]
+        assert all(t.line.dash == "dash" for t in ref) and all(t.line.dash is None for t in traces if t.name != ref_name)
+        assert traces[-1].name == ref_name or key == "recovery" or n_panels > 1         # Reference drawn on top
+        assert len({t.line.color for t in traces if t.name != ref_name}) == 4
 
 
 def test_identical_profiles_are_flagged_and_never_ranked(five):

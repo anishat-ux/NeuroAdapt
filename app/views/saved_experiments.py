@@ -17,9 +17,10 @@ from app.ui import results_views as RV
 from app.ui import theme as T
 
 SS = st.session_state
-NOT_PARAMETERIZED = ("The four disorder-inspired profiles have **not yet been parameterized**: every value equals the Reference. "
-                     "Evidence-informed candidate directions are recorded with each profile but are not applied. If their outputs "
-                     "are identical to the Reference, that does not establish biological equivalence.")
+NOT_PARAMETERIZED = ("The four disorder-inspired profiles have **not yet been parameterized**: every value equals the Reference "
+                     "under the NAB-1 scientific baseline. Evidence-informed candidate directions are recorded with each profile but "
+                     "are not applied: 0 of 68 parameter/profile evidence cells qualify for A or B (A=0 | B=0 | C=1 | D=6 | E=61). "
+                     "If their outputs are identical to the Reference, that does not establish biological equivalence.")
 
 
 # ------------------------------------------------------------------------------ profile access

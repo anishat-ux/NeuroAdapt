@@ -177,6 +177,9 @@ with st.sidebar:
         M = st.select_slider(PU.slider_label("M"), options=C.M_OPTIONS, key="ctl_M",
                              disabled=not altered, format_func=lambda v: f"{v:+.2f}", help=PU.tooltip("M"))
         PU.under_slider("M")
+        T.caption("Of the model's 17 adjustable parameters, 16 are the process-grouped sliders below; "
+                  "[[M_bias]] (above) is an abstract circuit-bias parameter, not a directly measured biological feature, "
+                  "and is shown on its own. It can also be set and saved in a Custom Brain profile.")
         # organize model controls by biological category (param_guide), keeping engine wiring unchanged
         model_vals = {}
         model_params = [c.param for c in C.CONTROLS if c.kind == "model"]

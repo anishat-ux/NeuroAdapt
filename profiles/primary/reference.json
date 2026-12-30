@@ -1,9 +1,9 @@
 {
   "schema": "neuroadapt-profile/1",
   "key": "reference",
-  "name": "Reference",
+  "name": "Reference — Typical (Normal) Neural-System Baseline",
   "kind": "reference",
-  "description": "The fixed baseline configuration of the model (frozen defaults). A mathematical reference condition, not a clinically verified normal human brain.",
+  "description": "The Reference profile is a mathematical baseline for comparison (the model's frozen defaults). It is not a clinically validated model of a healthy human brain.",
   "values_source": "configs/reference.yaml",
   "config_hash": "57c5fec3b47f18f3bc6e0df3dd7b0d261dfa1d9d6d1c0390f0b1c6c65e5cdaf6",
   "locked": true,
