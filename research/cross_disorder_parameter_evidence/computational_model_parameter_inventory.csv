@@ -1,0 +1,6 @@
+model,doi_or_pmid,system_compartment,parameter_example,value,units_timescale,same_process_as_neuroadapt,convertible_to_neuroadapt,disorder_specific,notes
+Flanagan 2018,10.1371/journal.pcbi.1006040,astrocytic EAAT2 transporter cycle,explicit transporter states,model-specific,mixed,no (cycle vs lumped MM),no,no,structure incompatible with E2
+Vaughan 2018,10.1186/s12974-018-1384-1,"neuroinflammation (M1/M2, 4 cytokines)",cytokine decay rates,parameter table,1/time (TBI),no (M1/M2 vs lumped Mr),no,no (TBI),different state partition and disease
+Gurney 2015,10.1371/journal.pbio.1002034,cortico-striatal plasticity (three-factor),learning rule,framework,n/a,partial (rule FORM),no (no rate),no,"supports eta/kappa form, not a value"
+Antal 2026,10.1007/s11064-026-04885-6,human cortical neurotransmitter cycling,Km GAD67 0.13 mM; Vmax mM/min,0.13 mM,mM; per-minute,no (metabolism),no (different vars/units),no,example of mM/min unit convention unlike NeuroAdapt
+Dvorzhak 2019 (data-model),10.1523/jneurosci.2865-18.2019,striatal perisynaptic clearance,TauD,3.39/11.28 ms,ms (cleft),"partial (clearance, wrong compartment)",no,"yes (Huntington, not BD/MDD/SCZ/ADHD)",relative-change anchor only

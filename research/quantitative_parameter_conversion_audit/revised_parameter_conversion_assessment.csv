@@ -1,0 +1,18 @@
+parameter,math_unit_convertible,biological_process_equivalence,suitable_measurement_available,numerical_calibration_justified_now,prior_audit_category,corrected_category,reason
+V_G,partial (needs Gref + time unit),ambient homeostasis uptake vs applied-bolus assay: different observable,no (only single operating points; no striatal uptake curve on the model timescale),no,C (+D form),C-conditional (form D),shape supported; needs Gref + time map + a curve; none available
+K_G,partial (needs Gref),"half-saturation of ambient uptake vs transporter Km (K_G sits at half ambient, not on the Km scale)",no,no,C,C-conditional,maps to Km/Gref only once Gref is fixed; data absent
+phi_Ca,n/a (dimensionless gain),no downstream effect while rho_A=0,no,no,E,E,observational; uncoupled
+tau_Ca,YES (s->h direct),"WEAK: model lumps all astrocytic Ca2+ into one relaxation; measurements are single-cell microdomains/population transients, not one tau",no (no fitted single-exponential astrocyte Ca2+ decay in the right region/process),no,B (+C),B-math only; biologically uncalibrated,unit conversion valid but the measured process is not the same lumped relaxation; and Ca is uncoupled
+a_N,"unit-valid, not isolatable",no isolated observable,no,no,E,E,entangled; unchanged
+k_E,"unit-valid, not isolatable",formation step; Nu pool decay = k_T + k_E term,"no (Dunwiddie measures formation T1/2, not k_E in isolation)",no,D/E,D/E,direction (fast) only; unchanged
+k_Ad,YES (verified e-fold = 1/k_Ad; s->h direct),"NOT ESTABLISHED: the cited ~15 s (Cechova) and ~2.9 s (Nguyen) are transient DURATIONS (release+clearance), not extracellular decay constants; the one decay-like number (Diez ~200 s) is diffusion-confounded",no comparable measurement (no fitted extracellular adenosine clearance constant in striatum),no,B (+C),B-math only; biologically UNCALIBRATED,CORRECTION: previous audit wrongly converted a transient duration into a rate; retract the 20-100x 'too slow' claim as a biological conclusion
+r7,n/a (ratio),normalized ratio; near-silent at Reference,no,no,E (direction),E (direction r7>>1),unchanged
+s_M,n/a (gain),no capacity measurement; confounded with k_E,no,no,E,E,unchanged
+k_X7,"unit-valid, not isolatable",near-silent; one of three drives,no,no,E,E,unchanged
+k_Cy,"unit-valid, not a clearance","a cytokine level is not this gain (q_M,k_C frozen)",no,no,E,E,unchanged
+k_off,unit-valid (s->h),"WEAK: model decay is one scalar reactivity index; microglial 'resolution' is phenotype/transcriptome switching and efferocytosis over days, a different mechanism",no (no measurement of a single reactivity-index decay; resolution papers measure different processes),no,C,C-math only; biologically uncalibrated,CORRECTION: do not equate a microglial resolution timescale with 1/k_off without mechanistic justification; confounded with drive/k_Cy
+eta1,unit-valid; observable is magnitude/timing,"plasticity magnitude/timing, not a 1/h rate","no (slice data give direction/timing, not a rate)",no,D (+C form),D,form supported; no rate; unchanged
+eta2,n/a (product only),n/a (structural degeneracy with lambda2),no,no,E,E,unchanged (structural)
+kappa1,n/a (gain),"LTP magnitude, not a gain unit",no,no,D,D,unchanged
+lambda2,n/a (product only),n/a (structural),no,no,E,E,unchanged (structural)
+M_bias,n/a (abstract),no counterpart,no,no,E,E,unchanged

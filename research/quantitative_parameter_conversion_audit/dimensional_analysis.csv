@@ -1,0 +1,18 @@
+parameter,equation,equation_term,appears_as,dimension,normalized_partner_state,implicit_scale_needed,dimensionally_consistent,notes
+V_G,E2,-V_G*U*G/(K_G+G),"rate x (capacity U, dimensionless) x saturating(G)",1/time (1/h),"G, U (both normalized to 1 at baseline)",a reference ambient concentration Gref (G=[Glu]/Gref) AND the hour time unit,yes,"Vmax_physical = V_G*Gref per hour; V_G is a rate scale, not unit-free"
+K_G,E2,G/(K_G+G),half-saturation of the uptake Hill-1 term,"same units as G (dimensionless, normalized)",G,Gref; then Km_physical = K_G*Gref,yes,K_G=0.5 means half-saturation at half the baseline ambient level; not on the cloned-Km scale
+phi_Ca,E3,phi_Ca*(w_D*hill(d)+...),gain of the calcium drive,dimensionless (Ca and drive both normalized),Ca,none (pure gain); only matters if Ca is coupled (rho_A off),yes,sets the Ca steady value; no downstream effect at rho_A=0
+tau_Ca,E3,(-Ca+phi_Ca*drive)/tau_Ca,relaxation time constant,time (h),Ca,the hour time unit only,yes,genuine first-order time constant (verified: e-fold = tau_Ca exactly)
+a_N,E4,a_N*Nbar,activity-to-release weight,1/time (1/h),Nu (normalized); Nbar is a firing fraction,hour time unit; Nu reference,yes,one of several Nu source terms
+k_E,E4,-k_E*(1+eps_M*Mp)*Nu,ectonucleotidase conversion rate,1/time (1/h),Nu,hour time unit,yes,"entangled: Nu also lost at k_T, so the Nu pool decay ~ k_T + k_E*(1+eps_M*Mp); k_E is NOT the pool e-fold"
+k_Ad,E5,-k_Ad*Ad,adenosine clearance rate,1/time (1/h),Ad,hour time unit only,yes,CLEAN first-order decay (verified: e-fold = 1/k_Ad = 300 s). A measured clearance time converts by unit change
+r7,E6 via K_7=r7*K_12,"x7=hill2(Nu,K_7)",normalized P2X7/P2Y12 threshold ratio,dimensionless (ratio of two normalized thresholds),Nu (normalized),none - it is a ratio; both thresholds are in baseline-Nu units,yes,a pure ratio; no concentration can enter it without calibrating K_12 and K_7 separately
+s_M,algebra Mp,Mp=s_M*y12*(1-nu*Mr),microglial sensing capacity (gain),dimensionless,"Nu (via y12), Mr",none (gain),yes,a capacity multiplier; confounded with k_E downstream
+k_X7,E6,(1-Mr)*(k_X7*x7+...),P2X7 drive-to-reactivity rate,1/time (1/h),Mr,hour time unit,yes,one of three reactivity drives; near-silent at Reference (x7~0 at r7=300)
+k_Cy,E6,(1-Mr)*(...+k_Cy*c_hat+...),cytokine-feedback drive rate,1/time (1/h),"Mr, Cy",hour time unit,yes,a gain on a saturating cytokine term; not a clearance rate
+k_off,E6,-k_off*Mr,reactivity decay rate,1/time (1/h),Mr,hour time unit only,yes,"linear decay, BUT the resolution rate observed is (drive+k_off); at Reference drive~0 so 1/k_off=10 h IS the e-fold there"
+eta1,E9,eta1*g_C*(P1*(Wmax-W1)-Q1*(W1-Wmin)),D1 plasticity rate (scales whole term),1/time (1/h),W1 (normalized to 1),hour time unit; plasticity-event rate reference,yes,"a learning rate; the measured observable is LTP/LTD magnitude and timing, not a rate in 1/h"
+eta2,E10,eta2*g_C*(P2*(Wmax-W2)-Q2*(W2-Wmin)),D2 plasticity rate,1/time (1/h),W2,hour time unit,yes,with psi2=0 only the product eta2*lambda2 enters -> structurally non-identifiable alone
+kappa1,E9 via P1,P1=kappa1*e1*s_DA,D1 potentiation gain,dimensionless,W1 (indirect),none (gain),yes,a gain inside the rate term; no physical unit
+lambda2,E10 via Q2,Q2=lambda2*e2*s_DA,D2 depression gain,dimensionless,W2 (indirect),none (gain),yes,appears only as eta2*lambda2 (psi2 off)
+M_bias,algebra u(t),u=(1+mu_g*M)*(1+c_cue*(1+mu_c*M)*eps),abstract circuit-bias (dimensionless),dimensionless,none (scales the drive),none; it is an abstract device,yes,not a biological quantity; no conversion target exists

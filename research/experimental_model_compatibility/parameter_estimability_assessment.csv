@@ -1,0 +1,19 @@
+parameter,equation,what_a_resting_level_tells_us,what_a_single_curve_tells_us,what_separates_it_from_its_partner,independently_estimable,confounded_combination,best_available_dataset,estimable_now,reason
+V_G,E2,nothing (s_G absorbs it; G0=1 for any V_G),only the slope m=V_G*K_G/(K_G+1)^2+k_G,a second glutamate concentration (curvature of the saturating term),no,"V_G-K_G (slope m, and boundary V*~=45.4+19.7 K_G)","GLU-PETR2015 / GLU-SCHLAG98 (relative); GLU-DVORZHAK2019 (regional, wrong timescale)",no,needs Gref + time map + a 2-concentration curve; none exists
+K_G,E2,nothing (same reason),only the slope m,a second concentration + Gref,no,V_G-K_G,GLU-ARRIZA94 (wrong scale),no,transporter Km is on the wrong scale; no ambient half-saturation measured
+k_G,E2,fixed (frozen diffusional loss),enters the slope additively,n/a (frozen),n/a,n/a,n/a,n/a (frozen),not adjustable
+k_Ad,E5,"nothing (a_Ad0,xi absorb baseline)",a clean e-fold IF a true decay curve existed,n/a (clean first-order),yes in principle,none at the isolated-decay level,ADO-DIEZ2017 (diffusion-confounded),no,no clean extracellular clearance curve; data are durations/formation
+a_N,E4,nothing (a_0 absorbs baseline),entangled in Nu balance,isolated release measurement,no,"with k_E, k_T",none,no,no isolated observable
+k_E,E4,nothing,Nu pool decay = k_T + k_E term,a measurement separating conversion from loss,no,"with k_T (frozen), s_M",ADO-DUNWIDDIE1997 (formation only),no,not separable from k_T; formation != the model's lumped rate
+r7,E6 (K_7=r7*K_12),nothing,near-silent at Reference,separate K_12 and K_7 calibration,no,with k_X7 (local),ADO-DONNELLY2009 (direction only),no,normalized ratio; near-degenerate and near-silent
+s_M,algebra Mp,nothing,scales conversion boost,a functional sensing-capacity measurement,no,with k_E,ADO-GACHET2012 (direction only),no,confounded with k_E; only affinity proxies exist
+k_X7,E6,nothing,near-silent at Reference,an isolated P2X7 gain,no,with r7 (local),MG-DAVALOS2005 (motility),no,near-silent; motility data not a gain
+k_Cy,E6,nothing,a gain on a saturating cytokine term,a gain measurement (not a level),no,with k_off,MG-FEBBRAIO2003 (peripheral level),no,"q_M,k_C frozen; a level cannot identify the gain"
+k_off,E6,sets Mr0 via (drive+k_off),"the resolution rate (drive+k_off), ~k_off at Reference",an independent reactivity drive,conditional,with k_Cy and the drive,MG-PAN2023 (phenotype switch),no,no single-index resolution curve; resolution is a different process
+phi_Ca,E3,nothing (Ca uncoupled),Ca amplitude only,coupling (rho_A on),yes if coupled,none,CA-CORKRUM2020,no,no downstream effect at rho_A=0
+tau_Ca,E3,nothing,a clean decay IF a lumped-process curve existed,n/a (clean),yes in principle,none,CA-CORKRUM2020 (no fitted tau),no,no fitted lumped-relaxation tau; and uncoupled
+eta1,E9,nothing (W1_0=1 imposed),W1 change magnitude/timing,paired-pulse magnitude series,partly (vs kappa1),weak with kappa1,PL-SHEN2008/PL-PAWLAK2008 (direction),no,no rate in model W units; W scale unmapped
+kappa1,E9,nothing,W1 magnitude,as eta1,partly,weak with eta1,PL-SHEN2008,no,"gain, no value; W scale unmapped"
+eta2,E10,nothing,W2 change,an experiment breaking the eta2*lambda2 product,no,exact with lambda2 (psi2=0),PL-YAGISHITA2014,no,structurally degenerate
+lambda2,E10,nothing,W2 change,as eta2,no,exact with eta2,PL-YAGISHITA2014,no,structurally degenerate
+M_bias,algebra u,shifts baseline,whole-trajectory shift,n/a,n/a (abstract),n/a,none,no,abstract device; no biological counterpart

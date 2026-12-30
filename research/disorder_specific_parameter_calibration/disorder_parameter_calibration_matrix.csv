@@ -1,0 +1,69 @@
+disorder,parameter,class,direction_if_any,proposed_numeric_estimate,uncertainty_or_range,best_source,source_verification,evidence_type,maps_to_parameter,reason_for_class,change_vs_prior_matrix
+BD,V_G,E,none,none,none,none in hand,n/a,-,no,no BD transporter-kinetics measurement; MRS Glx/Gln is a pool size not a rate; V_G confounded with U; resting level uninformative,unchanged
+BD,K_G,E,none,none,none,none in hand,n/a,-,no,no BD affinity measurement; transporter Km wrong scale; needs unknown Gref,unchanged
+BD,phi_Ca,E,none,none,none,none in hand,n/a,-,no,no BD calcium-dynamics data; parameter observational (rho_A=0),unchanged
+BD,tau_Ca,E,none,none,none,none in hand,n/a,-,no,no BD calcium time-constant data; observational,unchanged
+BD,a_N,E,none,none,none,none in hand,n/a,-,no,no BD nucleotide-release data,unchanged
+BD,k_E,E,none,none,none,none in hand,n/a,-,no,no BD ectonucleotidase data,unchanged
+BD,k_Ad,E,none,none,none,none in hand,n/a,-,no,no BD adenosine-clearance data,unchanged
+BD,r7,E,none,none,none,none in hand,n/a,-,no,uncalibrated ratio; no BD P2X7/P2Y12 data,unchanged
+BD,s_M,E,none,none,none,"Mendez-Victoriano 2026 (verified abstract+partial full text, PMC12818133); Zhu 2022 (verified abstract, PMID 35764269)",verified_abstract,H postmortem mRNA,no,"DOWNGRADED from C: the prior 'BD microglial transcript DOWN' claim was NOT found in Mendez-Victoriano 2026 on re-reading (likely a misattribution of a schizophrenia subgroup finding, North 2021). Verified midbrain data show cytokine/TNF-receptor transcripts UP in a ~30% high-inflammation subgroup; a transcript is not a sensing capacity and a subgroup is not the diagnosis",downgraded_C_to_E
+BD,k_X7,E,none,none,none,none in hand,n/a,-,no,no BD P2X7-drive data,unchanged
+BD,k_Cy,D,mixed (focal increase),none,none,"Haarman 2014 (verified abstract, PMID 24703991: R hippocampus TSPO BP 1.66 vs 1.33, p=0.033, n=14/11); Sneeboer 2019 (verified abstract+full text, PMC6534632: no microglial activation); Goldsmith 2016 (verified abstract, PMID 26903267: blood IL-6/TNF up in mania, mood-state dependent)",verified_abstract,H PET vs postmortem vs blood,no,focal small PET increase vs no postmortem activation vs mood-state-dependent blood levels; a level/binding is not the feedback gain k_Cy; genuinely heterogeneous,unchanged
+BD,k_off,E,none,none,none,none in hand,n/a,-,no,confounded with k_Cy; no reactivity-decay rate measured,unchanged
+BD,eta1,E,none,none,none,Machado-Vieira 2013 (recalled_unverified; not retrievable this stage),recalled_unverified,R qualitative,no,"DOWNGRADED from C: 'impaired plasticity' is qualitative only and the source could not be verified this stage; no rate in model units",downgraded_C_to_E
+BD,eta2,E,none,none,none,none in hand,n/a,-,no,degenerate with lambda2 (product only); no data,unchanged
+BD,kappa1,E,none,none,none,Machado-Vieira 2013 (recalled_unverified),recalled_unverified,R qualitative,no,"DOWNGRADED from C: qualitative, source unverified; gain has no measured value",downgraded_C_to_E
+BD,lambda2,E,none,none,none,none in hand,n/a,-,no,degenerate with eta2; no data,unchanged
+BD,M_bias,E,none,none,none,none in hand,n/a,-,no,abstract parameter; nothing maps,unchanged
+MDD,V_G,C,reduce (expression direction),none,none,"Choudary 2005 (verified abstract+Crossref, DOI 10.1073/pnas.0507901102: SLC1A2/SLC1A3/GLUL down, DIRECTION only; numeric folds NOT verified - full text unretrievable); Blacker 2020 (verified abstract, 10.1159/000501885: EAAT2 usually decreased); Arnone 2015 (verified abstract: prefrontal Glx LOWER, glutamate unchanged)",verified_abstract,H postmortem mRNA + reviews + MRS,partial (direction only),"expression down is a direction; expression is not functional uptake; cortex not striatum; V_G confounded with U; and MRS Glx down is the OPPOSITE sign to a V_G reduction (which would raise extracellular glutamate). No magnitude, sign not clean",unchanged_class_source_requalified
+MDD,K_G,E,none,none,none,none in hand,n/a,-,no,unidentifiable from resting level; Km wrong scale; no MDD affinity data,unchanged
+MDD,phi_Ca,E,none,none,none,none in hand,n/a,-,no,no MDD calcium data; observational,unchanged
+MDD,tau_Ca,E,none,none,none,none in hand,n/a,-,no,no MDD calcium time-constant; measured ms/s != model hours,unchanged
+MDD,a_N,E,none,none,none,none in hand,n/a,-,no,no MDD nucleotide-release data,unchanged
+MDD,k_E,E,none,none,none,none in hand,n/a,-,no,no MDD ectonucleotidase data,unchanged
+MDD,k_Ad,E,none,none,none,none in hand,n/a,-,no,no MDD adenosine-clearance data,unchanged
+MDD,r7,E,none,none,none,"Bottcher 2020 (verified abstract, 10.1038/s41398-020-00992-2: microglial P2Y12 protein up)",verified_abstract,H postmortem protein,no,P2Y12 protein level is not a P2X7/P2Y12 threshold RATIO; r7 uncalibrated,unchanged
+MDD,s_M,D,mixed (in-vivo up vs postmortem homeostatic),none,none,"Enache 2019 (verified abstract, 10.1016/j.bbi.2019.06.015: TSPO ACC SMD 0.78 CI 0.41-1.16, temporal 0.52); Schubert 2021 (verified abstract, 10.1016/j.bpsc.2020.12.017: ACC d=0.49, p=0.01); Snijders 2021/Bottcher 2020 (postmortem homeostatic)",verified_abstract,H PET vs postmortem,no,"TSPO is not microglial sensing capacity (also astrocytic) so it does not map to s_M, and the in-vivo TSPO elevation is contradicted by the postmortem homeostatic phenotype; contradictory, not directional (matches SCZ s_M=D for the same evidence pattern)",raised_E_to_D
+MDD,k_X7,D,mixed,none,none,"Enache 2019/Schubert 2021 (TSPO up, verified); Snijders 2021 (verified abstract, 10.1038/s41380-020-00896-z: activation markers unchanged); Bottcher 2020 (verified: decreased HLA-DR/CD68, non-inflammatory)",verified_abstract,H PET vs postmortem,no,in-vivo PET activation vs postmortem non-activation; neither measures a P2X7-to-reactivity drive; contradictory,raised_E_to_D
+MDD,k_Cy,E,none (cytokine levels elevated as context),none,none,"Osimo 2020 (verified OA full text, 10.1016/j.bbi.2020.02.010: IL-6 g=0.61, TNF g=0.54, CRP g=0.71, n=5166/5083); Enache 2019 (CSF IL-6 SMD 0.37, TNF 0.58); Dowlati 2010 (verified abstract)",verified_fulltext,H meta-analysis blood/CSF,no,"DOWNGRADED from C: cytokine levels are robustly elevated but a LEVEL cannot identify the feedback GAIN k_Cy; q_M and k_C frozen; k_Cy confounded with k_off. Elevation recorded as directional inflammation context, not assigned to this parameter",downgraded_C_to_E
+MDD,k_off,E,none,none,none,Snijders 2021; Bottcher 2020 (verified),verified_abstract,H postmortem,no,no reactivity-decay rate measured; practically confounded with k_Cy at steady state,downgraded_D_to_E
+MDD,eta1,E,none,none,none,"Keren 2018 (verified abstract, reduced striatal reward activation); Huys 2013 (verified OA full text: reduced reward sensitivity)",verified_fulltext,H fMRI/behavioral RL,no,imaging contrast / behavioral RL parameter is not a plasticity RATE in model hours,unchanged
+MDD,eta2,E,none,none,none,none in hand,n/a,-,no,degenerate with lambda2; no D2 plasticity-rate data,unchanged
+MDD,kappa1,E,none,none,none,"Keren 2018 (verified abstract: reduced striatal reward activation); Huys 2013 (verified OA full text: reward sensitivity reduced more than learning rate)",verified_fulltext,H fMRI/behavioral RL,no,"reward BOLD and behavioral RL reward-sensitivity map to neither a plasticity rate nor a D1 potentiation GAIN; same evidence rates MDD eta1=E, so kappa1 is E for consistency; biological context about a different construct, not evidence about kappa1",unchanged
+MDD,lambda2,E,none,none,none,none in hand,n/a,-,no,degenerate with eta2,unchanged
+MDD,M_bias,E,none,none,none,none in hand,n/a,-,no,abstract parameter; nothing maps,unchanged
+Schizophrenia,V_G,D,contested,none,none,"O'Donovan 2025 (verified abstract+Crossref, 10.1093/schbul/sbae092: NO significant change in EAAT2 protein or glutamate uptake, n=10/group, not medication-associated); Katsel 2011 (verified abstract, 10.1038/npp.2010.252: EAAT2 mRNA down in deep ACC layers); Toker 2018 (verified abstract, 10.1016/j.biopsych.2018.07.010: cortical astrocyte profile UP)",verified_abstract,H postmortem functional + mRNA + transcriptome,partial,the one FUNCTIONAL uptake measurement is null (underpowered n=10); mRNA down in some layers; pooled astrocyte profile up; direction genuinely contradictory; V_G confounded with U,unchanged_source_requalified
+Schizophrenia,K_G,E,none,none,none,none in hand,n/a,-,no,no SCZ affinity data; Km wrong scale,unchanged
+Schizophrenia,phi_Ca,E,none,none,none,none in hand,n/a,-,no,no SCZ calcium data; observational,unchanged
+Schizophrenia,tau_Ca,E,none,none,none,none in hand,n/a,-,no,no SCZ calcium time-constant,unchanged
+Schizophrenia,a_N,E,none,none,none,none in hand,n/a,-,no,no SCZ nucleotide-release data,unchanged
+Schizophrenia,k_E,E,none,none,none,none in hand,n/a,-,no,no SCZ ectonucleotidase data,unchanged
+Schizophrenia,k_Ad,E,none,none,none,"Sahay 2024 (verified abstract, 10.3390/cells13191657: ADK/ENT1/ENT2 neuronal mRNA no difference)",verified_abstract,H postmortem mRNA,no,null neuronal mRNA is not adenosine-clearance kinetics,unchanged
+Schizophrenia,r7,E,none,none,none,none in hand,n/a,-,no,uncalibrated ratio; no SCZ P2X7/P2Y12 data,unchanged
+Schizophrenia,s_M,D,disputed,none,none,"Snijders 2021 (verified abstract, 10.1002/glia.23962: microglial density unchanged ES 0.144 p=0.25, mature markers DOWN); Nussbaumer 2026 (verified abstract: TSPO heterogeneous, small decreases or no change)",verified_abstract,H postmortem + PET review,no,"DOWNGRADED from C: postmortem shows loss of homeostatic markers WITHOUT activation, TSPO heterogeneous; disputed direction, not a sensing capacity",downgraded_C_to_D
+Schizophrenia,k_X7,E,none,none,none,none in hand,n/a,-,no,no SCZ P2X7-drive data,unchanged
+Schizophrenia,k_Cy,D,medication-dependent,none,none,"Goldsmith 2016 (verified abstract, 10.1038/mp.2016.3: blood IL-6/TNF/IL-1beta up, falls with treatment); Plaven-Sigray 2021 (verified metadata only, 10.1016/j.biopsych.2020.05.028; TSPO reconciliation)",verified_abstract,H meta-analysis blood + PET,no,blood cytokine levels elevated but treatment/state-dependent and not a gain; TSPO syntheses disagree on sign; heterogeneous,unchanged_source_requalified
+Schizophrenia,k_off,E,none,none,none,none in hand,n/a,-,no,confounded with k_Cy; no decay rate,unchanged
+Schizophrenia,eta1,E,none,none,none,none in hand,n/a,-,no,no measured plasticity rate,unchanged
+Schizophrenia,eta2,E,none,none,none,none in hand,n/a,-,no,degenerate with lambda2,unchanged
+Schizophrenia,kappa1,E,none,none,none,none in hand,n/a,-,no,no measured plasticity gain,unchanged
+Schizophrenia,lambda2,E,none,none,none,none in hand,n/a,-,no,degenerate with eta2,unchanged
+Schizophrenia,M_bias,E,none,none,none,"Howes 2012 (verified abstract, 10.1001/archgenpsychiatry.2012.169: presynaptic dopamine elevated); Brugger 2020 (verified abstract, 10.1016/j.biopsych.2019.07.008: synthesis/release capacity up, D2/3R & DAT means unchanged)",verified_abstract,H PET meta-analysis,no,"robust dopamine elevation but maps to NO adjustable parameter (dopamine coupling frozen); M_bias is abstract",unchanged
+ADHD,V_G,E,none,none,none,"Bouyssi-Kobar 2026 (verified partial full text, 10.1038/s41398-026-03898-7: medial-prefrontal MRS glutamate age-trajectory)",verified_fulltext,H MRS concentration,no,MRS concentration is not uptake kinetics; stimulant-confounded; G0=1 defined,unchanged
+ADHD,K_G,E,none,none,none,none in hand,n/a,-,no,no ADHD affinity data,unchanged
+ADHD,phi_Ca,E,none,none,none,none in hand,n/a,-,no,no ADHD calcium data; observational,unchanged
+ADHD,tau_Ca,E,none,none,none,none in hand,n/a,-,no,no ADHD calcium time-constant,unchanged
+ADHD,a_N,E,none,none,none,"Jia 2025 (verified abstract, 10.1007/s11302-024-10059-2: narrative adenosine review)",verified_abstract,R narrative review,no,no quantitative ADHD adenosine-release rate,unchanged
+ADHD,k_E,E,none,none,none,none in hand,n/a,-,no,no ADHD ectonucleotidase data,unchanged
+ADHD,k_Ad,E,none,none,none,none in hand,n/a,-,no,no ADHD adenosine-clearance data,unchanged
+ADHD,r7,E,none,none,none,none in hand,n/a,-,no,uncalibrated ratio; no ADHD P2X7/P2Y12 data,unchanged
+ADHD,s_M,E,none,none,none,none in hand,n/a,-,no,no ADHD microglial measurement (TSPO/PET search empty),unchanged
+ADHD,k_X7,E,none,none,none,none in hand,n/a,-,no,no ADHD P2X7-drive data,unchanged
+ADHD,k_Cy,E,none,none,none,"Chen 2026 (verified abstract, 10.1007/s00787-026-03068-6: ADHD TNF/IL-2/MCP-1 LOWER); Cleary 2026 (verified abstract: fractalkine/IL-6/TNF lower)",verified_abstract,H meta-analysis blood,no,"peripheral blood levels (and lower, not higher) are not a feedback gain; medication-confounded; q_M/k_C frozen",unchanged
+ADHD,k_off,E,none,none,none,none in hand,n/a,-,no,confounded with k_Cy; no decay rate,unchanged
+ADHD,eta1,E,none,none,none,none in hand,n/a,-,no,no ADHD plasticity-rate measurement,unchanged
+ADHD,eta2,E,none,none,none,none in hand,n/a,-,no,degenerate with lambda2,unchanged
+ADHD,kappa1,E,none,none,none,none in hand,n/a,-,no,no ADHD plasticity-gain measurement,unchanged
+ADHD,lambda2,E,none,none,none,none in hand,n/a,-,no,degenerate with eta2,unchanged
+ADHD,M_bias,E,none,none,none,"Fusar-Poli 2012 (verified abstract, 10.1176/appi.ajp.2011.11060940: striatal DAT +14%, medication-moderated); Volkow 2009 (verified abstract, 10.1001/jama.2009.1308: DAT/D2 lower); Itagaki 2024 (verified abstract: accumbens DAT lower)",verified_abstract,H PET/SPECT meta-analysis,no,"robust DAT findings (direction medication-dependent) map to NO adjustable parameter; M_bias abstract",unchanged

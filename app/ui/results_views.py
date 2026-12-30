@@ -37,8 +37,12 @@ PANEL_TEXT = {
     "recovery": "Deviation of each recovery variable from the run's OWN baseline, scaled by the engine's scale $s_x$, on a log axis; "
                 "dotted lines are each run's tolerance band. Recovery = all variables inside their band for $24$ h.",
 }
-UNITS_NOTE = ("Time is model time in hours. Every model variable is dimensionless: a fraction ($0$–$1$), a multiple of the "
-              "Reference baseline, or an abstract index. None is a concentration or a clinical measurement.")
+UNITS_NOTE = ("Time is model time in simulation hours, not necessarily real biological hours. Every model variable is "
+              "dimensionless: a fraction ($0$–$1$), a multiple of the Reference baseline, or an abstract index — none is a "
+              "concentration or a clinical measurement. The Reference baseline is a mathematical reference point, not a "
+              "clinically normal brain. A persistent high-stress end state is a mathematical outcome of the equations, not a "
+              "prediction of persistent symptoms. Similar or identical curves reflect similar or identical parameter values, "
+              "not biological equivalence.")
 
 
 # ------------------------------------------------------------------------------ shared pieces

@@ -1,0 +1,18 @@
+parameter,previous_category,revised_categories,basis_for_revision,value_plausibility,net_change
+V_G,5,C (+form D),a uptake curve + Gref could calibrate it jointly with K_G; shape supported,regime differs from measurement (~100x rate),"upgrade: calibratable in principle, not just exploratory"
+K_G,5,C,Gref maps K_G to a physical half-saturation; curve-fittable jointly with V_G,"K_G at half ambient, not Km scale",upgrade to C (joint)
+phi_Ca,5,E,no downstream effect at rho_A=0,n/a,unchanged
+tau_Ca,3,B (+C),verified clean first-order time constant; a decay curve converts directly,Reference slower than soma transients,upgrade to B (convertible)
+a_N,5,E,entangled; no isolated observable,n/a,unchanged
+k_E,3,D/E,unit-valid but not isolatable (Nu decay = k_T + k_E term),fast conversion supports large k_E in direction,"clarified: direction only, not isolatable"
+k_Ad,3,B (+C),VERIFIED clean first-order: e-fold=1/k_Ad; s->h conversion valid,Reference 12/h is 20-100x too slow vs striatal clearance,upgrade to B; and the Reference value is flagged implausible
+r7,3,E (direction only),normalized ratio; near-silent at Reference,direction r7>>1 supported,unchanged (direction)
+s_M,5,E,gain; confounded with k_E,n/a,unchanged
+k_X7,5,E,near-silent; one of three drives,n/a,unchanged
+k_Cy,5,E,"level != gain; q_M,k_C frozen",n/a,unchanged
+k_off,5,C,linear decay; a resolution curve could estimate it (confounded with drive),1/k_off=10 h is the Reference e-fold,upgrade to C (conditional)
+eta1,3,D (+C-form),three-factor form supported; magnitude-time curves could constrain it,n/a (no rate measured),clarified
+eta2,5,E,product-only with lambda2 (psi2=0),n/a,unchanged (structural)
+kappa1,3,D,D1 LTP form supported; no gain value,n/a,clarified
+lambda2,5,E,product-only,n/a,unchanged (structural)
+M_bias,5,E,abstract; no counterpart,n/a,unchanged

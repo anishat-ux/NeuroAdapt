@@ -1,0 +1,69 @@
+disorder,parameter,class,direction_if_any,best_source,evidence_type,why_this_class
+BD,V_G,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+BD,K_G,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+BD,phi_Ca,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+BD,tau_Ca,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+BD,a_N,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+BD,k_E,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+BD,k_Ad,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+BD,r7,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+BD,s_M,C,decrease (subgroup),"Mendez-Victoriano 2026 (midbrain P2RY12/CX3CR1 down, high-inflammation subgroup)",H postmortem mRNA,"subgroup-only, midbrain, transcript not capacity; BD microglia otherwise not activated (Sneeboer 2019)"
+BD,k_X7,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+BD,k_Cy,D,mixed (focal increase),"Haarman 2014 (focal right-hippocampus TSPO up, 14 vs 11); Sneeboer 2019 (no activation)",H PET vs postmortem,focal small PET increase vs no postmortem activation; a level not a gain; heterogeneous
+BD,k_off,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+BD,eta1,C,decrease (qualitative impaired plasticity),Machado-Vieira 2013; Wohleb 2016 (reviews),R (molecular/animal/human mixed),qualitative impaired plasticity; no rate in model units
+BD,eta2,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+BD,kappa1,C,decrease (qualitative),Machado-Vieira 2013 (review),R,"same as eta1; gain, no value"
+BD,lambda2,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+BD,M_bias,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+MDD,V_G,C,reduce (expression),Choudary 2005 (SLC1A2/3 mRNA fold 0.65-0.85); Blacker 2019 (40-study review),H postmortem + review,"expression down (direction), but expression != functional uptake, cortex not striatum, rma-compressed; and MRS Glx is lower (opposite sign to the model). No magnitude."
+MDD,K_G,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+MDD,phi_Ca,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+MDD,tau_Ca,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+MDD,a_N,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+MDD,k_E,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+MDD,k_Ad,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+MDD,r7,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+MDD,s_M,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+MDD,k_X7,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+MDD,k_Cy,C,increase (cytokine level),"Enache 2019 (CSF IL-6 SMD 0.37, TNF 0.58; TSPO ACC 0.78)",H meta-analysis,"a cytokine LEVEL, not the feedback gain; q_M and k_C are frozen so a level cannot identify k_Cy; postmortem microglia homeostatic (Snijders 2020) conflicts -> leaning D"
+MDD,k_off,D,mixed,Snijders 2020 (homeostatic) vs Enache 2019 (TSPO up),H postmortem vs PET,in vivo PET up but postmortem microglia not activated; a reactivity-decay rate is not measured either way
+MDD,eta1,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+MDD,eta2,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+MDD,kappa1,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+MDD,lambda2,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+MDD,M_bias,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+Schizophrenia,V_G,D,contested,"O'Donovan 2024 (null uptake, F(1,16)=0.014, P=0.907, n=10/grp); Katsel 2011 (mRNA down deep ACC); Toker 2018 (astrocyte profile UP)",H postmortem (functional + mRNA + transcriptome),the one FUNCTIONAL measurement is null; mRNA down in some layers; pooled astrocyte profile up -> direction genuinely contradictory
+Schizophrenia,K_G,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+Schizophrenia,phi_Ca,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+Schizophrenia,tau_Ca,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+Schizophrenia,a_N,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+Schizophrenia,k_E,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+Schizophrenia,k_Ad,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+Schizophrenia,r7,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+Schizophrenia,s_M,C,increase (subgroup activation transcripts),Mendez-Victoriano 2026 (high-inflammation SCZ subgroup),H postmortem mRNA,subgroup transcript direction only; a transcript is not a sensing capacity
+Schizophrenia,k_X7,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+Schizophrenia,k_Cy,D,medication-dependent,"Holmes 2016 (+4% unmedicated P=0.981; +88% medicated P=0.032); Plaven-Sigray 2018 (TSPO LOWER, VT -0.47 to -0.63)",H PET,TSPO change depends on medication and syntheses disagree on sign; not a gain; heterogeneous
+Schizophrenia,k_off,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+Schizophrenia,eta1,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+Schizophrenia,eta2,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+Schizophrenia,kappa1,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+Schizophrenia,lambda2,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+Schizophrenia,M_bias,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+ADHD,V_G,E,none,Dury 2025 (in vitro/genetic review),R in vitro/genetic,no human quantitative glial measurement in ADHD
+ADHD,K_G,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+ADHD,phi_Ca,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+ADHD,tau_Ca,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+ADHD,a_N,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+ADHD,k_E,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+ADHD,k_Ad,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+ADHD,r7,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+ADHD,s_M,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+ADHD,k_X7,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+ADHD,k_Cy,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+ADHD,k_off,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+ADHD,eta1,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+ADHD,eta2,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+ADHD,kappa1,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+ADHD,lambda2,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter
+ADHD,M_bias,E,none,none in hand,-,no disorder-specific measurement of this process maps to the parameter

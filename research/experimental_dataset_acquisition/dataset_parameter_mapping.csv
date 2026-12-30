@@ -1,0 +1,24 @@
+study_id,model_state_or_parameter,directly_equivalent,conversion_possible,scaling_constants_needed,independently_identifiable,joint_fitting_required,calibration_suitability_class,reason
+GLU-ARRIZA94-EAAT2,K_G,no,partial,Gref,no (coupled to V_G),yes (with V_G),E,"Km is on the transporter scale (18-97 uM), far above ambient; K_G sits at half ambient"
+GLU-WADICHE95-CYCLE,V_G (turnover),no,no,time mapping,no,n/a,E,"single-transporter cycling (70 ms), not a tissue uptake rate"
+GLU-SCHLAG98-VMAXKM,V_G;K_G,no,partial (fold change),Gref; baseline Vmax,no (coupled),yes,B/C,"gives a DIRECTION and fold (2x Vmax and Km under cAMP); usable to test joint V_G/K_G moves, not absolute values"
+GLU-PETR2015-CELLTYPE,V_G,no,partial (fractional),none for a fraction,no,yes (with K_G),C,"fractional uptake loss (40-80%) could anchor a RELATIVE V_G change in a perturbation, not an absolute value"
+GLU-DVORZHAK2019-TAUD-WT,G clearance (V_G/K_G analog),no (cleft ms vs ambient hours),no,time mapping; compartment model,no,yes,C/E,"a FITTED clearance tau in striatum - the best regional anchor - but it is a synaptic-cleft ms process, not the model's ambient pool"
+GLU-DVORZHAK2019-TAUD-HD,G clearance change,no,no,as above,no,yes,C/E,a 3.3x TauD prolongation under uptake impairment; a relative-change target if the compartment mismatch is bridged
+GLU-THOMAS2009-STR,V_G,"no (applied bolus, seconds)",partial,Gref; time mapping,no,yes (with K_G),C,a striatal clearance rate/T80; relative change (DRD4) usable; absolute differs ~440x in rate
+GLU-HERMAN2007-AMBIENT,Gref (sets G0=1),n/a (it is the scale),n/a,none,n/a,n/a,B,provides the reference ambient concentration needed to interpret G=1 (25 nM-4 uM range)
+ADO-CECHOVA2008-TRANSIENT,k_Ad,no,no,process separation,no,no,E,"transient DURATION, not a first-order clearance constant (corrected in prior revision)"
+ADO-NGUYEN2014-DURATION,k_Ad,no,no,as above,no,no,E,"transient duration (2.9 s), not a decay constant"
+ADO-DUNWIDDIE1997-FORMATION,k_E (formation),no,no,time mapping,no,no,E,"formation half-time (200 ms), the opposite process to k_Ad clearance"
+ADO-DIEZ2017-BIOSENSOR,k_Ad,no (diffusion-confounded),no,diffusion deconvolution,no,no,E,closest to a decay tau but diffusion+metabolite confounded per the authors; hippocampus
+ADO-DONNELLY2009-P2X7,r7;k_X7,no (ratio/normalized),no,K_12 and K_7 separately,no (near-degenerate),n/a,E,supports r7>>1 direction only; EC50 cannot enter a normalized ratio
+ADO-GACHET2012-P2Y12,s_M;r7,no,no,none transferable,no,n/a,E,platelet affinity; direction (P2Y12 high-affinity) only
+CA-CORKRUM2020-NAC,phi_Ca;tau_Ca,no,no,rho_A coupling on,yes if coupled,no,E,right region/drive but no fitted tau; Ca uncoupled in model (rho_A=0)
+CA-SHIGETOMI2013-MICRODOMAIN,tau_Ca,no,no,lumping model,no,n/a,E,"microdomain durations, not the lumped relaxation the model uses"
+CA-PAUKERT2014-GLOBAL,phi_Ca;tau_Ca,no,no,different drive,no,n/a,E,noradrenergic drive and cortex; not the model's dopamine/glutamate Ca term
+MG-DAVALOS2005-MOTILITY,k_X7,no,no,n/a,no,n/a,E,"motility, not a reactivity decay"
+MG-PAN2023-RESOLUTION,k_off,no,no,mechanistic bridge,no,"yes (with k_Cy, drive)",E,"resolution is transcriptome switching over days, not a scalar Mr decay"
+MG-FEBBRAIO2003-IL6,k_Cy;k_off,no (peripheral),no,CNS measurement,no,n/a,E,peripheral IL-6 clearance; not the model's lumped CNS Cy
+PL-SHEN2008-D1D2,eta1;eta2;kappa1;lambda2,no,no,W magnitude scale,eta1/kappa1 partly; eta2/lambda2 no,yes,D/E,supports the plasticity rule FORM; no rate; eta2/lambda2 structurally degenerate
+PL-PAWLAK2008-STDP,eta1;kappa1,no,no,W magnitude scale,partly,yes,D/E,"timing window, not a rate"
+PL-YAGISHITA2014-WINDOW,eta2;lambda2,no,no,n/a,no (product only),n/a,E,dopamine window; eta2/lambda2 cannot be separated (psi2=0)

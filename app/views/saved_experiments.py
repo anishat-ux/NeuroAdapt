@@ -128,7 +128,7 @@ st.title("Saved Experiments & Comparison")
 T.caption(f"{W.MODEL_STATUS} {W.REFERENCE}")
 T.warning(NOT_PARAMETERIZED)
 
-VIEWS = {"runs": "Profiles & runs", "results": "Experiment results", "compare": "Five-condition comparison",
+VIEWS = {"runs": "Profiles & runs", "compare": "Compare all five experiments", "results": "Single experiment results",
          "explore": "Compare selected experiments"}
 
 
@@ -187,6 +187,7 @@ def profiles_and_runs() -> None:
                 PU.under_slider(pm)
                 if C.BY_PARAM[pm].note:
                     T.note(C.BY_PARAM[pm].note)
+            PU.group_hint(cat)
     with st.expander(PR.OTHER_CATEGORY, expanded=saved.allows_m_bias):
         st.select_slider(PU.slider_label("M"), options=_options_for("M", SS[_wkey(sel, "M")]), key=_wkey(sel, "M"),
                          disabled=not saved.allows_m_bias, format_func=lambda v: f"{v:+.2f}", help=PU.tooltip("M"))
@@ -284,12 +285,12 @@ def profiles_and_runs() -> None:
     if run_all:
         with st.spinner("Running the five primary profiles one after another..."):
             batch = ES.run_all_primary()
-        SS["se_run_msg"] = ("success", f"Saved {len(batch)} primary experiments (batch `{batch[0].meta['batch_id']}`).")
+        SS["se_run_msg"] = ("success", f"Saved {len(batch)} primary experiments (batch `{batch[0].meta['batch_id']}`). "
+                            "Opening the five-condition comparison.")
+        SS["se_view_pending"] = "compare"   # consumed before the View radio is created, so the jump actually takes effect
         st.rerun()
-    run_msg = SS.pop("se_run_msg", None)
-    if run_msg:
-        getattr(T, run_msg[0])(run_msg[1])
-
+    # the run-confirmation message is shown by the top-level dispatch (below) so it stays visible even when a Run-all
+    # jumps to the comparison view.
     # ------------------------------------------------------------------------------ 6 · saved experiments
     T.section("6 · Saved experiments")
     rows, problems = ES.list_experiments()
@@ -304,6 +305,11 @@ def profiles_and_runs() -> None:
                                "Started (UTC)": r["started_utc"][:19].replace("T", " "), "Status": r["status"],
                                "End state": r["end_state"], "Overall recovery": r["recovery"],
                                "Values changed vs Reference": r["changed_vs_reference"]} for r in rows]), max_height="26rem")
+        if st.button("Compare all five experiments", type="primary", width="stretch", key="se_goto_compare"):
+            SS["se_view_pending"] = "compare"
+            st.rerun()
+        T.caption("Opens the five-condition comparison (Reference and the four disorder-inspired profiles). You can also use the "
+                  "**Compare all five experiments** tab above.")
         with st.container(border=True):
             T.md("**Export**")
             ids = [r["id"] for r in rows]
@@ -317,7 +323,12 @@ def profiles_and_runs() -> None:
                           "all time series) and a summary CSV.")
 
 
+if "se_view_pending" in SS:                         # a button asked to switch the active view; apply before the widget is built
+    SS["se_view"] = SS.pop("se_view_pending")
 view = st.radio("View", list(VIEWS), format_func=VIEWS.get, horizontal=True, key="se_view", label_visibility="collapsed")
+_run_msg = SS.pop("se_run_msg", None)               # shown on whichever view is active (survives a Run-all view jump)
+if _run_msg:
+    getattr(T, _run_msg[0])(_run_msg[1])
 if view == "runs":
     profiles_and_runs()
 else:

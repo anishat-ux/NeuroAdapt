@@ -13,6 +13,35 @@ def _unit(g) -> str:
     return MT.unit(g.unit)
 
 
+#: Concise, group-level interpretation hints. These restate relationships already documented per parameter (the model's
+#: own equations and the parameter limitations) so a user moving several sliders sees how they interact. Presentation only.
+GROUP_HINTS = {
+    "Astrocytic parameters": (
+        "[[V_G]] and [[K_G]] are coupled: one relaxation curve fixes a combination of them, so they are best read "
+        "together, not separately. Uptake strength depends on the product of [[V_G]] and the capacity state [[U]]. "
+        "[[V_G]] and [[K_G]] also sit near an abrupt boundary — a small change can flip the run between recovery and a "
+        "persistent high-stress state. Calcium ([[phi_Ca]], [[tau_Ca]]) is observational at the frozen default."
+    ),
+    "Purinergic signaling": (
+        "Near the Reference, [[r7]] and [[k_X7]] have almost the same effect (locally near-degenerate), and both are "
+        "nearly silent there, so changing them individually does little."
+    ),
+    "Synaptic plasticity": (
+        "[[eta2]] and [[lambda2]] are structurally degenerate in the current configuration: only their product enters "
+        "the equations, so two settings with the same product give identical results. [[eta1]] and [[kappa1]] affect "
+        "mainly the [[W1]] trace and recovery time, not stress."
+    ),
+}
+
+
+def group_hint(category: str) -> None:
+    """Show the concise interpretation hint for a slider group, if one exists. Presentation only."""
+    from app.ui import theme as T
+    text = GROUP_HINTS.get(category)
+    if text:
+        T.caption(MT.render(text))
+
+
 def tooltip(param: str) -> str:
     """Compact hover text shown on a control: name, symbol, unit, range, and the one-line 'represents'."""
     g = PG.get(param)

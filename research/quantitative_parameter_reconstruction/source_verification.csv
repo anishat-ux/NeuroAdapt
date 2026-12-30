@@ -1,0 +1,43 @@
+cite,doi,pmid,pmcid,year,publication_type,primary_or_secondary,full_text_accessible,numeric_findings_independently_checked,notes
+Arriza 1994,10.1523/jneurosci.14-09-05559.1994,7521911,PMC6577102,1994,primary research,primary,abstract only,no (abstract: Km 48-97 microM cells / 18-28 microM oocytes),cloned human EAAT subtype kinetics
+Bergles Jahr 1998,10.1523/jneurosci.18-19-07709.1998,9742141,PMC6792528,1998,primary research,primary,abstract only,no (abstract: 11.6 ms cycling at 36C),astrocyte transporter turnover
+Herman Jahr 2007,10.1523/jneurosci.3009-07.2007,17804634,PMC2670936,2007,primary research,primary,abstract only,no (abstract: ~25 nM ambient glutamate),ambient glutamate sensing
+Thomas 2009,10.1038/npp.2008.74,18536704,PMC7223095,2009,primary research,primary,full text read,yes (resting Glu 1.5 microM; uptake 7.4 vs 5.3 microM/s; T80 3.2 vs 4.4 s; checked in text),in vivo striatal clearance; DRD4 genotype
+Tanaka 1997,10.1126/science.276.5319.1699,9180080,None,1997,primary research,primary,abstract only,no (qualitative),GLT-1 knockout phenotype
+Dunwiddie 1997,10.1523/jneurosci.17-20-07673.1997,9315889,None,1997,primary research,primary,abstract only,no (abstract: T1/2 ~200 ms ATP->adenosine),ecto-nucleotidase conversion rate
+Cechova 2008,10.1111/j.1471-4159.2008.05223.x,18194431,None,2008,primary research,primary,abstract only,no (abstract: 0.94 microM; cleared ~15 s),striatal adenosine FSCV
+Diez 2017,10.3389/fncir.2017.00075,29066955,PMC5641293,2017,primary research,primary,full text read (selected),yes (text: biosensor decay tau ~175-200 s; caveat stated),adenosine biosensor kinetics
+Donnelly-Roberts 2009,10.1111/j.1476-5381.2009.00233.x,19558545,PMC2743839,2009,primary research,primary,abstract only,no (abstract: BzATP more potent than ATP; species differences; high-micromolar range),P2X7 low-affinity pharmacology
+Gachet 2012,10.1007/s11302-012-9303-x,22528678,PMC3360102,2012,review,secondary,abstract + selected full text,no (text: platelet P2Y12 Kd 3.3 nM),P2Y12 high-affinity ADP sensor
+Haynes 2006,10.1038/nn1805,17115040,None,2006,primary research,primary,abstract only,no (qualitative),P2Y12 required for microglial chemotaxis
+Davalos 2005,10.1038/nn1472,15895084,None,2005,primary research,primary,abstract only,no (qualitative),ATP drives microglial process response
+Shen 2008,10.1126/science.1160575,18687967,PMC2833421,2008,primary research,primary,full text read (selected),no (direction and timing only; no rates),dichotomous D1/D2 striatal plasticity
+Pawlak 2008,10.1523/jneurosci.4402-07.2008,18322089,None,2008,primary research,primary,abstract only,no (timing -30/+10 ms; direction),corticostriatal STDP dopamine dependence
+Yagishita 2014,10.1126/science.1255514,25258080,None,2014,primary research,primary,abstract only,no (0.3-2 s dopamine window),dopamine spine-enlargement window
+Choudary 2005,10.1073/pnas.0507901102,16230605,PMC1257393,2005,primary research,primary,full text read (selected),yes (Table 2 fold changes: SLC1A2 0.80/0.71 etc; rma compression caveat stated),MDD/BPD cortical transporter mRNA
+Blacker 2019,10.1159/000501885,NR,PMC7206595,2019,systematic review,secondary,abstract only,no (direction; 40 studies),EAAT2 in mood disorders
+Enache 2019,10.1016/j.bbi.2019.06.015,NR,None,2019,meta-analysis,secondary,abstract only,no (SMDs quoted from abstract),central inflammation markers in MDD
+Snijders 2020,10.1038/s41380-020-00896-z,NR,None,2021,primary research,primary,abstract only,no (direction of marker changes),MDD microglia homeostatic
+Arnone 2015,10.1016/j.euroneuro.2015.04.016,26028038,None,2015,meta-analysis,secondary,abstract only,no (Glx reduced),prefrontal MRS in depression
+Rajkowska 1999,10.1016/s0006-3223(99)00041-4,10331101,None,1999,primary research,primary,abstract only,no (qualitative glial reductions),PFC glial pathology in MDD
+Katsel 2011,10.1038/npp.2010.252,NR,PMC3077461,2011,primary research,primary,abstract only,no (layer-specific reduction),ACC astrocyte markers in schizophrenia
+McCullumsmith 2015,10.1038/mp.2015.148,NR,PMC7584379,2016,primary research,primary,abstract only,no (thalamic EAAT protein down; neuronal up),schizophrenia thalamic transporters
+O'Donovan 2024,10.1093/schbul/sbae092,NR,PMC11908862,2025,primary research,primary,full text read (selected),"yes (ANCOVA F(1,16)=0.014 P=0.907; PMI-uptake 65% caveat)",null functional uptake in schizophrenia DLPFC
+Toker 2018,10.1016/j.biopsych.2018.07.010,NR,PMC6226343,2018,primary research (reanalysis),secondary,abstract only,no (direction; n=332/129/341),pooled astrocyte expression profile
+Sekar 2016,10.1038/nature16549,26814963,PMC4752392,2016,primary research,primary,full text read (selected),yes (C4A 2-3x C4B expression; risk scales with C4A),complement C4 and synapse elimination
+Howes 2012,10.1001/archgenpsychiatry.2012.169,22474070,PMC3730746,2012,meta-analysis,secondary,abstract + verified d=0.79 via publisher,yes (Cohen d=0.79 presynaptic; no DAT change; cross-checked two sources),presynaptic dopamine in schizophrenia
+Mendez-Victoriano 2026,10.1016/j.bbi.2026.106276,NR,None,2026,primary research,primary,abstract only,no (subgroup transcript direction),midbrain microglial transcripts BD/SCZ subgroups
+Sneeboer 2019,10.1038/s41398-019-0490-x,NR,PMC6534632,2019,primary research,primary,abstract only,no (no activation),BD microglia not activated
+Haarman 2014,10.1016/j.bbi.2014.03.016,NR,None,2014,primary research,primary,abstract only,no (focal increase),BD hippocampal TSPO PET
+Holmes 2016,10.1038/mp.2016.180,NR,None,2016,primary research,primary,abstract only,no (+4% unmedicated P=0.981; +88% medicated P=0.032),schizophrenia TSPO PET medication effect
+Plaven-Sigray 2018,10.1016/j.biopsych.2018.02.1171,29653835,PMC7893597,2018,meta-analysis,secondary,full text accessible,yes (standardized VT -0.48/-0.47/-0.63 from abstract),TSPO lower in psychosis (Bayesian)
+Ashok 2017,10.1038/mp.2017.16,28289283,PMC5401767,2017,review,secondary,abstract only,no (state-dependent),bipolar dopamine hypothesis
+Fusar-Poli 2012,10.1176/appi.ajp.2011.11060940,22294258,None,2012,meta-analysis,secondary,abstract only,no (+14%; medication-dependent),ADHD striatal DAT meta-analysis
+Volkow 2009,10.1001/jama.2009.1308,19738093,None,2009,primary research,primary,abstract only,no (lower DAT and D2/D3),ADHD reward-pathway dopamine
+Dury 2025,10.1016/j.psychres.2025.116558,NR,None,2025,review,secondary,abstract only,no (qualitative),astrocytes in ADHD (in vitro/genetic)
+Flanagan 2018,10.1371/journal.pcbi.1006040,29659572,PMC5919689,2018,computational model,primary (model),full text read (selected),no (structure incompatible; no number transferred),explicit astrocytic EAAT2 model
+Vaughan 2018,10.1186/s12974-018-1384-1,30563537,PMC6299616,2018,computational model,primary (model),full text read (selected),no (parameter table present; TBI-specific; not transferred),neuroinflammation ODE model
+Gurney 2015,10.1371/journal.pbio.1002034,25562526,PMC4285402,2015,computational model,primary (model),full text accessible,no (framework; no rate transferred),cortico-striatal plasticity framework
+Antal 2026,10.1007/s11064-026-04885-6,NR,PMC13661653,2026,computational model,primary (model),full text read (selected),no (mM/min units; metabolism; not transferred),human cortical neurotransmitter-cycling model
+Srinivasan 2015,10.1038/nn.4001,25894291,PMC4429056,2015,primary research,primary,abstract only,no (qualitative Ca fluctuations),astrocyte Ca2+ signaling (IP3R2 KO)
+Corkrum 2020,10.1016/j.neuron.2019.12.026,31954621,PMC7322729,2020,primary research,primary,abstract only,no (qualitative dopamine-evoked astrocyte Ca2+/A1),accumbens astrocyte-dopamine mechanism

@@ -1,0 +1,9 @@
+rank,study_id,compartment_match,process_match,absolute_conc_and_rate,can_separate_VG_KG,experimental_quality,raw_data_available,overall_score,what_it_can_constrain
+1,SCHLAG1998,partial (astrocyte culture),yes (Na+-dependent uptake Vmax/Km),partial (absolute in full text; fold in abstract),yes in principle (a true Vmax/Km curve),good (classic functional assay),no (needs full-text extraction),medium-high,a RELATIVE 2x Vmax and 2x Km change; a concentration curve if the full-text data are extracted; still needs Gref+time map for absolutes
+2,ARRIZA1994,no (cloned protein),yes (transporter kinetics),"Km absolute, Vmax relative","the curve could, but it is the wrong compartment",high (canonical),no,medium,"transporter Km (18-97 microM) - but on the transporter scale, far above the model's ambient half-saturation"
+3,DVORZHAK2019,"partial (striatum, but cleft)","partial (clearance, not uptake isotherm)",absolute (ms TauD),"no (single transient, not a dose curve)",high,partial (figures),medium,a RELATIVE clearance change (3.3x TauD under uptake block) in the right region; wrong compartment/timescale
+4,PETR2015,partial (forebrain),yes (astrocytic uptake fraction),relative (%),no (no dose series),high,no,low-medium,a FRACTIONAL astrocytic/neuronal split (40-80%); a relative V_G anchor only
+5,THOMAS2009,partial (striatum),partial (applied-bolus clearance),absolute (microM/s) at one bolus,no (single concentration),high,no,low,a single clearance rate; cannot separate V_G from K_G (one point -> one combination)
+6,TRINCO2021,no (archaeal homolog),partial (transport mechanism),absolute rate constants,no (not a tissue isotherm),high,yes (OA),low,mechanistic transport constants; not transferable to the phenomenological E2 term
+7,WADICHE1995,no (cloned),partial (turnover),turnover time only,no,high,no,low,transporter cycling ~70 ms; not a Vmax/Km curve
+8,RYAN2021-REVIEW,n/a,n/a,n/a,no,n/a (review),no,none,"a map to primary sources, not data"

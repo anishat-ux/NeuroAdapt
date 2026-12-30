@@ -1,0 +1,18 @@
+parameter,is_rate_or_time_constant,clean_first_order,unit_conversion_valid,same_process_as_measurement,scaling_constants_needed,measured_anchor,converted_value_if_applied,reference_value,verdict
+V_G,rate (uptake capacity),n/a (saturating),partial (needs Gref + time unit),ambient homeostasis vs applied-bolus assay: different observable,Gref (ambient conc) + model-time-to-hours,striatal uptake 7.4 uM/s; cloned Km 18-97 uM,no single value; needs a curve,60 /h,C (curve-fit) not B (direct convert); value regime differs by ~100x in rate and ~40-190x in scale
+K_G,half-saturation,n/a,partial (needs Gref),half-saturation of ambient uptake vs transporter Km,Gref,cloned Km 18-97 uM; ambient ~0.025-4 uM,Km_phys=K_G*Gref,0.5,"C with Gref; K_G=0.5 is at half ambient, not on the Km scale (Km >> ambient)"
+phi_Ca,gain,n/a,n/a (dimensionless),no downstream effect at rho_A=0,none,none disorder-specific,-,0.5,E (observational; cannot be calibrated while Ca is uncoupled)
+tau_Ca,time constant,yes (verified e-fold=tau_Ca),VALID (s->h: divide by 3600),astrocyte Ca2+ relaxation vs model Ca relaxation: same KIND,"model-time-to-hours (here tau is already a time, so direct)",astrocyte Ca2+ transients ~ seconds,~1-30 s -> 0.0003-0.008 h (Reference 0.05 h=180 s is slower),0.05 h,B (convertible) in principle; Reference value is on the slow side vs soma transients
+a_N,rate,no (one of several Nu sources),unit-valid but not isolatable,no isolated measurement,hour time unit,none,-,3 /h,E (no isolated measurement; entangled)
+k_E,rate,no (Nu also lost at k_T),unit-valid; process entangled,conversion is fast (~200 ms) but Nu pool decay != 1/k_E,hour time unit,ATP->adenosine T1/2 ~200 ms,~3.5/s=12600/h if it WERE the pool rate (it is not),6 /h,D/E: conversion fast supports large k_E in direction; value not isolatable
+k_Ad,rate,YES (verified e-fold=1/k_Ad=300 s),VALID (1/s -> 1/h: x3600),first-order adenosine clearance = same process,hour time unit only,striatal adenosine cleared ~15 s (Cechova 2008),~240-1200 /h (20-100x the Reference 12/h),12 /h,B (convertible): the METHOD transfers; the Reference value is 20-100x too slow vs measurement
+r7,ratio,n/a,n/a (dimensionless ratio),affinity contrast supports r7>>1 only,none (would need K_12 and K_7 separately calibrated),P2X7 low-affinity vs P2Y12 high-affinity,-,300,E for a value; direction r7>>1 supported
+s_M,gain,n/a,n/a,no capacity measurement,none,none,-,1.0,E
+k_X7,rate,no (one of three drives; near-silent),unit-valid; not isolatable,no isolated measurement,hour time unit,none,-,0.5 /h,E
+k_Cy,rate (gain),no (gain on saturating term),unit-valid; not a clearance,"cytokine LEVEL measured, not this gain",hour time unit,"MDD cytokine levels (SMD), not a rate",-,0.02 /h,"E (level != gain; q_M,k_C frozen)"
+k_off,rate (decay),yes locally (drive~0 at Reference),VALID (1/s -> 1/h),microglial resolution = decay of reactivity: plausibly same KIND,hour time unit,no quantitative resolution rate in hand,would convert if a resolution half-time existed,0.1 /h,C (curve-fit) if a resolution curve existed; confounded with drive/k_Cy
+eta1,rate (learning),no (nonlinear plasticity term),unit-valid but observable is magnitude/timing,"STDP magnitude/timing, not a 1/h rate",hour time unit; event-rate reference,LTP/LTD direction and 0.3-2 s window,-,0.2 /h,D (form from models); no rate value
+eta2,rate (learning),no,n/a (product only),n/a,n/a,-,-,0.2 /h,E (product-only with lambda2; structurally non-identifiable)
+kappa1,gain,n/a,n/a,"LTP magnitude, not a gain unit",none,D1 LTP with dopamine,-,1.0,D (form); no value
+lambda2,gain,n/a,n/a (product only),n/a,n/a,-,-,0.5,E (product-only)
+M_bias,abstract,n/a,n/a,no measured counterpart,none,none,-,0.0,E

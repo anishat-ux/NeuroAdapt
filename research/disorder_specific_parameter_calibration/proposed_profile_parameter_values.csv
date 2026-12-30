@@ -1,0 +1,18 @@
+parameter,unit,reference_value,bd_inspired,mdd_inspired,scz_inspired,adhd_inspired,status,note
+V_G,1/h,60.0,60.0,60.0,60.0,60.0,not_calibrated,no A/B evidence for any disorder; MDD direction-only and SCZ contradictory; unchanged from Reference
+K_G,-,0.5,0.5,0.5,0.5,0.5,not_calibrated,no affinity evidence; transporter Km wrong scale; unchanged
+phi_Ca,-,1.0,1.0,1.0,1.0,1.0,not_calibrated,observational (rho_A=0); no disorder data; unchanged
+tau_Ca,h,0.05,0.05,0.05,0.05,0.05,not_calibrated,observational; no disorder time-constant; unchanged
+a_N,1/h,3.0,3.0,3.0,3.0,3.0,not_calibrated,no disorder nucleotide-release data; unchanged
+k_E,1/h,6.0,6.0,6.0,6.0,6.0,not_calibrated,no disorder ectonucleotidase data; unchanged
+k_Ad,1/h,12.0,12.0,12.0,12.0,12.0,not_calibrated,no disorder adenosine-clearance data; unchanged
+r7,-,300.0,300.0,300.0,300.0,300.0,not_calibrated,uncalibrated ratio; no disorder P2X7/P2Y12 data; unchanged
+s_M,-,1.0,1.0,1.0,1.0,1.0,not_calibrated,MDD TSPO directional but process-mismatched (C); SCZ disputed (D); BD/ADHD E; no number; unchanged
+k_X7,1/h,0.5,0.5,0.5,0.5,0.5,not_calibrated,no disorder P2X7-drive data; MDD PET-vs-postmortem contradictory (D); unchanged
+k_Cy,1/h,0.02,0.02,0.02,0.02,0.02,not_calibrated,cytokine LEVELS differ but a level cannot identify the feedback gain; q_M/k_C frozen; k_Cy/k_off confounded; unchanged
+k_off,1/h,0.1,0.1,0.1,0.1,0.1,not_calibrated,no reactivity-decay rate; confounded with k_Cy; unchanged
+eta1,1/h,0.2,0.2,0.2,0.2,0.2,not_calibrated,no plasticity-rate measurement in model units; unchanged
+kappa1,-,1.0,1.0,1.0,1.0,1.0,not_calibrated,MDD reward-response direction (C) is process-mismatched (imaging/behavioral not a gain); no number; unchanged
+eta2,1/h,0.2,0.2,0.2,0.2,0.2,not_calibrated,degenerate with lambda2 (product only); no data; unchanged
+lambda2,-,0.5,0.5,0.5,0.5,0.5,not_calibrated,degenerate with eta2; no data; unchanged
+M_bias,-,0.0,0.0,0.0,0.0,0.0,not_calibrated,abstract circuit-bias knob; dopamine findings (SCZ/ADHD) map to no adjustable parameter; unchanged

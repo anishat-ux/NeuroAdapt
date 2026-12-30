@@ -1,0 +1,9 @@
+study_id,doi,pmid,year,record_verified,numerical_data_inspected,inspection_level,notes
+ARRIZA1994,10.1523/jneurosci.14-09-05559.1994,7521911,1994,yes,partial (Km from abstract),abstract,Km 18-97 microM verified; concentration curve only in full-text figures
+WADICHE1995,(old Cell DOI),7748550,1995,yes (by PMID),no,abstract,turnover ~70 ms; not a concentration series
+SCHLAG1998,10.1124/mol.53.3.355,9495799,1998,yes,partial (fold from abstract),abstract,2x Vmax and 2x Km under dbcAMP; absolute values in full text
+PETR2015,10.1523/jneurosci.4255-14.2015,25834045,2015,yes,partial (fractions from abstract),abstract,40% neuronal Vmax reduction; 80% astrocytic reconstituted loss
+THOMAS2009,10.1038/npp.2008.74,18536704,2009,yes,yes (full text),full text read (selected),"single applied bolus; 20/40/60 microM were electrode calibration, NOT an uptake dose series"
+DVORZHAK2019,10.1523/jneurosci.2865-18.2019,30819797,2019,yes,yes (full-text table),full text read (selected),TauD 3.39 ms (WT) / 11.28 ms (HD) from Table 2
+TRINCO2021,10.1038/s42003-021-02267-y,34140623,2021,yes,no,abstract,"archaeal homolog; mechanistic rate constants, not tissue uptake"
+RYAN2021-REVIEW,10.3389/fncel.2021.670346,33927596,2021,yes,no (secondary),abstract,"review; use to locate primary Km/Vmax sources, not as data"

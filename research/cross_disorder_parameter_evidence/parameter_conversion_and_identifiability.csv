@@ -1,0 +1,18 @@
+parameter,role,math_identifiable,biologically_measurable_same_process,confounded_with,strongest_disorder_evidence,overall_status
+V_G,uptake capacity rate scale,joint with K_G only,"no (expression/cleft/bolus, not ambient uptake curve)",K_G; U (product V_G*U),MDD reduce (C); SCZ contested (D),identifiable only jointly; no disorder value
+K_G,uptake half-saturation (normalized),joint with V_G only,no (transporter Km is wrong scale),V_G,none,jointly only; no value
+phi_Ca,calcium gain,yes (if coupled),no (uncoupled at rho_A=0),none,none,observational; no value
+tau_Ca,calcium time constant,yes,no (lumped vs microdomain; no fitted tau),none,none,"math-convertible, biologically uncalibrated"
+a_N,nucleotide release weight,partly,no (no isolated observable),"k_Ad, k_E",none,no value
+k_E,ectonucleotidase conversion rate,no (with frozen k_T),no (formation != pool decay),"k_T (frozen), s_M",none,no value
+k_Ad,adenosine clearance rate,yes (clean first-order),"no (durations/formation/diffusion, not clearance)",none,none,"math-convertible, biologically uncalibrated"
+r7,normalized P2X7/P2Y12 threshold ratio,"no (near-degenerate, near-silent)","no (ratio, not an EC50)",k_X7 (local),none,direction r7>>1 only
+s_M,microglial sensing capacity (gain),no (with k_E),"no (transcript, not capacity)",k_E,"BD decrease (C, subgroup); SCZ increase (C, subgroup)",subgroup direction only
+k_X7,P2X7 drive to reactivity,no (near-silent),"no (motility, not a gain)",r7 (local),none,no value
+k_Cy,cytokine feedback gain,"no (with k_off; q_M,k_C frozen)","no (level, not gain)",k_off,MDD increase (C/D); others D,level not gain; no value
+k_off,reactivity decay rate,conditional (with drive),no (resolution is a different process),"k_Cy, drive",none,no value
+eta1,D1 plasticity rate,partly (vs kappa1),"no (magnitude/timing, not rate)",kappa1 (weak),"BD decrease (C, qualitative)",form only; no value
+eta2,D2 plasticity rate,no (product with lambda2),no,lambda2 (exact),none,structurally non-identifiable
+kappa1,D1 potentiation gain,partly,"no (magnitude, not gain)",eta1,"BD decrease (C, qualitative)",form only; no value
+lambda2,D2 depression gain,no (product with eta2),no,eta2 (exact),none,structurally non-identifiable
+M_bias,abstract circuit bias,n/a,no (no counterpart),n/a,"BD reward-hypersensitivity (theory, 'challenged')",abstract; keep 0
